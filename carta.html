@@ -537,8 +537,21 @@
         },
       };
 
-      function changeLanguage(lang) {
-        localStorage.setItem("obaia_lang", lang);
+      function detectInitialLanguage(translations, saved, preferred, primary) {
+        const supported = lang => typeof lang === "string" && Object.prototype.hasOwnProperty.call(translations, lang);
+        if (supported(saved)) return saved;
+        const candidates = [...(preferred || []), primary];
+        for (const candidate of candidates) {
+          const lang = String(candidate || "").toLowerCase().split(/[-_]/)[0];
+          if (supported(lang)) return lang;
+        }
+        return "es";
+      }
+
+      function changeLanguage(lang, remember = true) {
+        if (remember) {
+          try { localStorage.setItem("obaia_lang", lang); } catch (_) {}
+        }
         document.documentElement.lang = lang;
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const key = el.getAttribute("data-i18n");
@@ -550,8 +563,10 @@
       }
 
       document.addEventListener("DOMContentLoaded", () => {
-        const savedLang = localStorage.getItem("obaia_lang") || "es";
-        changeLanguage(savedLang);
+        let savedLang = null;
+        try { savedLang = localStorage.getItem("obaia_lang"); } catch (_) {}
+        const startLang = detectInitialLanguage(translations, savedLang, navigator.languages, navigator.language);
+        changeLanguage(startLang, false);
 
         const navbar = document.getElementById("navbar");
         const navInner = document.getElementById("nav-inner");

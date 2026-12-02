@@ -79,18 +79,31 @@ html.obaia-arriving,html.obaia-leaving { background:var(--baie,#751b38); }
   pointer-events: none; visibility: hidden;
   /* Reset offscreen instantly once the completed curtain is hidden. */
 }
-.obaia-wipe img { width: min(40vw,220px); height: auto; }
+.obaia-wipe img { width: min(40vw,220px); height: auto; opacity: 0; transform: translate3d(0,26px,0) scale(.94); }
 .intro-transition-active .obaia-wipe { z-index:10002; }
+/* Leaving: the panel rises from below and the logo settles in once it covers. */
 .obaia-leaving .obaia-wipe {
-  visibility: visible; transform: translate3d(0,0,0); transition: transform .46s cubic-bezier(.45,0,.36,1);
+  visibility: visible; transform: translate3d(0,0,0); transition: transform .55s cubic-bezier(.65,0,.35,1);
 }
+.obaia-leaving .obaia-wipe img {
+  opacity: 1; transform: none; transition: opacity .3s ease .2s,transform .55s var(--obaia-ease) .16s;
+}
+/* Arriving: the same panel keeps travelling upwards and uncovers the new page.
+   The delayed fallback uncovers it even if the script never runs. */
 .obaia-arriving .obaia-wipe {
   visibility: visible; transform: translate3d(0,0,0);
+  animation: obaia-wipe-fallback .6s cubic-bezier(.65,0,.35,1) 1.8s both;
 }
+.obaia-arriving .obaia-wipe img { opacity: 1; transform: none; }
 .obaia-arriving.wipe-ready .obaia-wipe {
-  animation: obaia-wipe-away .65s cubic-bezier(.45,0,.28,1) both;
+  animation: obaia-wipe-away .6s cubic-bezier(.65,0,.35,1) both;
+}
+.obaia-arriving.wipe-ready .obaia-wipe img {
+  animation: obaia-logo-away .4s cubic-bezier(.5,0,.75,0) both;
 }
 @keyframes obaia-wipe-away { from {transform:translate3d(0,0,0)} to {transform:translate3d(0,-101%,0)} }
+@keyframes obaia-wipe-fallback { from {transform:translate3d(0,0,0)} to {transform:translate3d(0,-101%,0);visibility:hidden} }
+@keyframes obaia-logo-away { from {opacity:1;transform:none} to {opacity:0;transform:translate3d(0,-30px,0) scale(.96)} }
 
 @font-face {
   font-family: 'OBAIA Intro'; src: url('./brand/Montserrat-Regular.ttf') format('truetype'); font-display: swap;

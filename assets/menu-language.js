@@ -1,6 +1,7 @@
 /* New menu content uses the existing ES / EN / EU language selector. */
 (() => {
  const copy = {
+ 'Extras opcionales · no incluidos en el precio del bowl':['Optional extras · not included in the bowl price','Aukerako gehigarriak · bowlaren prezioan ez daude sartuta'],
  'A tu manera':['Your way','Zure erara'],
  'Açaí bowls':['Açaí bowls','Açaí bowl-ak'],
  'Açaís':['Açaí','Açaía'],

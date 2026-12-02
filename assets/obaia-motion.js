@@ -27,7 +27,7 @@
     section.classList.add('ab-js');
     const enter=()=>requestAnimationFrame(() => requestAnimationFrame(() => section.classList.add('ab-in')));
     if(document.documentElement.classList.contains('obaia-arriving')) section.classList.add('ab-in');
-    else if(document.querySelector('.fruit-intro') && !reduced.matches) addEventListener('obaia:home-reveal',enter,{once:true});
+    else if(document.documentElement.classList.contains('home-intro-enabled') && document.querySelector('.fruit-intro') && !reduced.matches) addEventListener('obaia:home-reveal',enter,{once:true});
     else enter();
 
     function language() {
@@ -186,6 +186,13 @@
     const panel=document.querySelector('.fruit-intro');
     if(!panel) return;
     if(!document.documentElement.classList.contains("home-intro-enabled")) { panel.remove(); return; }
+    if(!(innerWidth>0 && innerHeight>0)) {
+      // No viewport to lay the pile out in (hidden or prerendered tab): skip the intro.
+      panel.remove();
+      document.documentElement.classList.remove('home-intro-enabled');
+      dispatchEvent(new Event('obaia:home-reveal'));
+      return;
+    }
     const stage=panel.querySelector('.fruit-pile');
     const percent=panel.querySelector('output');
     const cols=Math.max(3,Math.round(innerWidth/Math.min(innerHeight*.30,innerWidth*.32)));
@@ -198,6 +205,7 @@
       if(revealed) return;
       revealed=true;
       panel.remove();
+      document.documentElement.classList.remove('home-intro-enabled');
       if(!reduced.matches) dispatchEvent(new Event('obaia:intro-arrival'));
       else document.documentElement.classList.remove('obaia-leaving','intro-transition-active');
       dispatchEvent(new Event('obaia:home-reveal'));
@@ -273,14 +281,25 @@
     function playArrival() {
       cancelArrival();
       root.classList.remove('obaia-leaving');
-      if(reduced.matches || !wipe) return;
+      if(reduced.matches || !wipe) { root.classList.remove('intro-transition-active'); return; }
       root.classList.add('obaia-arriving');
-      frame=requestAnimationFrame(()=> {
+      wipe.getBoundingClientRect();
+      // Uncover once the page has its fonts (capped), so nothing reflows mid-wipe.
+      let started=false;
+      const start=()=> {
+        if(started||!root.classList.contains('obaia-arriving')) return;
+        started=true;
         frame=requestAnimationFrame(()=> {
-          root.classList.add('wipe-ready');
-          finishTimer=setTimeout(reveal,1500);
+          frame=requestAnimationFrame(()=> {
+            root.classList.add('wipe-ready');
+            finishTimer=setTimeout(reveal,1100);
+          });
         });
-      });
+      };
+      if(document.fonts&&document.fonts.status!=='loaded') {
+        document.fonts.ready.then(start);
+        finishTimer=setTimeout(start,300);
+      } else start();
     }
     wipe?.addEventListener('animationend',event=> {
       if(event.target===wipe && event.animationName==='obaia-wipe-away') reveal();
@@ -288,6 +307,7 @@
     if(root.classList.contains('obaia-arriving')) playArrival();
     addEventListener('obaia:intro-arrival',playArrival);
     addEventListener('pagehide',cancelArrival);
+    reduced.addEventListener('change',()=>{ if(reduced.matches){cancelArrival();root.classList.remove('obaia-leaving','intro-transition-active');} });
     addEventListener('pageshow',event=>{if(event.persisted) playArrival();});
     const warmed=new Set();
     document.querySelectorAll('a[href]').forEach(link=> {
@@ -324,14 +344,14 @@
       wipe?.getBoundingClientRect();
       wipe?.addEventListener('transitionend',covered);
       root.classList.add('obaia-leaving');
-      setTimeout(navigate,650);
+      setTimeout(navigate,700);
     });
   }
   document.addEventListener('DOMContentLoaded',()=> {
-    startFruitIntro();
+    initTransitions();
     if(!document.body.classList.contains('menu-page')) {
       initBowl();initReveals();initGallery();initMenu();
     }
-    initTransitions();
+    startFruitIntro();
   });
 })();

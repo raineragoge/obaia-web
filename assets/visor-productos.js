@@ -76,6 +76,20 @@
     }
     triggers.forEach(trigger=> {
       trigger.addEventListener('click',()=>open(trigger));
+      const heading=trigger.closest('.product-item').querySelector('.photo-product-name');
+      if(heading && photos[trigger.dataset.productPhoto]) {
+        heading.tabIndex=0;
+        heading.setAttribute('role','button');
+        heading.setAttribute('aria-haspopup','dialog');
+        heading.setAttribute('aria-controls',dialog.id);
+        heading.classList.add('photo-name-trigger');
+        const openFromName=()=>{open(trigger);returnFocus=heading;};
+        heading.addEventListener('click',openFromName);
+        heading.addEventListener('keydown',event=>{
+          if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromName();}
+        });
+      }
+
       trigger.addEventListener('pointerenter',()=>preload(trigger),{once:true});
       trigger.addEventListener('focus',()=>preload(trigger),{once:true});
     });

@@ -91,3 +91,13 @@ html { scroll-behavior:smooth; scroll-padding-top:0; }
  .menu-page .section-visual { border-radius:22px; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .menu-page * { transition:none!important; } }
+
+.bowl-extras-heading { margin:1.6rem 0 .4rem; font-size:.875rem; font-weight:600; line-height:1.5; }
+.bowl-extras-heading + .menu-extra { margin-top:0; }
+.photo-name-trigger { cursor:pointer; }
+.photo-name-trigger:hover { text-decoration:underline; text-underline-offset:4px; }
+.photo-name-trigger:focus-visible { outline:2px solid currentColor; outline-offset:5px; border-radius:2px; }
+.menu-page .product-price { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.menu-page .product-photo-trigger { min-height:44px; min-width:44px; }
+.menu-page .photo-name-trigger { min-height:44px; display:flex; align-items:center; }
+.menu-page .menu-category-nav a { min-height:44px; display:inline-flex; align-items:center; }

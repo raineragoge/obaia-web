@@ -1457,19 +1457,7 @@
 </svg>
 </div>
 <p class="footer-tagline subtitle">Açaí &amp; juice bar</p>
-<div aria-label="Seleccionar idioma" class="lang-btns" role="group">
-<button aria-label="Español" class="lang-btn" id="btn-es" onclick="changeLanguage('es')">
-            ES
-          </button>
-<span aria-hidden="true" class="lang-sep">|</span>
-<button aria-label="English" class="lang-btn" id="btn-en" onclick="changeLanguage('en')">
-            EN
-          </button>
-<span aria-hidden="true" class="lang-sep">|</span>
-<button aria-label="Euskera" class="lang-btn" id="btn-eu" onclick="changeLanguage('eu')">
-            EU
-          </button>
-</div>
+
 <div class="footer-grid">
 <div>
 <h3 class="footer-col-title" data-i18n="footer_loc">Ubicación</h3>
@@ -1727,9 +1715,8 @@
         },
       };
 
-      function detectInitialLanguage(translations, saved, preferred, primary) {
+      function detectInitialLanguage(translations, preferred, primary) {
         const supported = lang => typeof lang === "string" && Object.prototype.hasOwnProperty.call(translations, lang);
-        if (supported(saved)) return saved;
         const candidates = [...(preferred || []), primary];
         for (const candidate of candidates) {
           const lang = String(candidate || "").toLowerCase().split(/[-_]/)[0];
@@ -1738,10 +1725,7 @@
         return "es";
       }
 
-      function changeLanguage(lang, remember = true) {
-        if (remember) {
-          try { localStorage.setItem("obaia_lang", lang); } catch (_) {}
-        }
+      function changeLanguage(lang) {
         document.documentElement.lang = lang;
 
         // Actualizar textos normales
@@ -1760,14 +1744,6 @@
           }
         });
 
-        // Actualizar botones idioma
-        document.querySelectorAll(".lang-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.id === `btn-${lang}`);
-          btn.setAttribute(
-            "aria-pressed",
-            btn.id === `btn-${lang}` ? "true" : "false",
-          );
-        });
       }
 
       document.addEventListener("DOMContentLoaded", () => {
@@ -1780,10 +1756,8 @@
         });
 
         // Idioma inicial
-        let savedLang = null;
-        try { savedLang = localStorage.getItem("obaia_lang"); } catch (_) {}
-        const startLang = detectInitialLanguage(translations, savedLang, navigator.languages, navigator.language);
-        changeLanguage(startLang, false);
+        const startLang = detectInitialLanguage(translations, navigator.languages, navigator.language);
+        changeLanguage(startLang);
 
         // Navbar scroll
         const navbar = document.getElementById("navbar");

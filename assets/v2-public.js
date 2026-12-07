@@ -51,13 +51,14 @@
   if(!$('#v2-menu')&&typeof window.changeLanguage==='function')window.changeLanguage(lang);
   updateLanguage();if(data)render();
  }
- function extras(scope,id,part='all'){
+ function extras(scope,id,part='all',groupId=''){
   const toppings = new Set(['granola-casera-sin-gluten', 'salsas-caseras']);
   const list = sorted(data.extras.filter(extra => {
    if (extra.scope !== scope) return false;
    if (scope === 'global') return true;
    const targets = scope === 'category' ? extra.categories : extra.products;
    if (!targets.includes(id)) return false;
+   if (scope === 'category' && (extra.subcategoryByCategory?.[id] || '') !== groupId) return false;
    if (part === 'all') return true;
    return toppings.has(extra.id) === (part === 'toppings');
   }));
@@ -86,6 +87,7 @@
  function categoryGroup(category, group) {
   const products = sorted(data.products.filter(product => product.category === category.id && product.subcategory === group.id));
   return `<section><h2 class="v2-subtitle">${esc(local(group.name))}</h2>
+   ${extras('category',category.id,'all',group.id)}
    ${products.length ? `<div class="product-list">${products.map(product).join('')}</div>` : `<p class="menu-section-note category-empty">${t('emptyGroup')}</p>`}
   </section>`;
  }

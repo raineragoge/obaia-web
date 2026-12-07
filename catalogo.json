@@ -1151,6 +1151,9 @@
         "bebidas",
         "smoothies"
       ],
+      "subcategoryByCategory": {
+        "smoothies": "leche"
+      },
       "products": [],
       "name": {
         "es": "Leche vegetal",

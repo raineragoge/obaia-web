@@ -29,69 +29,87 @@
 .v2-extras--product { margin: 8px 0 0; padding: 8px; }
 .v2-brand { font-size: 12px; opacity: .7; }
 .v2-global-extras { max-width: 760px; margin: auto; padding-inline: 20px; }
+/* Sugerencia de OBAIA — propuesta 06, Postal. */
 .v2-suggestions {
-  margin: clamp(32px, 7vw, 56px) 0 30px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 470px;
+  margin: clamp(32px, 7vw, 56px) auto 30px;
+  padding: clamp(16px, 4vw, 26px);
+  border: 1px solid #751b3840;
+  background: var(--white);
   color: var(--baie);
   scroll-margin-top: 85px;
 }
 .v2-suggestions > h2 {
-  font-size: clamp(30px, 8vw, 38px);
+  font-size: clamp(21px, 5.4vw, 32px);
   font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -.05em;
-  margin: 0 0 17px;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  margin: 0 0 22px;
   text-transform: none;
+  overflow-wrap: anywhere;
 }
-.v2-highlight {
-  overflow: hidden;
-  color: var(--baie);
+.v2-highlight { min-width: 0; color: var(--baie-dark); }
+.v2-highlight + .v2-highlight {
+  border-top: 1px solid #751b3840;
+  margin-top: 24px;
+  padding-top: 24px;
+}
+.v2-highlight-postcard {
+  box-sizing: border-box;
+  margin: 0 5px 20px;
+  padding: 6px;
+  border: 1px solid var(--baie);
   background: var(--white);
-  border: 1px solid #751b3833;
-  border-radius: 22px 22px 6px 6px;
+  transform: rotate(-2.2deg);
 }
-.v2-highlight + .v2-highlight { margin-top: 16px; }
+.v2-highlight-postcard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+}
 .v2-highlight-title {
-  position: relative;
-  display: grid;
-  align-items: end;
-  isolation: isolate;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
 }
 .v2-highlight h3 {
-  padding: 18px 19px 0;
-  font-size: clamp(24px, 6vw, 30px);
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--baie-dark);
+  font-size: clamp(23px, 5.8vw, 32px);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -.045em;
   text-transform: none;
   overflow-wrap: anywhere;
 }
-.v2-highlight.has-photo .v2-highlight-title { min-height: clamp(225px, 70vw, 335px); }
-.v2-highlight.has-photo .v2-highlight-title::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(transparent 36%, #240a15e8 100%);
+.v2-highlight-title strong {
+  flex: none;
+  color: var(--baie);
+  font-size: clamp(18px, 4.7vw, 25px);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
-.v2-highlight-title img {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.v2-highlight.has-photo h3 { color: var(--white); padding-bottom: 18px; }
 .v2-highlight-details {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 16px 19px;
+  border-top: 1px solid #751b3840;
+  margin-top: 11px;
+  padding-top: 12px;
 }
-.v2-highlight-details p { flex: 1; min-width: 0; font-size: 14px; line-height: 1.55; }
-.v2-highlight-details strong { font-size: 21px; line-height: 1.2; white-space: nowrap; }
-.v2-highlight-details p + strong { border-left: 1px solid #751b3855; padding-left: 12px; }
+.v2-highlight-details p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
 .v2-brunch-review { text-align: center; margin: 24px auto 28px; color: var(--baie); }
 .v2-brunch-review a {
   display: inline-flex;

@@ -139,14 +139,12 @@
    const amount = highlight.price ?? product?.price ?? null;
    const photo = image(highlight.image || product?.image, '');
    return `<article class="v2-highlight${photo ? ' has-photo' : ''}">
+    ${photo ? `<div class="v2-highlight-postcard">${photo}</div>` : ''}
     <div class="v2-highlight-title">
-     ${photo}
      <h3>${esc(name)}</h3>
-    </div>
-    <div class="v2-highlight-details">
-     ${ingredients ? `<p>${esc(ingredients)}</p>` : ''}
      ${amount !== null ? `<strong>${price(amount)}</strong>` : ''}
     </div>
+    ${ingredients ? `<div class="v2-highlight-details"><p>${esc(ingredients)}</p></div>` : ''}
    </article>`;
   });
   return `<section class="v2-suggestions" id="sugerencias" aria-labelledby="suggestions-title">

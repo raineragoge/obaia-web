@@ -166,7 +166,7 @@
    }
   }
   $('#v2-home-gallery').innerHTML=`${data.gallery.length?`<section class="v2-gallery" id="momentos" aria-labelledby="moments-title"><header><h2 id="moments-title">${esc(local(data.settings.galleryTitle))}</h2><p>${esc(local(data.settings.gallerySubtitle))}</p></header><div class="v2-collage">${sorted(data.gallery).map(g=>`<button class="v2-gallery-photo ${g.featured?'is-featured':''}" type="button" data-gallery-photo="${g.id}" aria-label="${esc(local(g.caption))}">${image(g.image)}<span class="v2-caption">${esc(local(g.caption))}</span></button>`).join('')}</div></section>`:''}`;
-  $('#v2-home-additions').innerHTML=`<section class="v2-inclusive"><div class="v2-inclusive-poster">${image('brunch-para-todos-detalle')}</div><div><div class="v2-tags"><span>${t('vegan')}</span><span>${t('gluten')}</span></div><h2>${t('brunch')}</h2><p>${t('inclusive')}</p></div></section>`;
+  $('#v2-home-additions').innerHTML=`<section class="v2-inclusive"><div class="v2-inclusive-poster">${image('brunch-para-todos-detalle')}</div><div class="v2-inclusive-copy"><div class="v2-tags"><span>${t('vegan')}</span><span>${t('gluten')}</span></div><h2>${t('brunch')}</h2><p>${t('inclusive')}</p></div></section>`;
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)'});observer.unobserve(e.target);}}),{threshold:.08});
    $$('.v2-gallery-photo').forEach(el=>observer.observe(el));

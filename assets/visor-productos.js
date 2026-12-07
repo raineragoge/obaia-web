@@ -63,11 +63,12 @@
     });
     closeButton.addEventListener('click',close);
     dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
-    dialog.addEventListener('click',event=> {
-      if(event.target!==dialog) return;
-      const box=dialog.getBoundingClientRect();
-      if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom) close();
-    });
+    window.obaiaOnOutsideTap(dialog, event => {
+      if (event.target !== dialog) return false;
+      const box = dialog.getBoundingClientRect();
+      return event.clientX < box.left || event.clientX >= box.right ||
+        event.clientY < box.top || event.clientY >= box.bottom;
+    }, close);
     const prefetched=new Set();
     function preload(trigger) {
       const photo=photos[trigger.dataset.productPhoto];

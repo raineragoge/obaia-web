@@ -1,0 +1,137 @@
+@font-face{font-family:Montserrat;src:url('/assets/brand/Montserrat-Regular.ttf');font-weight:400 500;font-display:swap}
+@font-face{font-family:Montserrat;src:url('/assets/brand/Montserrat-Bold.ttf');font-weight:600 700;font-display:swap}
+@font-face{font-family:Montserrat;src:url('/assets/brand/Montserrat-ExtraBold.ttf');font-weight:800 900;font-display:swap}
+:root{--white:#fffbf0;--baie:#751b38;--baie-dark:#3b0e1c;--maracuja:#f4b606}
+[hidden]{display:none!important}.v2-skip{position:fixed;top:-100px;left:16px;z-index:10000;background:var(--white);padding:12px}.v2-skip:focus{top:12px}
+.v2-language{position:relative;flex-shrink:0;margin-left:auto;z-index:201;color:var(--baie);font:600 13px Montserrat,sans-serif}
+.v2-language button{font:inherit;color:inherit;min-height:44px;cursor:pointer}
+.v2-language-toggle{display:flex;align-items:center;gap:7px;padding:4px 11px;background:var(--white);border:1px solid #751b3833;border-radius:22px;box-shadow:0 3px 12px #3b0e1c0c}
+.v2-language svg.flag{width:22px;height:15px;display:block;border-radius:2px;box-shadow:0 0 0 1px #0001}.v2-language-toggle .chevron{width:7px;height:7px;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg);margin:0 3px 4px 2px}
+.v2-language-list{position:absolute;top:calc(100% + 8px);right:0;width:180px;padding:6px;border:1px solid #751b3826;border-radius:16px;background:var(--white);box-shadow:0 12px 40px #3b0e1c18;list-style:none}
+.v2-language-list button{display:flex;width:100%;gap:10px;align-items:center;border:0;border-radius:10px;padding:8px 10px;background:none;text-align:left}.v2-language-list button[aria-selected=true],.v2-language-list button:hover{background:#751b3810}.v2-language-list button[aria-selected=true]::after{content:'✓';margin-left:auto}
+.v2-language :focus-visible,.v2-gallery :focus-visible,.v2-dialog :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.compact-menu #nav-inner{justify-content:space-between}.v2-menu{min-height:45vh}.v2-menu-error{padding:24px;line-height:1.6}.v2-menu-error a{text-decoration:underline}
+.compact-menu .menu-intro h1{max-width:16ch}.compact-menu .category-caption{display:block}.category-caption small{display:block;font-size:11px;line-height:1.5;font-weight:400;margin-top:5px}
+.v2-extras {
+  margin: 16px 0 20px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--maracuja);
+  border-radius: 4px 14px 14px 4px;
+  background: #f4b60612;
+  color: var(--baie);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.v2-extras h3 { font-size: 12px; margin-bottom: 8px; text-transform: none; }
+.v2-extras ul { display: flex; flex-wrap: wrap; gap: 5px 16px; list-style: none; }
+.v2-extras li { max-width: 100%; overflow-wrap: anywhere; }
+.v2-extras strong { margin-left: 4px; color: var(--baie-dark); }
+.v2-extras--product { margin: 8px 0 0; padding: 8px; }
+.v2-brand { font-size: 12px; opacity: .7; }
+.v2-global-extras { max-width: 760px; margin: auto; padding-inline: 20px; }
+.v2-suggestions {
+  margin: clamp(32px, 7vw, 56px) 0 30px;
+  color: var(--baie);
+  scroll-margin-top: 85px;
+}
+.v2-suggestions > h2 {
+  font-size: clamp(30px, 8vw, 38px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -.05em;
+  margin: 0 0 17px;
+  text-transform: none;
+}
+.v2-highlight {
+  overflow: hidden;
+  color: var(--baie);
+  background: var(--white);
+  border: 1px solid #751b3833;
+  border-radius: 22px 22px 6px 6px;
+}
+.v2-highlight + .v2-highlight { margin-top: 16px; }
+.v2-highlight-title {
+  position: relative;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+}
+.v2-highlight h3 {
+  padding: 18px 19px 0;
+  font-size: clamp(24px, 6vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.v2-highlight.has-photo .v2-highlight-title { min-height: clamp(225px, 70vw, 335px); }
+.v2-highlight.has-photo .v2-highlight-title::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(transparent 36%, #240a15e8 100%);
+}
+.v2-highlight-title img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.v2-highlight.has-photo h3 { color: var(--white); padding-bottom: 18px; }
+.v2-highlight-details {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 19px;
+}
+.v2-highlight-details p { flex: 1; min-width: 0; font-size: 14px; line-height: 1.55; }
+.v2-highlight-details strong { font-size: 21px; line-height: 1.2; white-space: nowrap; }
+.v2-highlight-details p + strong { border-left: 1px solid #751b3855; padding-left: 12px; }
+.v2-brunch-review { text-align: center; margin: 24px auto 28px; color: var(--baie); }
+.v2-brunch-review a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid #751b3855;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.v2-brunch-review a:hover { background: #751b3810; }
+.v2-brunch-review a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.v2-brunch-review img { flex: none; }
+.v2-brunch-review p { font-size: 12px; margin-top: 6px; }
+.v2-menu .product-photo-trigger{font:500 11px Montserrat;color:var(--baie);text-decoration:underline}.v2-menu .category-hero img{object-position:center 55%}.v2-menu .bowl-sizes{display:grid;grid-template-columns:repeat(3,1fr)}.v2-menu .bowl-step{line-height:1.6}.v2-base{margin:6px 0;font-size:14px}
+.v2-gallery{padding:clamp(48px,7vw,100px) clamp(20px,5vw,80px);max-width:1480px;margin:auto;color:var(--baie);scroll-margin-top:90px}
+.v2-gallery header{max-width:720px;margin-bottom:38px}.v2-gallery h2{font-size:clamp(32px,5.2vw,70px);font-weight:800;letter-spacing:-.05em;line-height:1.03;margin-bottom:18px}.v2-gallery header p{font-size:clamp(15px,1.5vw,19px);line-height:1.7}
+.v2-collage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:110px;gap:clamp(12px,2vw,26px);grid-auto-flow:dense;align-items:stretch}
+.v2-gallery-photo{border:0;background:transparent;color:inherit;cursor:zoom-in;text-align:left;min-width:0;grid-column:span 2;grid-row:span 3;padding:0;position:relative;overflow:hidden;border-radius:3px}
+.v2-gallery-photo:nth-child(4n+2){grid-row:span 2;align-self:stretch}.v2-gallery-photo.is-featured{grid-column:span 3;grid-row:span 4}.v2-gallery-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 600ms cubic-bezier(.16,1,.3,1)}.v2-gallery-photo:hover img{transform:scale(1.035)}
+.v2-gallery-photo .v2-caption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 16px;color:#fffbf0;font:500 12px/1.5 Montserrat;background:linear-gradient(transparent,#3b0e1c9c);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}.v2-gallery-photo:hover .v2-caption,.v2-gallery-photo:focus-visible .v2-caption{opacity:1;transform:none}
+.v2-gallery-photo:nth-child(5n){border:6px solid var(--baie);padding:5px;background:var(--white)}
+.v2-inclusive{max-width:1320px;margin:0 auto 60px;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--white);color:var(--baie);gap:clamp(24px,6vw,90px);padding:30px clamp(20px,5vw,60px)}.v2-inclusive img{max-height:560px;width:100%;object-fit:contain;display:block}.v2-inclusive h2{font-size:clamp(32px,4.2vw,60px);font-weight:800;line-height:1.05;letter-spacing:-.04em;margin:20px 0}.v2-inclusive p{font-size:17px;line-height:1.7}.v2-tags{display:flex;gap:10px;flex-wrap:wrap}.v2-tags span{padding:5px 14px;border:1px solid;border-radius:30px;font-size:13px}
+.v2-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:58px 60px 48px;background:#fffbf0;color:var(--baie);margin:0;overflow:hidden}.v2-dialog::backdrop{background:#3b0e1cbb}.v2-dialog figure{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}.v2-dialog img{max-width:100%;max-height:calc(100% - 48px);object-fit:contain;min-height:0}.v2-dialog figcaption{font:500 13px/1.5 Montserrat;text-align:center}.v2-dialog button{position:absolute;background:var(--white);border:1px solid #751b3855;color:var(--baie);border-radius:50%;width:44px;height:44px;font:400 24px Montserrat;cursor:pointer}.v2-close{right:18px;top:12px}.v2-prev{left:10px;top:50%}.v2-next{right:10px;top:50%}
+@media(max-width:900px){#navbar .nav-links{gap:16px}#navbar .nav-link{font-size:11px}#navbar #nav-inner{gap:14px}.v2-collage{grid-auto-rows:85px}}
+@media(max-width:600px){.v2-language-toggle{padding-inline:9px}.v2-language{font-size:12px}#navbar .nav-cta{padding:10px;font-size:11px}#navbar #nav-inner{gap:10px}.v2-collage{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:100px;gap:12px}.v2-gallery-photo,.v2-gallery-photo.is-featured{grid-column:span 1;grid-row:span 2}.v2-gallery-photo.is-featured:first-child{grid-column:span 2;grid-row:span 3}.v2-gallery-photo:nth-child(4n+2){grid-row:span 2}.v2-inclusive{grid-template-columns:1fr}.v2-inclusive img{max-height:400px}.v2-inclusive>div{order:-1}.v2-dialog{padding:60px 12px 56px}.v2-prev,.v2-next{top:auto;bottom:8px}.v2-prev{left:calc(50% - 55px)}.v2-next{right:calc(50% - 55px)}.v2-gallery-photo .v2-caption{opacity:1;transform:none;font-size:10px;padding:30px 10px 10px}.v2-celebration{font-size:12px}.v2-celebration svg{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.v2-gallery *,.v2-language *,.v2-dialog *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.compact-menu .v2-menu .product-photo-trigger { text-decoration: none; }
+.compact-menu .category-scroll { grid-auto-rows: 1fr; }
+@media (max-width: 699px) {
+  .compact-menu .category-scroll { grid-auto-rows: auto; gap: 8px; }
+  .compact-menu .menu-category-nav a { min-height: 64px; padding-block: 12px; }
+}
+.compact-menu .menu-category-nav a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.compact-menu .menu-category-nav .category-chevron { align-self: center; }
+.compact-menu .menu-category-nav .category-caption { overflow-wrap: anywhere; }
+
+/* Revisión de presentación OBAIA — diciembre 2026 */
+@media(max-width:699px){body:not(.compact-menu) #navbar .v2-language{display:none}}

@@ -167,11 +167,14 @@
     }
     button.addEventListener('click',()=>open?close():show());
     menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>close(false)));
+    window.obaiaOnOutsideTap(document,
+      event => open && !event.target.closest('#mobile-menu a, #mobile-menu-btn'),
+      () => close());
     document.addEventListener('keydown',e=> {
       if(!open) return;
       if(e.key==='Escape') {e.preventDefault();close();}
       if(e.key==='Tab') {
-        const items=[button,...menu.querySelectorAll('a')];
+        const items=[button,...menu.querySelectorAll('a:not([hidden])')];
         const index=items.indexOf(document.activeElement);
         if(e.shiftKey && index<=0) {e.preventDefault();items.at(-1).focus();}
         else if(!e.shiftKey && index===items.length-1) {e.preventDefault();button.focus();}

@@ -10,9 +10,6 @@
 <!-- FIX SEO: Meta description añadida -->
 <meta content="OBAIA es el açaí &amp; juice bar premium de San Sebastián. Bowls de açaí puro, zumos cold-pressed y smoothies 100% naturales. Saludable y sabroso Junto a la playa de la Zurriola, Donostia." name="description"/>
 <!-- FIX PERFORMANCE: Preconnect para fuentes -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&amp;display=swap" rel="stylesheet"/>
 <!-- Favicon estándar -->
 <link href="./img/favicon/favicon.ico" rel="icon" type="image/x-icon"/>
 <!-- Favicon para navegadores modernos (PNG es más nítido) -->
@@ -1190,21 +1187,22 @@
       }
     </style>
 <link href="./assets/obaia-motion.css?v=20261202-5" rel="stylesheet"/>
-<script defer="" src="./assets/obaia-motion.js?v=20261202-3"></script>
+<script defer="" src="/assets/outside-tap.js?v=1"></script>
+<script defer="" src="./assets/obaia-motion.js?v=revision-8"></script>
 <link href="./assets/obaia-viva.css?v=20261202-5" rel="stylesheet"/><script defer="True" src="./assets/obaia-viva.js?v=7b0a3c616b97"></script><link href="./assets/plaza-bilbao.css?v=20261202-5" rel="stylesheet"/>
-<link href="./assets/community.css?v=20261202-5" rel="stylesheet"/><script defer="True" src="./assets/community-language.js?v=ffec7ec42ca5"></script></head>
-<body>
+<link href="./assets/community.css?v=20261202-5" rel="stylesheet"/><link href="/assets/v2.css?v=publica-1" rel="stylesheet"/></head>
+<body><a class="v2-skip" href="#main">Saltar al contenido</a>
 <div aria-hidden="true" class="fruit-intro"><img alt="" class="intro-brand" src="./assets/brand/logo-principal-oficial.svg"/><output>0%</output><div class="fruit-pile"></div></div>
 <div aria-hidden="true" class="obaia-wipe"><img alt="" src="./assets/brand/logo-principal-oficial-cream.svg"/></div>
 <!-- FIX ACCESSIBILITY: landmark <main> añadido -->
 <!-- FIX ACCESSIBILITY: aria-label en botón hamburguesa -->
 <nav aria-label="Navegación principal" id="navbar">
 <div id="nav-inner">
-<div aria-label="Ir al inicio" class="nav-logo" onclick="window.scrollTo(0, 0)" role="button" tabindex="0">
+<a aria-label="Ir al inicio" class="nav-logo" href="/">
 <svg aria-hidden="true" class="obaia-logo-svg" viewbox="0 0 346.4 85.4" xmlns="http://www.w3.org/2000/svg">
 <path d="M45.3 4.1C22.7 4.1 5 21.5 5 43.7 5 66 22.7 83.4 45.3 83.4S85.5 66 85.5 43.7c0-22.2-17.7-39.6-40.2-39.6m18 58.2c-4.5 4.5-10.9 6.9-18 6.9C30.4 69.2 20 58.7 20 43.8s10.4-25.4 25.2-25.4c7.1 0 13.5 2.4 18 6.9 4.7 4.6 7.1 11 7.1 18.5.1 7.5-2.4 13.9-7 18.5M140.7 36.2c2.3-2.1 6.6-6.3 6.6-14.4 0-11.1-8.1-16.5-24.6-16.5H92.6v1.2s.3 12.8.5 27c0 1.8-.1 27.1-.2 27.9-.3 11.1-.7 19.8-.7 19.8l-.1 1.2h35.6c19.4 0 28-13.1 28-26 .2-8.7-5.1-15.7-15-20.2m-31.2-17.6h12.6c3.3 0 6.7.3 8.7 2.4.8.8 1.3 1.9 1.6 3.2.5 2.5-.2 5.3-1.9 7.2-1.1 1.2-2.6 2.2-4.6 3.1-1.4.6-2.9 1.1-4.3 1.5-3.4 1-7.7 2.5-13.2 6.1v-.2c0-7.8-.1-22.6-.1-23.4zm14.1 50.6h-15.3V58.7c0-2.5 9.5-11.5 19.5-11.6h.5c8.8 0 12.6 3.2 12.6 10.6 0 8-5.2 11.5-17.3 11.5M256.4 38.4c0-.5.2-11.3.4-20 .1-6.7.3-12.6.3-13.2V4h-14.5v1.2c0 .6.2 6.4.3 13 .2 8.8.5 19.7.5 20.2 0 14.7-.5 30.7-.7 38.3-.1 2.4-.1 4-.1 4.5v1.2h14.6v-1.2c0-.5 0-2.1-.1-4.6-.2-7.6-.7-23.6-.7-38.2M234.7 80.7c-.2-.5-18.7-40.7-27.8-60.9-3.5-7.7-6-13.5-6.6-15l-.3-.7h-8.6l-.3.7c-.6 1.5-3.2 7.3-6.6 15-9 20.2-27.6 60.5-27.8 60.9l-.8 1.7h18.3l.2-.9c0-.1 2.3-8.1 3.5-11.5.2-.4.4-.9.6-1.2.4-.8 1-1.1 1.3-1.1h31.8c.3 0 .9.3 1.3 1.1.1.3.3.7.6 1.3 1.1 3.3 3.4 11.3 3.4 11.4l.2.9h18.3zm-27.4-25.6H184c.6-2.5 6.3-16.1 11.5-28.2.1-.2.2-.3.2-.5.1.1.1.3.2.4 5.2 12.2 10.8 25.7 11.4 28.3M343.2 80.7c-.2-.5-18.7-40.7-27.8-60.9-3.5-7.7-6-13.5-6.6-15l-.3-.7h-8.6l-.3.7c-.6 1.5-3.2 7.3-6.6 15-9 20.2-27.6 60.5-27.8 60.9l-.8 1.7h18.3l.2-.9c0-.1 2.3-8.1 3.5-11.5.2-.4.4-.9.6-1.2.4-.8 1-1.1 1.3-1.1H320c.3 0 .9.3 1.3 1.1.1.3.3.7.6 1.3 1.1 3.3 3.4 11.3 3.4 11.4l.2.9h18.3zm-27.4-25.6h-23.3c.6-2.5 6.3-16.1 11.5-28.2.1-.2.2-.3.2-.5.1.1.1.3.2.4 5.1 12.2 10.7 25.7 11.4 28.3" fill="currentColor"></path>
 </svg>
-</div>
+</a>
 <div class="nav-links" role="navigation">
 <a class="nav-link" data-i18n="nav_temporada" href="#temporada">TEMPORADA</a>
 <a class="nav-link" data-i18n="nav_productos" href="#productos">PRODUCTOS</a>
@@ -1221,15 +1219,15 @@
 </div>
 <div aria-label="Menú móvil" class="hidden" id="mobile-menu" role="dialog">
 <div class="flex flex-col">
+<a class="mobile-link-accent" data-i18n="nav_carta" href="#cartas">CARTA</a>
 <a class="mobile-link" data-i18n="nav_temporada" href="#temporada">TEMPORADA</a>
 <a class="mobile-link" data-i18n="nav_productos" href="#productos">PRODUCTOS</a>
 <a class="mobile-link" data-i18n="nav_historia" href="#historia">HISTORIA</a>
 <a class="mobile-link" data-i18n="nav_resenas" href="#resenas">RESEÑAS</a>
-<a class="mobile-link-accent" data-i18n="nav_carta" href="#cartas">CARTA</a>
 </div>
 </div>
 </nav>
-<main>
+<main id="main">
 <!-- AÇAÍ BOWL: título gigante + bowl que sube y gira al hacer scroll -->
 <section aria-labelledby="ab-titulo" class="ab" id="acai-bowl">
 <div class="ab-stage">
@@ -1243,8 +1241,8 @@
 </div>
 </section>
 <div class="location-ribbon"><div class="ribbon-track"><span class="ribbon-sequence"><b>Donostia</b><i aria-hidden="true">✦</i><span>Fermín Calbetón, 41</span><i aria-hidden="true">✦</i><span>Plaza Bilbao, 2</span><i aria-hidden="true">✦</i><span>San Juan, 11</span><i aria-hidden="true">✦</i></span><span aria-hidden="true" class="ribbon-sequence"><b>Donostia</b><i aria-hidden="true">✦</i><span>Fermín Calbetón, 41</span><i aria-hidden="true">✦</i><span>Plaza Bilbao, 2</span><i aria-hidden="true">✦</i><span>San Juan, 11</span><i aria-hidden="true">✦</i></span><span aria-hidden="true" class="ribbon-sequence"><b>Donostia</b><i aria-hidden="true">✦</i><span>Fermín Calbetón, 41</span><i aria-hidden="true">✦</i><span>Plaza Bilbao, 2</span><i aria-hidden="true">✦</i><span>San Juan, 11</span><i aria-hidden="true">✦</i></span><span aria-hidden="true" class="ribbon-sequence"><b>Donostia</b><i aria-hidden="true">✦</i><span>Fermín Calbetón, 41</span><i aria-hidden="true">✦</i><span>Plaza Bilbao, 2</span><i aria-hidden="true">✦</i><span>San Juan, 11</span><i aria-hidden="true">✦</i></span><span aria-hidden="true" class="ribbon-sequence"><b>Donostia</b><i aria-hidden="true">✦</i><span>Fermín Calbetón, 41</span><i aria-hidden="true">✦</i><span>Plaza Bilbao, 2</span><i aria-hidden="true">✦</i><span>San Juan, 11</span><i aria-hidden="true">✦</i></span><span aria-hidden="true" class="ribbon-sequence"><b>Donostia</b><i aria-hidden="true">✦</i><span>Fermín Calbetón, 41</span><i aria-hidden="true">✦</i><span>Plaza Bilbao, 2</span><i aria-hidden="true">✦</i><span>San Juan, 11</span><i aria-hidden="true">✦</i></span></div></div>
-<section aria-labelledby="choose-title" class="menu-selector container" id="cartas"><h2 data-i18n="choose_menu" id="choose-title">Nuestras cartas</h2><div class="menu-choices"><a class="menu-choice" href="brunch.html"><img alt="" height="480" loading="lazy" src="./img/brunch-plaza-bilbao.webp" width="720"/><div class="choice-caption"><div><small>Plaza Bilbao, 2</small><h3>OBAIA Brunch</h3></div><span aria-hidden="true">↗</span></div></a><a class="menu-choice" href="carta.html"><img alt="" height="480" loading="lazy" src="./img/obaia_bowl_menu.webp" width="720"/><div class="choice-caption"><div><small>Açaí &amp; Juice Bar</small><h3>OBAIA Açaís</h3></div><span aria-hidden="true">↗</span></div></a></div></section>
-<section aria-labelledby="community-title" class="community-section" id="comunidad"><div class="community-inner"><div class="community-copy"><p class="community-kicker">COMUNIDAD OBAIA</p><h2 id="community-title">Tu próxima visita<br/>empieza aquí.</h2><p>Un espacio para quienes vuelven. Entra en nuestra comunidad y accede a los cupones de nuestro programa de fidelidad.</p><a class="community-cta" href="https://qr.obaia.net/" rel="noopener noreferrer" target="_blank">Descubre tus cupones</a></div><div aria-hidden="true" class="community-art"><div class="community-orbit"></div><div class="community-ticket"><img alt="" height="48" src="./assets/brand/logo-principal-oficial.svg" width="190"/><span>UN POCO MÁS DE OBAIA</span><img alt="" class="community-mascot" height="140" src="./assets/brand/mascota-oficial.svg" width="110"/><div class="ticket-stamps"><i>✦</i><i>✦</i><i>✦</i></div><span>TU COMUNIDAD · TUS CUPONES</span></div></div></div></section>
+<section aria-labelledby="choose-title" class="menu-selector container" id="cartas"><h2 data-i18n="choose_menu" id="choose-title">Nuestras cartas</h2><div class="menu-choices"><a class="menu-choice" href="brunch.html"><img alt="" height="480" loading="lazy" src="./img/momentos/fachada-brunch.webp" width="720"/><div class="choice-caption"><div><small>Plaza Bilbao, 2</small><h3>OBAIA Brunch</h3></div><span aria-hidden="true">↗</span></div></a><a class="menu-choice" href="carta.html"><img alt="" height="480" loading="lazy" src="./img/obaia_bowl_menu.webp" width="720"/><div class="choice-caption"><div><small>Fermín Calbetón, 41 · San Juan, 11</small><h3>OBAIA Açaís</h3></div><span aria-hidden="true">↗</span></div></a></div></section>
+<section aria-labelledby="community-title" class="community-section" id="comunidad"><div class="community-inner"><div class="community-copy"><p class="community-kicker" data-i18n="community_kicker">COMUNIDAD OBAIA</p><h2 data-i18n="community_title" id="community-title">Tu próxima visita<br/>empieza aquí.</h2><p data-i18n="community_description">Un espacio para quienes vuelven. Entra en nuestra comunidad y accede a los cupones de nuestro programa de fidelidad.</p><a class="community-cta" data-i18n="community_cta" href="https://qr.obaia.net/" rel="noopener noreferrer" target="_blank">Descubre tus cupones</a></div><div aria-hidden="true" class="community-art"><div class="community-orbit"></div><div class="community-ticket"><img alt="" height="48" src="./assets/brand/logo-principal-oficial.svg" width="190"/><span>UN POCO MÁS DE OBAIA</span><img alt="" class="community-mascot" height="140" src="./assets/brand/mascota-oficial.svg" width="110"/><div class="ticket-stamps"><i>✦</i><i>✦</i><i>✦</i></div><span>TU COMUNIDAD · TUS CUPONES</span></div></div></div></section>
 <section class="temporada" id="temporada">
 <div class="container text-center fade-up">
 <span class="capsule" data-i18n="season_tag" style="color: var(--baie); margin-bottom: 1rem">Edición Limitada</span>
@@ -1307,6 +1305,8 @@
 </div>
 </section>
 <!-- PRODUCTOS -->
+<div id="v2-home-gallery"></div>
+<div id="v2-home-additions"></div>
 <section aria-labelledby="productos-heading" class="productos" id="productos">
 <div class="productos-header fade-up">
 <h2 class="productos-title" data-i18n="prod_title" id="productos-heading">
@@ -1446,7 +1446,7 @@
 <cite class="resena-name" style="font-style: normal">Jon Lopez Aguado.</cite>
 </article>
 </div>
-<div class="review-action"><p>¿Has compartido un momento con nosotros?</p><details class="review-picker"><summary class="review-cta"><span aria-hidden="true" class="google-review-icon"><img alt="" height="24" src="./assets/brand/google-g.svg" width="24"/></span><span class="review-cta-label">Déjanos tu reseña en Google</span></summary><p>Elige el local que has visitado:</p><div class="review-locations"><a href="https://search.google.com/local/writereview?placeid=ChIJEUq6j8mlUQ0RAxQ7kRNnfYg" rel="noopener noreferrer" target="_blank">San Juan, 11</a><a href="https://search.google.com/local/writereview?placeid=ChIJcWVzXrmlUQ0Rv8jiQhvOcak" rel="noopener noreferrer" target="_blank">Plaza Bilbao, 2</a><a href="https://search.google.com/local/writereview?placeid=ChIJP1CdWWSlUQ0RxGNFSdHjddg" rel="noopener noreferrer" target="_blank">Fermín Calbetón, 41</a></div></details></div></section>
+<div class="review-action"><p data-i18n="review_prompt">¿Has compartido un momento con nosotros?</p><details class="review-picker"><summary class="review-cta"><span aria-hidden="true" class="google-review-icon"><img alt="" height="24" src="./assets/brand/google-g.svg" width="24"/></span><span class="review-cta-label" data-i18n="review_cta">Déjanos tu reseña en Google</span></summary><p data-i18n="review_location">Elige el local que has visitado:</p><div class="review-locations"><a href="https://search.google.com/local/writereview?placeid=ChIJEUq6j8mlUQ0RAxQ7kRNnfYg" rel="noopener noreferrer" target="_blank">San Juan, 11</a><a href="https://search.google.com/local/writereview?placeid=ChIJcWVzXrmlUQ0Rv8jiQhvOcak" rel="noopener noreferrer" target="_blank">Plaza Bilbao, 2</a><a href="https://search.google.com/local/writereview?placeid=ChIJP1CdWWSlUQ0RxGNFSdHjddg" rel="noopener noreferrer" target="_blank">Fermín Calbetón, 41</a></div></details></div></section>
 </main>
 <!-- FOOTER -->
 <footer>
@@ -1457,7 +1457,6 @@
 </svg>
 </div>
 <p class="footer-tagline subtitle">Açaí &amp; juice bar</p>
-
 <div class="footer-grid">
 <div>
 <h3 class="footer-col-title" data-i18n="footer_loc">Ubicación</h3>
@@ -1715,17 +1714,9 @@
         },
       };
 
-      function detectInitialLanguage(translations, preferred, primary) {
-        const supported = lang => typeof lang === "string" && Object.prototype.hasOwnProperty.call(translations, lang);
-        const candidates = [...(preferred || []), primary];
-        for (const candidate of candidates) {
-          const lang = String(candidate || "").toLowerCase().split(/[-_]/)[0];
-          if (supported(lang)) return lang;
-        }
-        return "es";
-      }
-
+      translations.fr = {"choose_menu": "Nos cartes", "pb_title": "Brunch à Plaza Bilbao", "pb_intro": "Açaí, brunch, café et menu du jour au centre de Donostia.", "pb_link": "Découvrir Plaza Bilbao", "pb_pending": "La carte complète sera disponible ici.", "pb_map": "Itinéraire", "nav_historia": "HISTOIRE", "nav_productos": "PRODUITS", "nav_carta": "CARTE", "nav_resenas": "AVIS", "hero_badge": "100 % naturel", "title_menu": "VOIR LES DEUX CARTES", "hero_tagline": "Açaí & Juicy Bar", "hist_title": "BIEN PLUS<br />QU’UN BOWL.", "hist_subtitle": "Une texture onctueuse, des ingrédients frais et une belle énergie.", "hist_p1": "Chez OBAIA, bien-être rime avec plaisir. Fruits, légumes, extraction à froid… sans ajouts inutiles. Ici, les saveurs sont pures et la texture ne contient pas de glace.", "hist_p2": "Un oasis de détente au cœur de Donostia. Personnalisez chaque bowl avec les garnitures qui vous apportent ce dont vous avez besoin : de l’énergie ou un moment de bonheur.", "prod_title": "NOTRE ESSENCE", "prod_tag1": "Fait maison", "prod_desc1": "Açaí premium, pur et onctueux, sans glace, à garnir de vos toppings préférés.", "prod_desc2": "Extraction à froid pour préserver les vitamines et les nutriments des fruits et légumes.", "prod_desc3": "Smoothies fonctionnels et 100 % naturels. Un plein d’énergie au quotidien.", "prod_desc4": "Découvrez notre sélection d’açaí, de smoothies et de jus pressés à froid.", "menu_subtitle": "Sain et délicieux", "menu_classic_desc": "Base d’açaí pur, banane, granola artisanal, fraises et noix de coco râpée.", "menu_badge_top": "Meilleures ventes", "menu_protein_desc": "Base d’açaí, protéine végétale, beurre de cacahuète et chia.", "menu_detox_desc": "Pomme verte, céleri, épinards, concombre et citron.", "rev_tag": "Communauté", "rev_title": "LA FAMILLE OBAIA", "rev_1": "« Vini nous a très bien accueillis et tout expliqué. Le bowl d’açaí est incroyable ! »", "rev_2": "« Un endroit formidable ! Un accueil excellent et des combinaisons d’açaí incroyables. Des fruits frais et de belles portions. J’y retournerai dès que possible ! »", "rev_3": "« Parmi les meilleurs produits de San Sebastián : des fruits de qualité et des saveurs réussies. Un excellent travail, tant pour le lieu que pour l’accueil. »", "footer_loc": "Adresse", "footer_hours": "Horaires", "footer_contact": "Contact", "legal_privacy": "Confidentialité", "legal_cookies": "Cookies", "legal_notice": "Mentions légales", "season_tag": "Édition limitée", "season_title": "SÉLECTION DE SAISON", "nav_temporada": "SAISON", "season_subtitle": "Des propositions exclusives élaborées avec les ingrédients locaux de saison.", "season_item1_name": "Fraises au chocolat", "season_item1_desc": "Des fraises nappées à la minute de chocolat noir fondu à 70 %.", "season_item2_name": "Overnight Chia", "season_item2_desc": "Pudding de chia au lait de coco artisanal, fruits rouges et miel.", "season_item3_name": "Shot de gingembre", "season_item3_desc": "De l’énergie pure : gingembre frais pressé à froid, citron et pomme."};
       function changeLanguage(lang) {
+        if (!translations[lang]) lang = "es";
         document.documentElement.lang = lang;
 
         // Actualizar textos normales
@@ -1744,6 +1735,14 @@
           }
         });
 
+        // Actualizar botones idioma
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.id === `btn-${lang}`);
+          btn.setAttribute(
+            "aria-pressed",
+            btn.id === `btn-${lang}` ? "true" : "false",
+          );
+        });
       }
 
       document.addEventListener("DOMContentLoaded", () => {
@@ -1756,7 +1755,9 @@
         });
 
         // Idioma inicial
-        const startLang = detectInitialLanguage(translations, navigator.languages, navigator.language);
+        const browserLang = navigator.language.split("-")[0];
+        const startLang =
+          translations[browserLang] ? browserLang : "es";
         changeLanguage(startLang);
 
         // Navbar scroll
@@ -1794,5 +1795,5 @@
           .forEach((el) => observer.observe(el));
       });
     </script>
-</body>
+<script defer="True" src="/assets/v2-public.js?v=publica-1"></script></body>
 </html>

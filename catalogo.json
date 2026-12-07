@@ -1,0 +1,2170 @@
+{
+  "categories": [
+    {
+      "id": "bowls",
+      "name": {
+        "es": "Açaí con guarana",
+        "en": "Açaí with guarana",
+        "eu": "Açaía guaranarekin",
+        "fr": "Açaí au guarana"
+      },
+      "subtitle": {
+        "es": "Nuestra especialidad",
+        "en": "Our speciality",
+        "eu": "Gure espezialitatea",
+        "fr": "Notre spécialité"
+      },
+      "image": "obaia-acai",
+      "order": 0
+    },
+    {
+      "id": "salados",
+      "name": {
+        "es": "Tostadas",
+        "en": "Toast",
+        "eu": "Tostadak",
+        "fr": "Tartines"
+      },
+      "subtitle": {
+        "es": "Pan de masa madre · Opción sin gluten",
+        "en": "Sourdough bread · Gluten-free option",
+        "eu": "Ore amako ogia · Glutenik gabeko aukera",
+        "fr": "Pain au levain · Option sans gluten"
+      },
+      "image": "tostada-jamon",
+      "order": 1
+    },
+    {
+      "id": "dulces",
+      "name": {
+        "es": "Bowls",
+        "en": "Bowls",
+        "eu": "Bowls",
+        "fr": "Bowls"
+      },
+      "subtitle": {
+        "es": "Dulces y salados",
+        "en": "Sweet and savoury",
+        "eu": "Gozoak eta gaziak",
+        "fr": "Sucrés et salés"
+      },
+      "image": "overnight-actual",
+      "order": 2
+    },
+    {
+      "id": "bebidas",
+      "name": {
+        "es": "Cafés y más",
+        "en": "Coffee & more",
+        "eu": "Kafeak eta gehiago",
+        "fr": "Cafés et plus"
+      },
+      "subtitle": {
+        "es": "Café, chocolate e infusiones",
+        "en": "Coffee, chocolate and herbal teas",
+        "eu": "Kafea, txokolatea eta infusioak",
+        "fr": "Café, chocolat et infusions"
+      },
+      "image": "brunch-cup",
+      "order": 3
+    },
+    {
+      "id": "zumos",
+      "name": {
+        "es": "Zumos y super zumos",
+        "en": "Juices and super juices",
+        "eu": "Zukuak eta super zukuak",
+        "fr": "Jus et super jus"
+      },
+      "subtitle": {
+        "es": "100 % prensados en frío",
+        "en": "100% cold-pressed",
+        "eu": "%100 hotzean prentsatuak",
+        "fr": "100 % pressés à froid"
+      },
+      "image": "power-green",
+      "order": 4
+    },
+    {
+      "id": "smoothies",
+      "name": {
+        "es": "Smoothies y batidos",
+        "en": "Smoothies & milkshakes",
+        "eu": "Smoothieak eta irabiakiak",
+        "fr": "Smoothies et milkshakes"
+      },
+      "subtitle": {
+        "es": "Con leche o agua filtrada",
+        "en": "With milk or filtered water",
+        "eu": "Esnearekin edo ur iragaziarekin",
+        "fr": "Au lait ou à l’eau filtrée"
+      },
+      "image": "fresh-pink",
+      "order": 5
+    }
+  ],
+  "subcategories": [
+    {
+      "id": "cafes",
+      "category": "bebidas",
+      "name": {
+        "es": "Cafés",
+        "en": "Coffee",
+        "eu": "Kafeak",
+        "fr": "Cafés"
+      },
+      "order": 0
+    },
+    {
+      "id": "chocolate",
+      "category": "bebidas",
+      "name": {
+        "es": "Chocolate",
+        "en": "Chocolate",
+        "eu": "Txokolatea",
+        "fr": "Chocolat"
+      },
+      "order": 1
+    },
+    {
+      "id": "lattes",
+      "category": "bebidas",
+      "name": {
+        "es": "Lattes especiales",
+        "en": "Special lattes",
+        "eu": "Latte bereziak",
+        "fr": "Lattes spéciaux"
+      },
+      "order": 2
+    },
+    {
+      "id": "tes",
+      "category": "bebidas",
+      "name": {
+        "es": "Tés e infusiones",
+        "en": "Tea & herbal infusions",
+        "eu": "Teak eta infusioak",
+        "fr": "Thés et infusions"
+      },
+      "order": 3
+    },
+    {
+      "id": "naturales",
+      "category": "zumos",
+      "name": {
+        "es": "Zumos naturales",
+        "en": "Natural juices",
+        "eu": "Zuku naturalak",
+        "fr": "Jus naturels"
+      },
+      "order": 4
+    },
+    {
+      "id": "super",
+      "category": "zumos",
+      "name": {
+        "es": "Super zumos",
+        "en": "Super juices",
+        "eu": "Super zukuak",
+        "fr": "Super jus"
+      },
+      "order": 5
+    },
+    {
+      "id": "agua",
+      "category": "smoothies",
+      "name": {
+        "es": "Con agua filtrada",
+        "en": "With filtered water",
+        "eu": "Ur iragaziarekin",
+        "fr": "À l’eau filtrée"
+      },
+      "order": 6
+    },
+    {
+      "id": "leche",
+      "category": "smoothies",
+      "name": {
+        "es": "Con leche",
+        "en": "With milk",
+        "eu": "Esnearekin",
+        "fr": "Au lait"
+      },
+      "order": 7
+    },
+    {
+      "id": "bowls-dulces",
+      "category": "dulces",
+      "name": {
+        "es": "Dulces",
+        "en": "Sweet",
+        "eu": "Gozoak",
+        "fr": "Sucrés"
+      },
+      "order": 0
+    },
+    {
+      "id": "bowls-salados",
+      "category": "dulces",
+      "name": {
+        "es": "Salados",
+        "en": "Savoury",
+        "eu": "Gaziak",
+        "fr": "Salés"
+      },
+      "order": 1
+    }
+  ],
+  "products": [
+    {
+      "id": "bowls-tropical",
+      "category": "bowls",
+      "subcategory": "",
+      "name": {
+        "es": "Tropical",
+        "en": "Tropical",
+        "eu": "Tropical",
+        "fr": "Tropical"
+      },
+      "description": {
+        "es": "Plátano, mango, piña, granola.",
+        "en": "Banana, mango, pineapple, granola.",
+        "eu": "Platanoa, mangoa, anana, granola.",
+        "fr": "Banane, mangue, ananas, granola."
+      },
+      "price": null,
+      "brand": "",
+      "image": "acai-mango",
+      "order": 0
+    },
+    {
+      "id": "bowls-obaia",
+      "category": "bowls",
+      "subcategory": "",
+      "name": {
+        "es": "Obaia",
+        "en": "Obaia",
+        "eu": "Obaia",
+        "fr": "Obaia"
+      },
+      "description": {
+        "es": "Plátano, kiwi, fresa, granola.",
+        "en": "Banana, kiwi, strawberry, granola.",
+        "eu": "Platanoa, kiwia, marrubia, granola.",
+        "fr": "Banane, kiwi, fraise, granola."
+      },
+      "price": null,
+      "brand": "",
+      "image": "obaia-acai",
+      "order": 1
+    },
+    {
+      "id": "bowls-berries",
+      "category": "bowls",
+      "subcategory": "",
+      "name": {
+        "es": "Berries",
+        "en": "Berries",
+        "eu": "Berries",
+        "fr": "Berries"
+      },
+      "description": {
+        "es": "Plátano, arándanos, fresa, granola.",
+        "en": "Banana, blueberries, strawberry, granola.",
+        "eu": "Platanoa, ahabiak, marrubia, granola.",
+        "fr": "Banane, myrtilles, fraise, granola."
+      },
+      "price": null,
+      "brand": "",
+      "image": "acai-berries",
+      "order": 2
+    },
+    {
+      "id": "salados-salmon",
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Salmón",
+        "en": "Salmon",
+        "eu": "Izokina",
+        "fr": "Saumon"
+      },
+      "description": {
+        "es": "Salmón ahumado, eneldo, lima, salsa tzatziki (pepino, ajo, menta, yogur griego, AOVE).",
+        "en": "Smoked salmon, dill, lime, tzatziki sauce (cucumber, garlic, mint, Greek yoghurt, extra virgin olive oil).",
+        "eu": "Izokin ketua, aneta, lima, tzatziki saltsa (pepinoa, baratxuria, menda, jogurt grekoa, oliba-olio birjina estra).",
+        "fr": "Saumon fumé, aneth, citron vert, sauce tzatziki (concombre, ail, menthe, yaourt grec, huile d’olive vierge extra)."
+      },
+      "price": 1100,
+      "brand": "",
+      "image": "",
+      "order": 3
+    },
+    {
+      "id": "salados-jamon-iberico",
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Jamón ibérico",
+        "en": "Iberian ham",
+        "eu": "Urdaiazpiko iberikoa",
+        "fr": "Jambon ibérique"
+      },
+      "description": {
+        "es": "Tomate recién rallado, AOVE, rúcula.",
+        "en": "Freshly grated tomato, extra virgin olive oil, rocket.",
+        "eu": "Tomate birrindu berria, oliba-olio birjina estra, errukula.",
+        "fr": "Tomate fraîchement râpée, huile d’olive vierge extra, roquette."
+      },
+      "price": 950,
+      "brand": "",
+      "image": "tostada-jamon",
+      "order": 4
+    },
+    {
+      "id": "salados-queso-de-cabra-y-miel",
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Queso de cabra y miel",
+        "en": "Goat’s cheese and honey",
+        "eu": "Ahuntz-gazta eta eztia",
+        "fr": "Fromage de chèvre et miel"
+      },
+      "description": {
+        "es": "Tomate cherry, nueces, boquerones, rúcula y lima.",
+        "en": "Cherry tomatoes, walnuts, anchovies, rocket and lime.",
+        "eu": "Cherry tomateak, intxaurrak, antxoak, errukula eta lima.",
+        "fr": "Tomates cerises, noix, anchois, roquette et citron vert."
+      },
+      "price": 850,
+      "brand": "",
+      "image": "",
+      "order": 5
+    },
+    {
+      "id": "salados-aguacate",
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Aguacate",
+        "en": "Avocado",
+        "eu": "Ahuakatea",
+        "fr": "Avocat"
+      },
+      "description": {
+        "es": "AOVE, sésamo, lima y rúcula.",
+        "en": "Extra virgin olive oil, sesame, lime and rocket.",
+        "eu": "Oliba-olio birjina estra, sesamoa, lima eta errukula.",
+        "fr": "Huile d’olive vierge extra, sésame, citron vert et roquette."
+      },
+      "price": 750,
+      "brand": "",
+      "image": "",
+      "order": 6
+    },
+    {
+      "id": "salados-mantequilla",
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Mantequilla",
+        "en": "Butter",
+        "eu": "Gurina",
+        "fr": "Beurre"
+      },
+      "description": {
+        "es": "Con mermelada.",
+        "en": "With jam.",
+        "eu": "Marmeladarekin.",
+        "fr": "Avec de la confiture."
+      },
+      "price": 550,
+      "brand": "",
+      "image": "",
+      "order": 7
+    },
+    {
+      "id": "salados-pan-con-tomate",
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Pan con tomate",
+        "en": "Tomato toast",
+        "eu": "Ogia tomatearekin",
+        "fr": "Pain à la tomate"
+      },
+      "description": {
+        "es": "Tomate recién rallado y AOVE.",
+        "en": "Freshly grated tomato and extra virgin olive oil.",
+        "eu": "Tomate birrindu berria eta oliba-olio birjina estra.",
+        "fr": "Tomate fraîchement râpée et huile d’olive vierge extra."
+      },
+      "price": 490,
+      "brand": "",
+      "image": "",
+      "order": 8
+    },
+    {
+      "id": "dulces-yogur-griego",
+      "category": "dulces",
+      "subcategory": "bowls-dulces",
+      "name": {
+        "es": "Yogur griego",
+        "en": "Greek yoghurt",
+        "eu": "Jogurt grekoa",
+        "fr": "Yaourt grec"
+      },
+      "description": {
+        "es": "Compota de manzana bio, granola casera sin gluten, fruta fresca y salsa a elegir.",
+        "en": "Organic apple compote, homemade gluten-free granola, fresh fruit and your choice of sauce.",
+        "eu": "Sagar-konpota ekologikoa, etxeko glutenik gabeko granola, fruta freskoa eta aukerako saltsa.",
+        "fr": "Compote de pommes bio, granola maison sans gluten, fruits frais et sauce au choix."
+      },
+      "price": 950,
+      "brand": "",
+      "image": "",
+      "order": 9
+    },
+    {
+      "id": "dulces-ensalada-de-frutas",
+      "category": "dulces",
+      "subcategory": "bowls-dulces",
+      "name": {
+        "es": "Ensalada de frutas",
+        "en": "Fruit salad",
+        "eu": "Fruta-entsalada",
+        "fr": "Salade de fruits"
+      },
+      "description": {
+        "es": "Fruta fresca, concentrado de aloe vera bio, naranja exprimida y miel.",
+        "en": "Fresh fruit, organic aloe vera concentrate, squeezed orange and honey.",
+        "eu": "Fruta freskoa, aloe vera ekologikoaren kontzentratua, laranja-zukua eta eztia.",
+        "fr": "Fruits frais, concentré d’aloe vera bio, jus d’orange pressée et miel."
+      },
+      "price": 850,
+      "brand": "",
+      "image": "ensalada-frutas",
+      "order": 10
+    },
+    {
+      "id": "bebidas-espresso",
+      "category": "bebidas",
+      "subcategory": "cafes",
+      "name": {
+        "es": "Espresso",
+        "en": "Espresso",
+        "eu": "Espresso",
+        "fr": "Espresso"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 200,
+      "brand": "",
+      "image": "",
+      "order": 11
+    },
+    {
+      "id": "bebidas-espresso-doble",
+      "category": "bebidas",
+      "subcategory": "cafes",
+      "name": {
+        "es": "Espresso doble",
+        "en": "Double espresso",
+        "eu": "Espresso bikoitza",
+        "fr": "Double espresso"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 260,
+      "brand": "",
+      "image": "",
+      "order": 12
+    },
+    {
+      "id": "bebidas-americano",
+      "category": "bebidas",
+      "subcategory": "cafes",
+      "name": {
+        "es": "Americano",
+        "en": "Americano",
+        "eu": "Americano",
+        "fr": "Café allongé"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 250,
+      "brand": "",
+      "image": "",
+      "order": 13
+    },
+    {
+      "id": "bebidas-cortado",
+      "category": "bebidas",
+      "subcategory": "cafes",
+      "name": {
+        "es": "Cortado",
+        "en": "Cortado",
+        "eu": "Cortado",
+        "fr": "Café noisette"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 220,
+      "brand": "",
+      "image": "",
+      "order": 14
+    },
+    {
+      "id": "bebidas-cafe-con-leche",
+      "category": "bebidas",
+      "subcategory": "cafes",
+      "name": {
+        "es": "Café con leche",
+        "en": "Coffee with milk",
+        "eu": "Kafesnea",
+        "fr": "Café au lait"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 260,
+      "brand": "",
+      "image": "",
+      "order": 15
+    },
+    {
+      "id": "bebidas-cappuccino",
+      "category": "bebidas",
+      "subcategory": "cafes",
+      "name": {
+        "es": "Cappuccino",
+        "en": "Cappuccino",
+        "eu": "Cappuccino",
+        "fr": "Cappuccino"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 350,
+      "brand": "",
+      "image": "",
+      "order": 16
+    },
+    {
+      "id": "zumos-naranja",
+      "category": "zumos",
+      "subcategory": "naturales",
+      "name": {
+        "es": "Naranja",
+        "en": "Orange",
+        "eu": "Laranja",
+        "fr": "Orange"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 450,
+      "brand": "",
+      "image": "naranja",
+      "order": 17
+    },
+    {
+      "id": "zumos-manzana",
+      "category": "zumos",
+      "subcategory": "naturales",
+      "name": {
+        "es": "Manzana",
+        "en": "Apple",
+        "eu": "Sagarra",
+        "fr": "Pomme"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 450,
+      "brand": "",
+      "image": "manzana",
+      "order": 18
+    },
+    {
+      "id": "zumos-limonada-casera",
+      "category": "zumos",
+      "subcategory": "naturales",
+      "name": {
+        "es": "Limonada casera",
+        "en": "Homemade lemonade",
+        "eu": "Etxeko limonada",
+        "fr": "Limonade maison"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 450,
+      "brand": "",
+      "image": "limonada-casera",
+      "order": 19
+    },
+    {
+      "id": "zumos-agua-de-coco",
+      "category": "zumos",
+      "subcategory": "naturales",
+      "name": {
+        "es": "Agua de coco",
+        "en": "Coconut water",
+        "eu": "Koko-ura",
+        "fr": "Eau de coco"
+      },
+      "description": {
+        "es": "Con aloe vera bio.",
+        "en": "With organic aloe vera.",
+        "eu": "Aloe vera ekologikoarekin.",
+        "fr": "Avec de l’aloe vera bio."
+      },
+      "price": 450,
+      "brand": "",
+      "image": "",
+      "order": 20
+    },
+    {
+      "id": "zumos-te-mate-hibiscus",
+      "category": "zumos",
+      "subcategory": "naturales",
+      "name": {
+        "es": "Té mate hibiscus",
+        "en": "Mate & hibiscus tea",
+        "eu": "Mate eta hibisko tea",
+        "fr": "Thé maté hibiscus"
+      },
+      "description": {
+        "es": "Con zumo de naranja y miel.",
+        "en": "With orange juice and honey.",
+        "eu": "Laranja-zukuarekin eta eztiarekin.",
+        "fr": "Avec du jus d’orange et du miel."
+      },
+      "price": 450,
+      "brand": "",
+      "image": "",
+      "order": 21
+    },
+    {
+      "id": "super-zumos-good-vibes",
+      "category": "zumos",
+      "subcategory": "super",
+      "name": {
+        "es": "Good Vibes",
+        "en": "Good Vibes",
+        "eu": "Good Vibes",
+        "fr": "Good Vibes"
+      },
+      "description": {
+        "es": "Naranja, lima, zanahoria, cúrcuma, pimienta.",
+        "en": "Orange, lime, carrot, turmeric, pepper.",
+        "eu": "Laranja, lima, azenarioa, kurkuma, piperbeltza.",
+        "fr": "Orange, citron vert, carotte, curcuma, poivre."
+      },
+      "price": 750,
+      "brand": "",
+      "image": "good-vibes",
+      "order": 22
+    },
+    {
+      "id": "super-zumos-power-green",
+      "category": "zumos",
+      "subcategory": "super",
+      "name": {
+        "es": "Power Green",
+        "en": "Power Green",
+        "eu": "Power Green",
+        "fr": "Power Green"
+      },
+      "description": {
+        "es": "Manzana, pepino, kale, espinaca, menta, jengibre.",
+        "en": "Apple, cucumber, kale, spinach, mint, ginger.",
+        "eu": "Sagarra, pepinoa, kalea, espinaka, menda, jengibrea.",
+        "fr": "Pomme, concombre, chou kale, épinards, menthe, gingembre."
+      },
+      "price": 750,
+      "brand": "",
+      "image": "power-green",
+      "order": 23
+    },
+    {
+      "id": "super-zumos-antioxidante",
+      "category": "zumos",
+      "subcategory": "super",
+      "name": {
+        "es": "Antioxidante",
+        "en": "Antioxidant",
+        "eu": "Antioxidatzailea",
+        "fr": "Antioxydant"
+      },
+      "description": {
+        "es": "Naranja, manzana, remolacha, lima, apio.",
+        "en": "Orange, apple, beetroot, lime, celery.",
+        "eu": "Laranja, sagarra, erremolatxa, lima, apioa.",
+        "fr": "Orange, pomme, betterave, citron vert, céleri."
+      },
+      "price": 750,
+      "brand": "",
+      "image": "antioxidante",
+      "order": 24
+    },
+    {
+      "id": "smoothies-hidra",
+      "category": "smoothies",
+      "subcategory": "agua",
+      "name": {
+        "es": "Hidra+",
+        "en": "Hidra+",
+        "eu": "Hidra+",
+        "fr": "Hidra+"
+      },
+      "description": {
+        "es": "Piña, coco, agave, agua de coco, aceite de coco MCT.",
+        "en": "Pineapple, coconut, agave, coconut water, MCT coconut oil.",
+        "eu": "Anana, kokoa, agabea, koko-ura, MCT koko-olioa.",
+        "fr": "Ananas, noix de coco, agave, eau de coco, huile de coco MCT."
+      },
+      "price": 950,
+      "brand": "",
+      "image": "",
+      "order": 25,
+      "best": true
+    },
+    {
+      "id": "smoothies-gold",
+      "category": "smoothies",
+      "subcategory": "agua",
+      "name": {
+        "es": "Gold",
+        "en": "Gold",
+        "eu": "Gold",
+        "fr": "Gold"
+      },
+      "description": {
+        "es": "Piña, mango, maracuyá, coco, cúrcuma, agave.",
+        "en": "Pineapple, mango, passion fruit, coconut, turmeric, agave.",
+        "eu": "Anana, mangoa, pasio-fruta, kokoa, kurkuma, agabea.",
+        "fr": "Ananas, mangue, fruit de la passion, noix de coco, curcuma, agave."
+      },
+      "price": 950,
+      "brand": "",
+      "image": "tropical-gold",
+      "order": 26
+    },
+    {
+      "id": "smoothies-hulk",
+      "category": "smoothies",
+      "subcategory": "agua",
+      "name": {
+        "es": "Hulk",
+        "en": "Hulk",
+        "eu": "Hulk",
+        "fr": "Hulk"
+      },
+      "description": {
+        "es": "Kale, espinaca, mango, agave, espirulina y jengibre.",
+        "en": "Kale, spinach, mango, agave, spirulina and ginger.",
+        "eu": "Kalea, espinaka, mangoa, agabea, espirulina eta jengibrea.",
+        "fr": "Chou kale, épinards, mangue, agave, spiruline et gingembre."
+      },
+      "price": 950,
+      "brand": "",
+      "image": "",
+      "order": 27
+    },
+    {
+      "id": "smoothies-fresh-pink",
+      "category": "smoothies",
+      "subcategory": "agua",
+      "name": {
+        "es": "Fresh Pink",
+        "en": "Fresh Pink",
+        "eu": "Fresh Pink",
+        "fr": "Fresh Pink"
+      },
+      "description": {
+        "es": "Pitaya, mango, agave, piña, açaí, lima y colágeno.",
+        "en": "Pitaya, mango, agave, pineapple, açaí, lime and collagen.",
+        "eu": "Pitaia, mangoa, agabea, anana, açaía, lima eta kolagenoa.",
+        "fr": "Pitaya, mangue, agave, ananas, açaí, citron vert et collagène."
+      },
+      "price": 1050,
+      "brand": "",
+      "image": "fresh-pink",
+      "order": 28
+    },
+    {
+      "id": "smoothies-berry",
+      "category": "smoothies",
+      "subcategory": "agua",
+      "name": {
+        "es": "Berry",
+        "en": "Berry",
+        "eu": "Berry",
+        "fr": "Berry"
+      },
+      "description": {
+        "es": "Fresa, mora, frambuesa, menta y agave.",
+        "en": "Strawberry, blackberry, raspberry, mint and agave.",
+        "eu": "Marrubia, masusta, mugurdia, menda eta agabea.",
+        "fr": "Fraise, mûre, framboise, menthe et agave."
+      },
+      "price": 600,
+      "brand": "",
+      "image": "",
+      "order": 29
+    },
+    {
+      "id": "batidos-popeye",
+      "category": "smoothies",
+      "subcategory": "leche",
+      "name": {
+        "es": "Popeye",
+        "en": "Popeye",
+        "eu": "Popeye",
+        "fr": "Popeye"
+      },
+      "description": {
+        "es": "Açaí bio con guaraná, fresa, plátano, proteína whey de vainilla.",
+        "en": "Organic açaí with guarana, strawberry, banana, vanilla whey protein.",
+        "eu": "Açaí ekologikoa guaranarekin, marrubia, platanoa, banillazko whey proteina.",
+        "fr": "Açaí bio au guarana, fraise, banane, protéine whey à la vanille."
+      },
+      "price": 950,
+      "brand": "",
+      "image": "popeye",
+      "order": 30
+    },
+    {
+      "id": "batidos-choco-loko",
+      "category": "smoothies",
+      "subcategory": "leche",
+      "name": {
+        "es": "Choco Loko",
+        "en": "Choco Loko",
+        "eu": "Choco Loko",
+        "fr": "Choco Loko"
+      },
+      "description": {
+        "es": "Plátano, cacao, maca, canela, crema de cacahuete, almendra.",
+        "en": "Banana, cocoa, maca, cinnamon, peanut butter, almond.",
+        "eu": "Platanoa, kakaoa, maka, kanela, kakahuete-krema, almendra.",
+        "fr": "Banane, cacao, maca, cannelle, beurre de cacahuète, amande."
+      },
+      "price": 950,
+      "brand": "",
+      "image": "choco-loko",
+      "order": 31
+    },
+    {
+      "id": "batidos-platano-fresa",
+      "category": "smoothies",
+      "subcategory": "leche",
+      "name": {
+        "es": "Plátano fresa",
+        "en": "Banana strawberry",
+        "eu": "Platanoa eta marrubia",
+        "fr": "Banane fraise"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 600,
+      "brand": "",
+      "image": "platano-fresa",
+      "order": 32
+    },
+    {
+      "id": "flat-white",
+      "category": "bebidas",
+      "subcategory": "cafes",
+      "name": {
+        "es": "Flat White",
+        "en": "Flat White",
+        "eu": "Flat White",
+        "fr": "Flat White"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 350,
+      "brand": "",
+      "image": "",
+      "order": 16.5
+    },
+    {
+      "id": "chocolate-obaia",
+      "category": "bebidas",
+      "subcategory": "chocolate",
+      "name": {
+        "es": "Chocolate Obaia",
+        "en": "Chocolate Obaia",
+        "eu": "Chocolate Obaia",
+        "fr": "Chocolate Obaia"
+      },
+      "description": {
+        "es": "Especialidad de la casa, con un toque de flor de sal y nuestra nata montada casera.",
+        "en": "House speciality, with a touch of fleur de sel and our homemade whipped cream.",
+        "eu": "Etxeko espezialitatea, gatz-lore ukituarekin eta gure etxeko esnegain harrotuarekin.",
+        "fr": "Spécialité de la maison, avec une touche de fleur de sel et notre chantilly maison."
+      },
+      "price": 450,
+      "brand": "",
+      "image": "",
+      "order": 34
+    },
+    {
+      "id": "chai-latte-obaia",
+      "category": "bebidas",
+      "subcategory": "lattes",
+      "name": {
+        "es": "Chai latte Obaia",
+        "en": "Chai latte Obaia",
+        "eu": "Chai latte Obaia",
+        "fr": "Chai latte Obaia"
+      },
+      "description": {
+        "es": "Mezcla de especias chai, con nuestra nata montada casera.",
+        "en": "Chai spice blend with our homemade whipped cream.",
+        "eu": "Chai espezia-nahasketa, gure etxeko esnegain harrotuarekin.",
+        "fr": "Mélange d’épices chai, avec notre chantilly maison."
+      },
+      "price": 420,
+      "brand": "",
+      "image": "",
+      "order": 35
+    },
+    {
+      "id": "matcha-latte",
+      "category": "bebidas",
+      "subcategory": "lattes",
+      "name": {
+        "es": "Matcha latte",
+        "en": "Matcha latte",
+        "eu": "Matcha latte",
+        "fr": "Matcha latte"
+      },
+      "description": {
+        "es": "Originario de Japón, batido con chasen, con nuestra nata montada casera.",
+        "en": "From Japan, whisked with a chasen, with our homemade whipped cream.",
+        "eu": "Japoniakoa, chasenarekin irabiatua, gure etxeko esnegain harrotuarekin.",
+        "fr": "Originaire du Japon, fouetté au chasen, avec notre chantilly maison."
+      },
+      "price": 420,
+      "brand": "",
+      "image": "",
+      "order": 36
+    },
+    {
+      "id": "golden-latte",
+      "category": "bebidas",
+      "subcategory": "lattes",
+      "name": {
+        "es": "Golden Latte",
+        "en": "Golden Latte",
+        "eu": "Golden Latte",
+        "fr": "Golden Latte"
+      },
+      "description": {
+        "es": "Mezcla de cúrcuma, pimienta negra para activar la curcumina, jengibre, canela y aceite de coco MCT.",
+        "en": "Turmeric, black pepper to activate curcumin, ginger, cinnamon and MCT coconut oil.",
+        "eu": "Kurkuma, kurkumina aktibatzeko piperbeltza, jengibrea, kanela eta MCT koko-olioa.",
+        "fr": "Curcuma, poivre noir pour activer la curcumine, gingembre, cannelle et huile de coco MCT."
+      },
+      "price": 400,
+      "brand": "",
+      "image": "",
+      "order": 37
+    },
+    {
+      "id": "pink-latte",
+      "category": "bebidas",
+      "subcategory": "lattes",
+      "name": {
+        "es": "Pink latte",
+        "en": "Pink latte",
+        "eu": "Pink latte",
+        "fr": "Pink latte"
+      },
+      "description": {
+        "es": "Mezcla de remolacha en polvo y especias.",
+        "en": "Beetroot powder and spice blend.",
+        "eu": "Erremolatxa-hautsaren eta espezien nahasketa.",
+        "fr": "Mélange de betterave en poudre et d’épices."
+      },
+      "price": 400,
+      "brand": "",
+      "image": "",
+      "order": 38
+    },
+    {
+      "id": "tes-e-infusiones",
+      "category": "bebidas",
+      "subcategory": "tes",
+      "name": {
+        "es": "Tés e infusiones",
+        "en": "Tea & herbal infusions",
+        "eu": "Teak eta infusioak",
+        "fr": "Thés et infusions"
+      },
+      "description": {
+        "es": "",
+        "en": "",
+        "eu": "",
+        "fr": ""
+      },
+      "price": 320,
+      "brand": "",
+      "image": "",
+      "order": 39
+    },
+    {
+      "id": "bowls-overnight",
+      "category": "dulces",
+      "subcategory": "bowls-dulces",
+      "name": {
+        "es": "Overnight oat con chía",
+        "en": "Overnight oats with chia",
+        "eu": "Gauez beratutako oloa chiarekin",
+        "fr": "Overnight oats au chia"
+      },
+      "description": {
+        "es": "Base de avena y chía, con fruta y toppings.",
+        "en": "Oats and chia with fruit and toppings.",
+        "eu": "Olo eta chia oinarria, frutarekin eta toppingekin.",
+        "fr": "Base d’avoine et de chia, avec des fruits et des toppings."
+      },
+      "price": 950,
+      "brand": "",
+      "image": "overnight-actual",
+      "order": 1
+    }
+  ],
+  "extras": [
+    {
+      "id": "pan-sin-gluten",
+      "scope": "category",
+      "categories": [
+        "salados"
+      ],
+      "products": [],
+      "name": {
+        "es": "Pan sin gluten",
+        "en": "Gluten-free bread",
+        "eu": "Glutenik gabeko ogia",
+        "fr": "Pain sans gluten"
+      },
+      "price": 100,
+      "order": 0
+    },
+    {
+      "id": "huevos",
+      "scope": "category",
+      "categories": [
+        "salados"
+      ],
+      "products": [],
+      "name": {
+        "es": "Huevos, Aguacate o Jamón",
+        "en": "Eggs",
+        "eu": "Arrautzak",
+        "fr": "Œufs"
+      },
+      "price": 250,
+      "order": 1
+    },
+    {
+      "id": "salmon",
+      "scope": "category",
+      "categories": [
+        "salados"
+      ],
+      "products": [],
+      "name": {
+        "es": "Salmón",
+        "en": "Salmon",
+        "eu": "Izokina",
+        "fr": "Saumon"
+      },
+      "price": 300,
+      "order": 4
+    },
+    {
+      "id": "nata-montada-casera",
+      "scope": "category",
+      "categories": [
+        "bebidas"
+      ],
+      "products": [],
+      "name": {
+        "es": "Nata montada casera",
+        "en": "Homemade whipped cream",
+        "eu": "Etxeko esnegain harrotua",
+        "fr": "Chantilly maison"
+      },
+      "price": 50,
+      "order": 5
+    },
+    {
+      "id": "leche-vegetal",
+      "scope": "category",
+      "categories": [
+        "bebidas",
+        "smoothies"
+      ],
+      "products": [],
+      "name": {
+        "es": "Leche vegetal",
+        "en": "Plant-based milk",
+        "eu": "Landare-esnea",
+        "fr": "Lait végétal"
+      },
+      "price": 40,
+      "order": 6
+    },
+    {
+      "id": "version-fria",
+      "scope": "category",
+      "categories": [
+        "bebidas"
+      ],
+      "products": [],
+      "name": {
+        "es": "Versión fría",
+        "en": "Iced version",
+        "eu": "Bertsio hotza",
+        "fr": "Version glacée"
+      },
+      "price": 20,
+      "order": 7
+    },
+    {
+      "id": "granola-casera-sin-gluten",
+      "scope": "category",
+      "categories": [
+        "bowls"
+      ],
+      "products": [],
+      "name": {
+        "es": "Granola casera sin gluten",
+        "en": "Homemade gluten-free granola",
+        "eu": "Etxeko glutenik gabeko granola",
+        "fr": "Granola maison sans gluten"
+      },
+      "price": 100,
+      "order": 8
+    },
+    {
+      "id": "salsas-caseras",
+      "scope": "category",
+      "categories": [
+        "bowls"
+      ],
+      "products": [],
+      "name": {
+        "es": "Salsas caseras",
+        "en": "Homemade sauces",
+        "eu": "Etxeko saltsak",
+        "fr": "Sauces maison"
+      },
+      "price": 100,
+      "order": 9
+    },
+    {
+      "id": "agua-de-coco-zumo-de-naranja",
+      "scope": "category",
+      "categories": [
+        "smoothies"
+      ],
+      "products": [],
+      "name": {
+        "es": "Agua de coco / zumo de naranja",
+        "en": "Coconut water / orange juice",
+        "eu": "Koko-ura / laranja-zukua",
+        "fr": "Eau de coco / jus d’orange"
+      },
+      "price": 100,
+      "order": 10
+    },
+    {
+      "id": "superalimentos-organicos-chlorella-espirulina-acai-maca-curcuma-jengibre-colageno-whey",
+      "scope": "category",
+      "categories": [
+        "smoothies"
+      ],
+      "products": [],
+      "name": {
+        "es": "Superalimentos orgánicos: chlorella, espirulina, açaí, maca, cúrcuma, jengibre, colágeno o whey",
+        "en": "Organic superfoods: chlorella, spirulina, açaí, maca, turmeric, ginger, collagen or whey",
+        "eu": "Superelikagai ekologikoak: chlorella, espirulina, açaía, maka, kurkuma, jengibrea, kolagenoa edo whey",
+        "fr": "Superaliments bio : chlorella, spiruline, açaí, maca, curcuma, gingembre, collagène ou whey"
+      },
+      "price": 100,
+      "order": 11
+    }
+  ],
+  "highlights": [
+    {
+      "id": "torrija-obaia",
+      "name": {
+        "es": "Torrija Obaia",
+        "en": "Torrija Obaia",
+        "eu": "Torrija Obaia",
+        "fr": "Torrija Obaia"
+      },
+      "description": {
+        "es": "Pan brioche, açaí, frutas frescas, almendra y caramelo.",
+        "en": "Brioche bread, açaí, fresh fruit, almond and caramel.",
+        "eu": "Brioche ogia, açaía, fruta freskoa, almendra eta karamelua.",
+        "fr": "Pain brioché, açaí, fruits frais, amande et caramel."
+      },
+      "product": "",
+      "price": 950,
+      "image": "torrija-obaia-provisional",
+      "order": 1
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-tostada-jamon",
+      "image": "tostada-jamon",
+      "caption": {
+        "es": "Tostada de jamón y tomate",
+        "en": "Ham and tomato toast",
+        "eu": "Urdaiazpiko eta tomate tostada",
+        "fr": "Tartine au jambon et à la tomate"
+      },
+      "featured": true,
+      "order": 1
+    },
+    {
+      "id": "gal-flores-interior",
+      "image": "flores-interior",
+      "caption": {
+        "es": "Decoración floral en una mesa de OBAIA",
+        "en": "Flowers on a table at OBAIA",
+        "eu": "OBAIAko mahai bateko loreak",
+        "fr": "Fleurs sur une table chez OBAIA"
+      },
+      "featured": false,
+      "order": 2
+    },
+    {
+      "id": "gal-galletas-artesanales",
+      "image": "galletas-artesanales",
+      "caption": {
+        "es": "Galletas en la vitrina de OBAIA",
+        "en": "Cookies at OBAIA",
+        "eu": "Gailetak OBAIAko erakusleihoan",
+        "fr": "Biscuits dans la vitrine d’OBAIA"
+      },
+      "featured": false,
+      "order": 3
+    },
+    {
+      "id": "gal-fachada-obaia",
+      "image": "fachada-obaia",
+      "caption": {
+        "es": "Fachada de OBAIA",
+        "en": "OBAIA storefront",
+        "eu": "OBAIAren fatxada",
+        "fr": "Façade d’OBAIA"
+      },
+      "featured": false,
+      "order": 4
+    },
+    {
+      "id": "gal-brownies-vitrina",
+      "image": "brownies-vitrina",
+      "caption": {
+        "es": "Repostería en la vitrina de OBAIA",
+        "en": "Pastries in the OBAIA display",
+        "eu": "Gozogintza OBAIAko erakusleihoan",
+        "fr": "Pâtisseries dans la vitrine d’OBAIA"
+      },
+      "featured": false,
+      "order": 5
+    },
+    {
+      "id": "gal-toppings",
+      "image": "toppings",
+      "caption": {
+        "es": "Salsas y complementos en la barra de OBAIA",
+        "en": "Sauces and toppings at OBAIA",
+        "eu": "Saltsak eta osagarriak OBAIAko barran",
+        "fr": "Sauces et garnitures au comptoir d’OBAIA"
+      },
+      "featured": false,
+      "order": 6
+    },
+    {
+      "id": "gal-cartel-exterior",
+      "image": "cartel-exterior",
+      "caption": {
+        "es": "Cartel de OBAIA junto a la entrada",
+        "en": "OBAIA sign by the entrance",
+        "eu": "OBAIAko kartela sarreraren ondoan",
+        "fr": "Panneau d’OBAIA à l’entrée"
+      },
+      "featured": false,
+      "order": 7
+    },
+    {
+      "id": "gal-interior-obaia",
+      "image": "interior-obaia-retocada",
+      "caption": {
+        "es": "Interior de OBAIA con su pared de cuadros",
+        "en": "Inside OBAIA with its picture wall",
+        "eu": "OBAIAren barrualdea, koadroz betetako hormarekin",
+        "fr": "Intérieur d’OBAIA et son mur de tableaux"
+      },
+      "featured": true,
+      "order": 0
+    }
+  ],
+  "seasonal": [
+    {
+      "id": "fresas-temporada",
+      "image": "fresas-temporada",
+      "name": {
+        "es": "Fresas con Chocolate",
+        "en": "Chocolate Strawberries",
+        "eu": "Marrubiak Txokolatearekin",
+        "fr": "Fraises au chocolat"
+      },
+      "description": {
+        "es": "Fresas de la huerta bañadas al momento con chocolate negro fundido 70%.",
+        "en": "Farm strawberries dipped in 70% dark melted chocolate.",
+        "eu": "Marrubiak unean urtutako %70 txokolate beltzarekin estalita.",
+        "fr": "Des fraises nappées à la minute de chocolat noir fondu à 70 %."
+      },
+      "order": 1
+    },
+    {
+      "id": "overnight-temporada",
+      "image": "overnight-actual",
+      "name": {
+        "es": "Overnight Chia",
+        "en": "Overnight Chia",
+        "eu": "Overnight Chia",
+        "fr": "Overnight Chia"
+      },
+      "description": {
+        "es": "Pudding de chía reposado en leche de coco artesanal con frutos rojos y miel.",
+        "en": "Chia pudding soaked in artisanal coconut milk with berries and honey.",
+        "eu": "Chia pudding-a koko-esnearekin, basoko fruituekin eta eztiarekin.",
+        "fr": "Pudding de chia au lait de coco artisanal, fruits rouges et miel."
+      },
+      "order": 2
+    },
+    {
+      "id": "jengibre-temporada",
+      "image": "jengibre-temporada",
+      "name": {
+        "es": "Shot de Gengibre",
+        "en": "Ginger Shot",
+        "eu": "Jengibre jaurtiketa",
+        "fr": "Shot de gingembre"
+      },
+      "description": {
+        "es": "Pura energía: extracto de jengibre fresco prensado en frío con limón y manzana.",
+        "en": "Pure energy: fresh cold-pressed ginger extract with lemon and apple.",
+        "eu": "Energia hutsa: jengibre fresko extractua hotzean prentsatua, limoia eta sagarrarekin.",
+        "fr": "De l’énergie pure : gingembre frais pressé à froid, citron et pomme."
+      },
+      "order": 3
+    }
+  ],
+  "acai": {
+    "sizes": [
+      {
+        "id": "small",
+        "name": {
+          "es": "Pequeño",
+          "en": "Small",
+          "eu": "Txikia",
+          "fr": "Petit"
+        },
+        "price": 750
+      },
+      {
+        "id": "medium",
+        "name": {
+          "es": "Mediano",
+          "en": "Medium",
+          "eu": "Ertaina",
+          "fr": "Moyen"
+        },
+        "price": 950
+      },
+      {
+        "id": "large",
+        "name": {
+          "es": "Grande",
+          "en": "Large",
+          "eu": "Handia",
+          "fr": "Grand"
+        },
+        "price": 1150
+      }
+    ],
+    "note": {
+      "es": "Elige una salsa y un topping en nuestra barra de toppings.",
+      "en": "Choose one sauce and one topping at our toppings bar.",
+      "eu": "Aukeratu saltsa bat eta topping bat gure topping-barran.",
+      "fr": "Choisissez une sauce et une garniture à notre comptoir."
+    }
+  },
+  "settings": {
+    "homeCopy": {
+      "choose_menu": {
+        "es": "Nuestras cartas",
+        "en": "Our menus",
+        "eu": "Gure kartak",
+        "fr": "Nos cartes"
+      },
+      "pb_title": {
+        "es": "Brunch en Plaza Bilbao",
+        "en": "Brunch at Plaza Bilbao",
+        "eu": "Bruncha Bilbo plazan",
+        "fr": "Brunch à Plaza Bilbao"
+      },
+      "pb_intro": {
+        "es": "Açaí, brunch, café y menú del día en el centro de Donostia.",
+        "en": "Açaí, brunch, coffee and a daily menu in central San Sebastián.",
+        "eu": "Açaía, bruncha, kafea eta eguneko menua Donostiako erdigunean.",
+        "fr": "Açaí, brunch, café et menu du jour au centre de Donostia."
+      },
+      "pb_link": {
+        "es": "Descubrir Plaza Bilbao",
+        "en": "Explore Plaza Bilbao",
+        "eu": "Ezagutu Bilbo plazako lokala",
+        "fr": "Découvrir Plaza Bilbao"
+      },
+      "pb_pending": {
+        "es": "La carta ampliada estará disponible aquí.",
+        "en": "The full menu will be available here.",
+        "eu": "Karta zabaldua hemen egongo da eskuragarri.",
+        "fr": "La carte complète sera disponible ici."
+      },
+      "pb_map": {
+        "es": "Cómo llegar",
+        "en": "Get directions",
+        "eu": "Nola iritsi",
+        "fr": "Itinéraire"
+      },
+      "nav_historia": {
+        "es": "HISTORIA",
+        "en": "HISTORY",
+        "eu": "HISTORIA",
+        "fr": "HISTOIRE"
+      },
+      "nav_productos": {
+        "es": "PRODUCTOS",
+        "en": "PRODUCTS",
+        "eu": "PRODUKTUAK",
+        "fr": "PRODUITS"
+      },
+      "nav_carta": {
+        "es": "CARTA",
+        "en": "MENU",
+        "eu": "KARTA",
+        "fr": "CARTE"
+      },
+      "nav_resenas": {
+        "es": "RESEÑAS",
+        "en": "REVIEWS",
+        "eu": "IRITZIAK",
+        "fr": "AVIS"
+      },
+      "hero_badge": {
+        "es": "100% Natural",
+        "en": "100% Natural",
+        "eu": "%100 Naturala",
+        "fr": "100 % naturel"
+      },
+      "title_menu": {
+        "es": "VER LAS DOS CARTAS",
+        "en": "SEE FULL MENU",
+        "eu": "IKUSI BI KARTAK",
+        "fr": "VOIR LES DEUX CARTES"
+      },
+      "hero_tagline": {
+        "es": "Açaí & Juicy Bar",
+        "en": "Açaí & Juicy Bar",
+        "eu": "Açaí & Juicy Bar",
+        "fr": "Açaí & Juicy Bar"
+      },
+      "hist_title": {
+        "es": "MÁS QUE<br />UN BOWL.",
+        "en": "MORE THAN<br />A BOWL.",
+        "eu": "BOWL BAT<br />BAINO GEHIAGO.",
+        "fr": "BIEN PLUS<br />QU’UN BOWL."
+      },
+      "hist_subtitle": {
+        "es": "Cremosidad premium, ingredientes frescos y buena energía.",
+        "en": "Premium creaminess, fresh ingredients, and good vibes.",
+        "eu": "Premium kremasuna, osagai freskoak eta energia ona.",
+        "fr": "Une texture onctueuse, des ingrédients frais et une belle énergie."
+      },
+      "hist_p1": {
+        "es": "En OBAIA, el bienestar es sinónimo de placer. Frutas, verduras de origen, extracción en frío... nada de añadidos innecesarios. Aquí el sabor es puro y la textura no lleva hielo.",
+        "en": "At OBAIA, wellness means pleasure. Sourced fruits, vegetables, cold-pressed... no unnecessary additives. Here the flavor is pure and the texture is ice-free.",
+        "eu": "OBAIA-n, ongizatea plazeraren sinonimoa da. Jatorrizko fruituak, barazkiak, hotzean erauzia... alferrikako eranskinik gabe. Hemen zaporea hutsa da eta testurak ez du izotzik.",
+        "fr": "Chez OBAIA, bien-être rime avec plaisir. Fruits, légumes, extraction à froid… sans ajouts inutiles. Ici, les saveurs sont pures et la texture ne contient pas de glace."
+      },
+      "hist_p2": {
+        "es": "Es un oasis *chill* en el centro de Donostia. Puedes personalizar cada bowl con toppings que te aporten lo que necesitas hoy: energía o simplemente un momento de felicidad.",
+        "en": "It's a *chill* oasis in the center of Donostia. You can customize each bowl with toppings that give you what you need today: energy or simply a moment of happiness.",
+        "eu": "Oasi *chill* bat da Donostiako erdigunean. Bowl bakoitza gaur behar duzun osagaiekin pertsonaliza dezakezu: energia edo zoriontasun une bat besterik ez.",
+        "fr": "Un oasis de détente au cœur de Donostia. Personnalisez chaque bowl avec les garnitures qui vous apportent ce dont vous avez besoin : de l’énergie ou un moment de bonheur."
+      },
+      "prod_title": {
+        "es": "NUESTRA ESENCIA",
+        "en": "OUR ESSENCE",
+        "eu": "GURE MUINA",
+        "fr": "NOTRE ESSENCE"
+      },
+      "prod_tag1": {
+        "es": "Casero",
+        "en": "Homemade",
+        "eu": "Etxekoa",
+        "fr": "Fait maison"
+      },
+      "prod_desc1": {
+        "es": "Puro açaí premium. Textura densa y cremosa, sin hielo, lista para ser coronada con tus toppings favoritos.",
+        "en": "Pure premium açaí. Dense and creamy texture, no ice, ready to be topped with your favorites.",
+        "eu": "Açaí premium hutsa. Testura sendo eta krematsua, izotzik gabe, zure gogoko toppingekin osatzeko prest.",
+        "fr": "Açaí premium, pur et onctueux, sans glace, à garnir de vos toppings préférés."
+      },
+      "prod_desc2": {
+        "es": "Extracción en frío para conservar intactas todas las vitaminas y nutrientes de la fruta y la verdura.",
+        "en": "Cold-pressed to preserve all the vitamins and nutrients of fruits and vegetables intact.",
+        "eu": "Hotzean erauzia, fruitu eta barazkien bitamina eta mantenugai guztiak osorik mantentzeko.",
+        "fr": "Extraction à froid pour préserver les vitamines et les nutriments des fruits et légumes."
+      },
+      "prod_desc3": {
+        "es": "Batidos funcionales y 100% naturales. El impulso de energía perfecta para tu rutina diaria.",
+        "en": "Functional and 100% natural smoothies. The perfect energy boost for your daily routine.",
+        "eu": "Smoothie funtzionalak eta %100 naturalak. Bultzada ezin hobea zure egunerokorako.",
+        "fr": "Smoothies fonctionnels et 100 % naturels. Un plein d’énergie au quotidien."
+      },
+      "prod_desc4": {
+        "es": "Descubre nuestra selección premium de Açaí, Smoothies y Zumos Cold-Pressed.",
+        "en": "Discover our premium selection of Açaí, Smoothies and Cold-Pressed Juices.",
+        "eu": "Ezagutu gure Açaí, Smoothie eta zuku hotzean prentsatuen aukeraketa bikaina.",
+        "fr": "Découvrez notre sélection d’açaí, de smoothies et de jus pressés à froid."
+      },
+      "menu_subtitle": {
+        "es": "Healthy & Delicious",
+        "en": "Healthy & Delicious",
+        "eu": "Osasuntsua eta Goxoa",
+        "fr": "Sain et délicieux"
+      },
+      "menu_classic_desc": {
+        "es": "Base de açaí puro, plátano, granola artesanal, fresas y coco rallado.",
+        "en": "Pure açaí base, banana, artisan granola, strawberries and shredded coconut.",
+        "eu": "Açaí base hutsa, platanoa, eskuz egindako granola, marrubiak eta koko birrindua.",
+        "fr": "Base d’açaí pur, banane, granola artisanal, fraises et noix de coco râpée."
+      },
+      "menu_badge_top": {
+        "es": "Top Ventas",
+        "en": "Top Seller",
+        "eu": "Salduena",
+        "fr": "Meilleures ventes"
+      },
+      "menu_protein_desc": {
+        "es": "Base de açaí, proteína vegetal, crema de cacahuete y chía.",
+        "en": "Açaí base, plant protein, peanut butter and chia.",
+        "eu": "Açaí basea, proteina begetala, kakahuete krema eta chia.",
+        "fr": "Base d’açaí, protéine végétale, beurre de cacahuète et chia."
+      },
+      "menu_detox_desc": {
+        "es": "Manzana verde, apio, espinaca, pepino y limón.",
+        "en": "Green apple, celery, spinach, cucumber and lemon.",
+        "eu": "Sagar berdea, apioa, espinaka, pepinoa eta limoia.",
+        "fr": "Pomme verte, céleri, épinards, concombre et citron."
+      },
+      "rev_tag": {
+        "es": "Comunidad",
+        "en": "Community",
+        "eu": "Komunitatea",
+        "fr": "Communauté"
+      },
+      "rev_title": {
+        "es": "FAMILIA OBAIA",
+        "en": "OBAIA FAMILY",
+        "eu": "OBAIA FAMILIA",
+        "fr": "LA FAMILLE OBAIA"
+      },
+      "rev_1": {
+        "es": "\"Nos atendió Vini, muy simpático y explicando todo perfectamente. ¡El bowl de açaí, increíble!\"",
+        "en": "\"Vini served us; he was very friendly and explained everything perfectly. The açaí bowl was incredible!\"",
+        "eu": "\"Vinik zerbitzatu zigun; oso jatorra izan zen eta dena primeran azaldu zigun. Açaí ontzia izugarria zen!\"",
+        "fr": "« Vini nous a très bien accueillis et tout expliqué. Le bowl d’açaí est incroyable ! »"
+      },
+      "rev_2": {
+        "es": "\"¡Una pasada este lugar! La atención es estupenda y cualquiera de sus combinaciones con açaí es realmente increíble. Frutas frescas y las porciones están muy bien. ¡Iré cada vez que pueda!\"",
+        "en": "\"This place is amazing! The service is fantastic and any of their açaí combinations are truly incredible. Fresh fruit and generous portions. I will be back whenever I can!\"",
+        "eu": "\"Leku hau harrigarria da! Zerbitzua bikaina da eta haien açaí konbinazio guztiak benetan sinestezinak dira. Fruta freskoa eta anoa eskuzabalak. Ahal dudanean itzuliko naiz!\"",
+        "fr": "« Un endroit formidable ! Un accueil excellent et des combinaisons d’açaí incroyables. Des fruits frais et de belles portions. J’y retournerai dès que possible ! »"
+      },
+      "rev_3": {
+        "es": "\"Se podría decir que está en el top de productos de San Sebastián. Calidad en las piezas de fruta y los sabores conseguidos. Un excelente trabajo con el local y la atención.\"",
+        "en": "\"You could say it is one of the best products in San Sebastián. The quality of the fruit and the flavors are excellent. The shop itself and the service are superb.\"",
+        "eu": "\"Esan liteke Donostiako produkturik onenetakoa dela. Fruituaren kalitatea eta zaporeak bikainak dira. Denda bera eta zerbitzua bikainak dira.\"",
+        "fr": "« Parmi les meilleurs produits de San Sebastián : des fruits de qualité et des saveurs réussies. Un excellent travail, tant pour le lieu que pour l’accueil. »"
+      },
+      "footer_loc": {
+        "es": "Ubicación",
+        "en": "Location",
+        "eu": "Kokalekua",
+        "fr": "Adresse"
+      },
+      "footer_hours": {
+        "es": "Horario",
+        "en": "Opening Hours",
+        "eu": "Ordutegia",
+        "fr": "Horaires"
+      },
+      "footer_contact": {
+        "es": "Contacto",
+        "en": "Contact",
+        "eu": "Kontaktua",
+        "fr": "Contact"
+      },
+      "legal_privacy": {
+        "es": "Privacidad",
+        "en": "Privacy",
+        "eu": "Pribatutasuna",
+        "fr": "Confidentialité"
+      },
+      "legal_cookies": {
+        "es": "Cookies",
+        "en": "Cookies",
+        "eu": "Cookie-ak",
+        "fr": "Cookies"
+      },
+      "legal_notice": {
+        "es": "Aviso Legal",
+        "en": "Legal Notice",
+        "eu": "Lege Oharra",
+        "fr": "Mentions légales"
+      },
+      "season_tag": {
+        "es": "Edición Limitada",
+        "en": "Limited Edition",
+        "eu": "Edizio Mugatua",
+        "fr": "Édition limitée"
+      },
+      "season_title": {
+        "es": "DESTACADOS DE TEMPORADA",
+        "en": "SEASONAL HIGHLIGHTS",
+        "eu": "GARAIKO NABARMENDUAK",
+        "fr": "SÉLECTION DE SAISON"
+      },
+      "nav_temporada": {
+        "es": "TEMPORADA",
+        "en": "SEASONAL",
+        "eu": "GARAIKOAK",
+        "fr": "SAISON"
+      },
+      "season_subtitle": {
+        "es": "Propuestas exclusivas diseñadas con ingredientes locales de esta temporada.",
+        "en": "Exclusive proposals designed with this month's local ingredients.",
+        "eu": "Hilabeteko produktu lokalekin diseinatutako proposamen esklusiboak.",
+        "fr": "Des propositions exclusives élaborées avec les ingrédients locaux de saison."
+      },
+      "season_item1_name": {
+        "es": "Fresas con Chocolate",
+        "en": "Chocolate Strawberries",
+        "eu": "Marrubiak Txokolatearekin",
+        "fr": "Fraises au chocolat"
+      },
+      "season_item1_desc": {
+        "es": "Fresas de la huerta bañadas al momento con chocolate negro fundido 70%.",
+        "en": "Farm strawberries dipped in 70% dark melted chocolate.",
+        "eu": "Marrubiak unean urtutako %70 txokolate beltzarekin estalita.",
+        "fr": "Des fraises nappées à la minute de chocolat noir fondu à 70 %."
+      },
+      "season_item2_name": {
+        "es": "Overnight Chia",
+        "en": "Overnight Chia",
+        "eu": "Overnight Chia",
+        "fr": "Overnight Chia"
+      },
+      "season_item2_desc": {
+        "es": "Pudding de chía reposado en leche de coco artesanal con frutos rojos y miel.",
+        "en": "Chia pudding soaked in artisanal coconut milk with berries and honey.",
+        "eu": "Chia pudding-a koko-esnearekin, basoko fruituekin eta eztiarekin.",
+        "fr": "Pudding de chia au lait de coco artisanal, fruits rouges et miel."
+      },
+      "season_item3_name": {
+        "es": "Shot de Gengibre",
+        "en": "Ginger Shot",
+        "eu": "Jengibre jaurtiketa",
+        "fr": "Shot de gingembre"
+      },
+      "season_item3_desc": {
+        "es": "Pura energía: extracto de jengibre fresco prensado en frío con limón y manzana.",
+        "en": "Pure energy: fresh cold-pressed ginger extract with lemon and apple.",
+        "eu": "Energia hutsa: jengibre fresko extractua hotzean prentsatua, limoia eta sagarrarekin.",
+        "fr": "De l’énergie pure : gingembre frais pressé à froid, citron et pomme."
+      },
+      "community_kicker": {
+        "es": "COMUNIDAD OBAIA",
+        "en": "OBAIA COMMUNITY",
+        "eu": "OBAIA KOMUNITATEA",
+        "fr": "COMMUNAUTÉ OBAIA"
+      },
+      "community_title": {
+        "es": "Tu próxima visita empieza aquí.",
+        "en": "Your next visit starts here.",
+        "eu": "Zure hurrengo bisita hemen hasten da.",
+        "fr": "Votre prochaine visite commence ici."
+      },
+      "community_description": {
+        "es": "Un espacio para quienes vuelven. Entra en nuestra comunidad y accede a los cupones de nuestro programa de fidelidad.",
+        "en": "A place for those who come back. Join our community and access coupons from our loyalty programme.",
+        "eu": "Itzultzen direnentzako gunea. Sartu gure komunitatean eta eskuratu gure fidelizazio-programako kupoiak.",
+        "fr": "Un espace pour ceux qui reviennent. Rejoignez notre communauté et accédez aux coupons de notre programme de fidélité."
+      },
+      "community_cta": {
+        "es": "Descubre tus cupones",
+        "en": "Discover your coupons",
+        "eu": "Ezagutu zure kupoiak",
+        "fr": "Découvrez vos coupons"
+      },
+      "review_prompt": {
+        "es": "¿Has compartido un momento con nosotros?",
+        "en": "Have you spent a moment with us?",
+        "eu": "Gurekin une bat partekatu duzu?",
+        "fr": "Avez-vous partagé un moment avec nous ?"
+      },
+      "review_cta": {
+        "es": "Déjanos tu reseña en Google",
+        "en": "Leave us a Google review",
+        "eu": "Utzi zure iritzia Googlen",
+        "fr": "Laissez-nous votre avis sur Google"
+      },
+      "review_location": {
+        "es": "Elige el local que has visitado:",
+        "en": "Choose the location you visited:",
+        "eu": "Aukeratu bisitatu duzun lokala:",
+        "fr": "Choisissez l’établissement que vous avez visité :"
+      }
+    },
+    "galleryTitle": {
+      "es": "Momentos OBAIA",
+      "en": "Momentos OBAIA",
+      "eu": "Momentos OBAIA",
+      "fr": "Momentos OBAIA"
+    },
+    "gallerySubtitle": {
+      "es": "Un rincón de Donostia para disfrutar sin prisas.",
+      "en": "A corner of Donostia to enjoy at your own pace.",
+      "eu": "Donostiako txoko bat, presarik gabe gozatzeko.",
+      "fr": "Un coin de Donostia à savourer sans se presser."
+    },
+    "seasonEnabled": true
+  },
+  "media": [
+    {
+      "id": "acai-berries",
+      "url": "/assets/productos/acai-berries.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "acai berries",
+        "en": "acai berries",
+        "eu": "acai berries",
+        "fr": "acai berries"
+      }
+    },
+    {
+      "id": "acai-mango",
+      "url": "/assets/productos/acai-mango.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "acai mango",
+        "en": "acai mango",
+        "eu": "acai mango",
+        "fr": "acai mango"
+      }
+    },
+    {
+      "id": "antioxidante",
+      "url": "/assets/productos/antioxidante.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "antioxidante",
+        "en": "antioxidante",
+        "eu": "antioxidante",
+        "fr": "antioxidante"
+      }
+    },
+    {
+      "id": "brunch-cup",
+      "url": "/assets/productos/brunch-cup.webp",
+      "width": 1050,
+      "height": 1050,
+      "alt": {
+        "es": "brunch cup",
+        "en": "brunch cup",
+        "eu": "brunch cup",
+        "fr": "brunch cup"
+      }
+    },
+    {
+      "id": "choco-loko",
+      "url": "/assets/productos/choco-loko.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "choco loko",
+        "en": "choco loko",
+        "eu": "choco loko",
+        "fr": "choco loko"
+      }
+    },
+    {
+      "id": "ensalada-frutas",
+      "url": "/assets/productos/ensalada-frutas.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "ensalada frutas",
+        "en": "ensalada frutas",
+        "eu": "ensalada frutas",
+        "fr": "ensalada frutas"
+      }
+    },
+    {
+      "id": "fresh-pink",
+      "url": "/assets/productos/fresh-pink.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "fresh pink",
+        "en": "fresh pink",
+        "eu": "fresh pink",
+        "fr": "fresh pink"
+      }
+    },
+    {
+      "id": "good-vibes",
+      "url": "/assets/productos/good-vibes.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "good vibes",
+        "en": "good vibes",
+        "eu": "good vibes",
+        "fr": "good vibes"
+      }
+    },
+    {
+      "id": "limonada-casera",
+      "url": "/assets/productos/limonada-casera.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "limonada casera",
+        "en": "limonada casera",
+        "eu": "limonada casera",
+        "fr": "limonada casera"
+      }
+    },
+    {
+      "id": "manzana",
+      "url": "/assets/productos/manzana.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "manzana",
+        "en": "manzana",
+        "eu": "manzana",
+        "fr": "manzana"
+      }
+    },
+    {
+      "id": "naranja",
+      "url": "/assets/productos/naranja.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "naranja",
+        "en": "naranja",
+        "eu": "naranja",
+        "fr": "naranja"
+      }
+    },
+    {
+      "id": "obaia-acai",
+      "url": "/assets/productos/obaia-acai.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "obaia acai",
+        "en": "obaia acai",
+        "eu": "obaia acai",
+        "fr": "obaia acai"
+      }
+    },
+    {
+      "id": "platano-fresa",
+      "url": "/assets/productos/platano-fresa.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "platano fresa",
+        "en": "platano fresa",
+        "eu": "platano fresa",
+        "fr": "platano fresa"
+      }
+    },
+    {
+      "id": "popeye",
+      "url": "/assets/productos/popeye.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "popeye",
+        "en": "popeye",
+        "eu": "popeye",
+        "fr": "popeye"
+      }
+    },
+    {
+      "id": "power-green",
+      "url": "/assets/productos/power-green.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "power green",
+        "en": "power green",
+        "eu": "power green",
+        "fr": "power green"
+      }
+    },
+    {
+      "id": "tropical-gold",
+      "url": "/assets/productos/tropical-gold.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "tropical gold",
+        "en": "tropical gold",
+        "eu": "tropical gold",
+        "fr": "tropical gold"
+      }
+    },
+    {
+      "id": "flores-interior",
+      "url": "/img/momentos/flores-interior-1200.webp",
+      "small": "/img/momentos/flores-interior-640.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": {
+        "es": "Decoración floral en una mesa de OBAIA",
+        "en": "Flowers on a table at OBAIA",
+        "eu": "OBAIAko mahai bateko loreak",
+        "fr": "Fleurs sur une table chez OBAIA"
+      }
+    },
+    {
+      "id": "galletas-artesanales",
+      "url": "/img/momentos/galletas-artesanales-1200.webp",
+      "small": "/img/momentos/galletas-artesanales-640.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": {
+        "es": "Galletas en la vitrina de OBAIA",
+        "en": "Cookies at OBAIA",
+        "eu": "Gailetak OBAIAko erakusleihoan",
+        "fr": "Biscuits dans la vitrine d’OBAIA"
+      }
+    },
+    {
+      "id": "brownies-vitrina",
+      "url": "/img/momentos/brownies-vitrina-1200.webp",
+      "small": "/img/momentos/brownies-vitrina-640.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": {
+        "es": "Repostería en la vitrina de OBAIA",
+        "en": "Pastries in the OBAIA display",
+        "eu": "Gozogintza OBAIAko erakusleihoan",
+        "fr": "Pâtisseries dans la vitrine d’OBAIA"
+      }
+    },
+    {
+      "id": "fachada-obaia",
+      "url": "/img/momentos/fachada-obaia-1200.webp",
+      "small": "/img/momentos/fachada-obaia-640.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": {
+        "es": "Fachada de OBAIA",
+        "en": "OBAIA storefront",
+        "eu": "OBAIAren fatxada",
+        "fr": "Façade d’OBAIA"
+      }
+    },
+    {
+      "id": "toppings",
+      "url": "/img/momentos/toppings-1200.webp",
+      "small": "/img/momentos/toppings-640.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": {
+        "es": "Salsas y complementos en la barra de OBAIA",
+        "en": "Sauces and toppings at OBAIA",
+        "eu": "Saltsak eta osagarriak OBAIAko barran",
+        "fr": "Sauces et garnitures au comptoir d’OBAIA"
+      }
+    },
+    {
+      "id": "tostada-jamon",
+      "url": "/img/momentos/tostada-jamon-1200.webp",
+      "small": "/img/momentos/tostada-jamon-640.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": {
+        "es": "Tostada de jamón y tomate",
+        "en": "Ham and tomato toast",
+        "eu": "Urdaiazpiko eta tomate tostada",
+        "fr": "Tartine au jambon et à la tomate"
+      }
+    },
+    {
+      "id": "cartel-exterior",
+      "url": "/img/momentos/cartel-exterior-1200.webp",
+      "small": "/img/momentos/cartel-exterior-640.webp",
+      "width": 1066,
+      "height": 1600,
+      "alt": {
+        "es": "Cartel de OBAIA junto a la entrada",
+        "en": "OBAIA sign by the entrance",
+        "eu": "OBAIAko kartela sarreraren ondoan",
+        "fr": "Panneau d’OBAIA à l’entrée"
+      }
+    },
+    {
+      "id": "brunch-para-todos-detalle",
+      "url": "/img/momentos/brunch-para-todos-detalle-1200.webp",
+      "small": "/img/momentos/brunch-para-todos-detalle-640.webp",
+      "width": 900,
+      "height": 800,
+      "alt": {
+        "es": "Detalle de la tostada del cartel OBAIA",
+        "en": "Toast detail from the OBAIA poster",
+        "eu": "OBAIAko karteleko tostadaren xehetasuna",
+        "fr": "Détail de la tartine de l’affiche OBAIA"
+      }
+    },
+    {
+      "id": "overnight-actual",
+      "url": "/assets/productos/overnight-actual.webp",
+      "width": 1200,
+      "height": 1801,
+      "alt": {
+        "es": "Overnight Chia de OBAIA",
+        "en": "Overnight Chia de OBAIA",
+        "eu": "Overnight Chia de OBAIA",
+        "fr": "Overnight Chia de OBAIA"
+      }
+    },
+    {
+      "id": "fresas-temporada",
+      "url": "/assets/productos/fresas-temporada.webp",
+      "width": 1200,
+      "height": 1800,
+      "alt": {
+        "es": "Fresas con chocolate",
+        "en": "Fresas con chocolate",
+        "eu": "Fresas con chocolate",
+        "fr": "Fresas con chocolate"
+      }
+    },
+    {
+      "id": "jengibre-temporada",
+      "url": "/assets/productos/jengibre-temporada.webp",
+      "width": 1200,
+      "height": 1800,
+      "alt": {
+        "es": "Ginger Shot",
+        "en": "Ginger Shot",
+        "eu": "Ginger Shot",
+        "fr": "Ginger Shot"
+      }
+    },
+    {
+      "id": "interior-obaia-retocada",
+      "url": "/img/momentos/interior-obaia-retocada.webp",
+      "small": "/img/momentos/interior-obaia-retocada-640.webp",
+      "width": 1024,
+      "height": 1536,
+      "alt": {
+        "es": "Interior de OBAIA con su pared de cuadros",
+        "en": "Inside OBAIA with its picture wall",
+        "eu": "OBAIAren barrualdea, koadroz betetako hormarekin",
+        "fr": "Intérieur d’OBAIA et son mur de tableaux"
+      }
+    },
+    {
+      "id": "torrija-obaia-provisional",
+      "url": "/assets/productos/torrija-obaia-provisional.webp",
+      "small": "/assets/productos/torrija-obaia-provisional-640.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "es": "Imagen provisional de una torrija de brioche con açaí, fruta, almendra y caramelo.",
+        "en": "Provisional image of brioche French toast with açaí, fruit, almonds and caramel.",
+        "eu": "Brioche torrijaren behin-behineko irudia, açaí, fruta, almendra eta karameluarekin.",
+        "fr": "Image provisoire d’un pain perdu brioché à l’açaí, aux fruits, aux amandes et au caramel."
+      }
+    }
+  ]
+}

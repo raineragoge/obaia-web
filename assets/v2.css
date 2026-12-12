@@ -153,3 +153,9 @@
 
 /* Revisión de presentación OBAIA — diciembre 2026 */
 @media(max-width:699px){body:not(.compact-menu) #navbar .v2-language{display:none}}
+
+/* OBAIA v5: layout guardrails for editable content, independent of editor UI. */
+.v2-menu .product-info,.v2-menu .category-caption,.v2-menu .v2-highlight-title,.v2-menu .v2-highlight-details,.v2-menu .v2-extras li,.v2-menu .menu-section,.v2-gallery-photo,.season-info {min-width:0;}
+.v2-menu .product-info :is(h3,p),.v2-menu .section-title,.v2-menu .category-subtitle,.v2-menu .category-caption,.v2-menu .v2-subtitle,.v2-menu .v2-extras li,.v2-menu .v2-highlight-title h3,.v2-menu .v2-highlight-details p,.v2-menu .v2-base,.v2-gallery-photo .v2-caption,.season-info :is(h3,p){overflow-wrap:anywhere;word-break:normal;}
+.v2-menu .product-actions,.v2-menu .v2-highlight-title strong,.v2-menu .v2-extras li strong{flex-shrink:0;}
+.v2-menu .category-hero img,.v2-menu .v2-highlight-postcard img,.v2-gallery-photo img,.season-img-wrap img{max-width:100%;object-fit:cover;}

@@ -6,7 +6,10 @@
  const copy={
  title:['Pedido en barra','Order at the counter','Eskatu barran','Commande au comptoir'],choose:['Elige qué te apetece.','What would you like?','Zer nahi duzu?','Qu’est-ce qui vous fait envie ?'],back:['Ver categorías','All categories','Kategoriak ikusi','Toutes les catégories'],extras:['Extras y suplementos','Extras & supplements','Gehigarriak','Suppléments'],legal:['Precios en euros · IVA incluido','Prices in euros · VAT included','Prezioak eurotan · BEZa barne','Prix en euros · TVA comprise'],allergens:['Información sobre alérgenos disponible: consulta a nuestro equipo.','Allergen information available: ask our team.','Alergenoei buruzko informazioa eskuragarri: galdetu gure taldeari.','Pour les informations sur les allergènes, consultez notre équipe.'],suggestions:['Sugerencia de OBAIA','OBAIA recommendation','OBAIAren gomendioa','À la une chez OBAIA'],emptyGroup:['Próximamente','Coming soon','Laster','Bientôt'],photo:['Ver foto','View photo','Ikusi argazkia','Voir la photo'],close:['Cerrar fotografía','Close photo','Itxi argazkia','Fermer la photo'],prev:['Fotografía anterior','Previous photo','Aurreko argazkia','Photo précédente'],next:['Fotografía siguiente','Next photo','Hurrengo argazkia','Photo suivante'],base:['Elige tu base','Choose your base','Aukeratu oinarria','Choisissez votre base'],combo:['Elige tu combo','Choose your combo','Aukeratu konbinazioa','Choisissez votre combo'],sauce:['Salsa y topping','Sauce and topping','Saltsa eta toppinga','Sauce et garniture'],vegan:['Vegano','Vegan','Beganoa','Végan'],gluten:['Sin gluten','Gluten-free','Glutenik gabe','Sans gluten'],brunch:['Un buen brunch para todos','A good brunch for everyone','Brunch on bat guztiontzat','Un bon brunch pour tous'],inclusive:['Todas nuestras tostadas tienen opción sin gluten. Y en la vitrina, bizcochos caseros sin gluten y veganos.','All our toasts have a gluten-free option. And in our display, homemade gluten-free and vegan cakes.','Gure tostada guztiek glutenik gabeko aukera dute. Eta erakusleihoan, etxeko glutenik gabeko bizkotxoak eta beganoak.','Toutes nos tartines ont une option sans gluten. Et en vitrine, des gâteaux maison sans gluten et véganes.']};
  let lang='es', data, activeCategory='',media=[],photoIndex=0,opener;
- const isBrunch = /^\/brunch(?:\.html)?\/?$/.test(location.pathname);
+ const isBrunch = /^\/(?:(?:editor|preview)\/)?brunch(?:\.html)?\/?$/.test(location.pathname);
+ const editing = Boolean(window.ObaiaEditor);
+ const preview = location.pathname.startsWith('/preview/');
+ const editAttr = (key, value) => editing ? ' data-oe-' + key + '="' + esc(value) + '"' : '';
  const plazaBilbaoReview = 'https://search.google.com/local/writereview?placeid=ChIJcWVzXrmlUQ0Rv8jiQhvOcak';
  const reviewLabel = ['Déjanos tu reseña en Google', 'Leave us a Google review', 'Utzi zure iritzia Googlen', 'Laissez-nous votre avis sur Google'];
  const t=k=>copy[k]?.[langs.indexOf(lang)]||k,local=v=>typeof v==='string'?v:(v?.[lang]||v?.es||'');
@@ -62,8 +65,8 @@
    if (part === 'all') return true;
    return toppings.has(extra.id) === (part === 'toppings');
   }));
-  if(!list.length)return '';
-  return `<aside class="v2-extras ${scope==='product'?'v2-extras--product':''}"><h3>${t('extras')}</h3><ul>${list.map(x=>`<li>${esc(local(x.name))}<strong>+${price(x.price)}</strong></li>`).join('')}</ul></aside>`;
+  if(!list.length && !(editing && scope==='category' && part!=='toppings'))return '';
+  return `<aside class="v2-extras ${scope==='product'?'v2-extras--product':''}"${editAttr("extra-scope",part==='toppings'?'toppings':scope)}${editAttr("extra-group",groupId)}><h3>${t('extras')}</h3><ul>${list.map(x=>`<li${editAttr("collection","extras")}${editAttr("id",x.id)}>${esc(local(x.name))}<strong>+${price(x.price)}</strong></li>`).join('')}</ul></aside>`;
  }
  const productLabels = {
   'best-seller': ['Best seller','Best seller','Salduena','Meilleure vente'],
@@ -86,7 +89,7 @@
  }
  function categoryGroup(category, group) {
   const products = sorted(data.products.filter(product => product.category === category.id && product.subcategory === group.id));
-  return `<section><h2 class="v2-subtitle">${esc(local(group.name))}</h2>
+  return `<section${editAttr("group",group.id)}><h2 class="v2-subtitle">${esc(local(group.name))}</h2>
    ${extras('category',category.id,'all',group.id)}
    ${products.length ? `<div class="product-list">${products.map(product).join('')}</div>` : `<p class="menu-section-note category-empty">${t('emptyGroup')}</p>`}
   </section>`;
@@ -140,7 +143,7 @@
    const ingredients = local(highlight.description) || local(product?.description);
    const amount = highlight.price ?? product?.price ?? null;
    const photo = image(highlight.image || product?.image, '');
-   return `<article class="v2-highlight${photo ? ' has-photo' : ''}">
+   return `<article${editAttr("collection","highlights")}${editAttr("id",highlight.id)} class="v2-highlight${photo ? ' has-photo' : ''}">
     ${photo ? `<div class="v2-highlight-postcard">${photo}</div>` : ''}
     <div class="v2-highlight-title">
      <h3>${esc(name)}</h3>
@@ -158,7 +161,7 @@
   const items=sorted(data.seasonal||[]);
   section.hidden=data.settings.seasonEnabled===false||!items.length;
   $$('a[href="#temporada"]').forEach(a=>a.hidden=section.hidden);
-  $('.season-slider',section).innerHTML=items.map(item=>`<article class="season-card"><div class="season-img-wrap">${image(item.image,local(item.name))}</div><div class="season-info"><h3 class="season-name">${esc(local(item.name))}</h3><p class="season-desc">${esc(local(item.description))}</p></div></article>`).join('');
+  $('.season-slider',section).innerHTML=items.map(item=>`<article class="season-card"${editAttr("collection","seasonal")}${editAttr("id",item.id)}><div class="season-img-wrap">${image(item.image,local(item.name))}</div><div class="season-info"><h3 class="season-name">${esc(local(item.name))}</h3><p class="season-desc">${esc(local(item.description))}</p></div></article>`).join('');
  }
  function renderHome(){
   renderSeason();
@@ -231,9 +234,15 @@
 
  async function loadCatalogue(){
   try {
-   const response = await fetch('/catalogo.json');
-   if (!response.ok) throw new Error('No se pudo cargar el catálogo');
-   data = await response.json();
+   if (editing) data = await window.ObaiaEditor.catalogue();
+   else {
+    const response = await fetch(preview ? '/api/preview' : '/catalogo.json', {cache:'no-store'});
+    if (response.status === 401 && preview) { location.replace('/admin'); return; }
+    if (!response.ok) throw new Error('No se pudo cargar el catálogo');
+    const next = await response.json();
+    if (data && JSON.stringify(data) === JSON.stringify(next)) return;
+    data = next;
+   }
    if ($('#v2-menu')) route();
    else renderHome();
    if (location.hash === '#sugerencias') {
@@ -245,5 +254,7 @@
   }
  }
  window.addEventListener('hashchange',()=>route(true));
+ if (editing) window.addEventListener('obaia:editor-render',event=>{data=event.detail;render();});
  loadCatalogue();
+ if (!editing) setInterval(loadCatalogue,30000);
 })();

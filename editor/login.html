@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBAIA · Acceso al editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#fffbf0;color:#751b38;font-family:system-ui,sans-serif}
+main{width:min(100%,390px);border:1px solid #751b3840;border-radius:16px;padding:24px;background:#fffdf7}img{width:120px;height:auto}h1{font-size:1.55rem;margin:16px 0 8px}p{line-height:1.45}label{display:grid;gap:6px;margin:12px 0;font-weight:650}input,button{font:inherit;min-height:44px;border-radius:7px;padding:8px 12px;width:100%}input{border:1px solid #751b3880}button{border:0;background:#751b38;color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.55}#error{min-height:1.4em;font-size:.9rem}
+</style>
+</head>
+<body><main>
+<img src="/assets/brand/logo-principal-oficial.svg" alt="OBAIA">
+<h1>Acceso al editor</h1>
+<p>Gestiona la carta y los momentos de OBAIA.</p>
+<form id="login">
+<label>Usuario<input name="username" autocomplete="username" value="propietaria" maxlength="100" required></label>
+<label>Contraseña<input name="password" type="password" autocomplete="current-password" maxlength="200" required></label>
+<p id="error" role="alert"></p>
+<button type="submit">Entrar</button>
+</form>
+</main><script>
+document.querySelector('#login').onsubmit = async event => {
+ event.preventDefault();
+ const form=event.currentTarget,button=form.querySelector('button'),error=document.querySelector('#error');
+ button.disabled=true;error.textContent='';
+ try {
+  const values=Object.fromEntries(new FormData(form));
+  const result=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)});
+  if(!result.ok)throw Error((await result.json()).error);
+  location.replace('/editor/brunch');
+ } catch (problem) {
+  error.textContent=problem instanceof TypeError?'No se pudo conectar. Inténtalo otra vez.':problem.message;
+  button.disabled=false;
+ }
+};
+</script></body></html>

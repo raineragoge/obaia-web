@@ -1,0 +1,22 @@
+{
+  "name": "obaia-web",
+  "private": true,
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node server/node.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:editing": "node tests/editing-browser.mjs",
+    "test:modules": "node tests/modules-browser.mjs"
+  },
+  "dependencies": {
+    "@jsquash/webp": "1.5.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

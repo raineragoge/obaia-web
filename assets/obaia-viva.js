@@ -94,7 +94,7 @@
       const fruit=document.createElement('span');fruit.className=`obaia-wave obaia-wave--${kind}`;
       fruit.setAttribute('aria-hidden','true');
       const image=document.createElement('img');image.alt='';image.width=32;image.height=40;
-      image.src=`./assets/brand/mascota-oficial${kind==='photo' ? '-cream' : ''}.svg`;
+      image.src=`/assets/brand/mascota-oficial${kind==='photo' ? '-cream' : ''}.svg`;
       fruit.append(image);host.append(fruit);greetings.push(fruit);
       fruit.addEventListener('animationend',()=>fruit.classList.remove('is-waving'));
     }));

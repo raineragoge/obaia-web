@@ -4,3 +4,10 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+dist/
+.wrangler/
+.dev.vars*
+.private/
+review/
+server/editor-static.generated.mjs

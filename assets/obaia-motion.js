@@ -236,7 +236,7 @@
         const base=heights[col]-size*.05;
         heights[col]=base+size*.81;
         const logo=document.createElement('img');
-        logo.src='./assets/brand/mascota-oficial.svg';
+        logo.src='/assets/brand/mascota-oficial.svg';
         logo.alt='';
         logo.style.cssText=`left:${(col+.42+Math.random()*.16)*cell-size/2}px;bottom:${base}px;width:${size}px`;
         stage.append(logo);

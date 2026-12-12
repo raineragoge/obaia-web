@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {fixture} from './fixture.mjs';
+import {openBrowser,environment,noOverflow,screenshot,authenticate} from './browser-common.mjs';
+
+const app=process.env.OBAIA_BROWSER_ORIGIN ? {
+ origin:process.env.OBAIA_BROWSER_ORIGIN, username:'propietaria',
+ password:(await readFile(process.env.OBAIA_TEST_PASSWORD_FILE,'utf8')).trim(), close:async()=>{}
+}:await fixture();
+const browser=await openBrowser();
+try {
+ const {page,context,errors}=await environment(browser,390,app.origin);
+ await authenticate(page,app);
+ const management=page.getByRole('button',{name:'Gestionar categorías'});
+ await management.click();
+ await page.getByRole('heading',{name:'Categorías',exact:true}).waitFor();
+ await page.keyboard.press('Escape');
+ assert.equal(await management.evaluate(el=>document.activeElement===el),true);
+ await page.locator('.menu-category-nav a[href="#salados"]').click();
+ const list=page.locator('.product-list').first();
+ await list.waitFor();
+ const item=list.locator('[data-product-id]').first(),id=await item.getAttribute('data-product-id');
+ const edit=item.getByRole('button',{name:'Editar',exact:true});
+ await edit.click();
+ await page.locator('#entity-form').waitFor();
+ await noOverflow(page);
+ const box=await page.locator('#editor').boundingBox();
+ assert.ok(box.y>3);
+ await page.mouse.move(2,2);
+ await page.mouse.down();
+ await page.mouse.move(70,2,{steps:6});
+ await page.mouse.up();
+ assert.equal(await page.locator('#editor').evaluate(dialog=>dialog.open),true);
+ await page.mouse.click(2,2);
+ await page.locator('#editor[open]').waitFor({state:'hidden'});
+ assert.equal(await edit.evaluate(el=>document.activeElement===el),true);
+ await edit.click();
+ await page.locator('[name="price"]').fill('12.34');
+ page.once('dialog',dialog=>dialog.dismiss());
+ await page.mouse.click(2,2);
+ assert.equal(await page.locator('#editor').evaluate(dialog=>dialog.open),true);
+ await page.getByRole('button',{name:'Aplicar al borrador',exact:true}).click();
+ await page.getByRole('button',{name:'Añadir producto',exact:false}).first().click();
+ await page.locator('[name="name.es"]').fill('Tostada de comprobación');
+ await page.locator('[name="description.es"]').fill('Pan crujiente con tomate.');
+ await page.locator('[name="price"]').fill('5.33');
+ const photo=await page.evaluate(async()=>{
+  const canvas=document.createElement('canvas');canvas.width=800;canvas.height=1200;
+  const surface=canvas.getContext('2d');surface.fillStyle='#ab532c';surface.fillRect(0,0,800,1200);
+  return canvas.toDataURL('image/png').split(',')[1];
+ });
+ const upload=page.waitForResponse(response=>response.url().endsWith('/api/media'));
+ await page.locator('input[type=file]').last().setInputFiles({name:'vertical.png',mimeType:'image/png',buffer:Buffer.from(photo,'base64')});
+ assert.equal((await upload).status(),200);
+ await page.getByRole('button',{name:'Aplicar al borrador',exact:true}).click();
+ await page.getByRole('button',{name:'Guardar borrador',exact:true}).click();
+ await page.getByText('Borrador guardado · pendiente de publicar',{exact:true}).waitFor();
+ await page.reload();
+ await page.getByText('Tostada de comprobación',{exact:true}).waitFor();
+ const before=await (await fetch(app.origin+'/catalogo.json')).json();
+ assert.notEqual(before.products.find(x=>x.id===id).price,1234);
+ await page.getByRole('button',{name:'Publicar',exact:true}).click();
+ await page.getByRole('heading',{name:'Revisar publicación'}).waitFor();
+ await screenshot(page,'editor-publicacion-390');
+ await page.getByRole('button',{name:'Confirmar publicación'}).click();
+ await page.locator('#notice').filter({hasText:'Cambios publicados.'}).waitFor();
+ const after=await (await fetch(app.origin+'/catalogo.json')).json();
+ assert.equal(after.products.find(x=>x.id===id).price,1234);
+ assert.ok(after.products.some(x=>x.name.es==='Tostada de comprobación'));
+ await page.getByRole('button',{name:'Ajustes',exact:true}).click();
+ await page.getByRole('heading',{name:'Mis versiones guardadas'}).waitFor();
+ await page.getByPlaceholder('Ej. Carta de invierno 2026').fill('Invierno');
+ await page.getByRole('button',{name:'Guardar como nueva versión'}).click();
+ await page.locator('#named-list').getByText('Invierno',{exact:true}).waitFor();
+ await screenshot(page,'editor-ajustes-390');
+ await page.getByRole('button',{name:'Cerrar sesión'}).click();
+ await page.waitForURL('**/admin');
+ assert.equal(await page.getByRole('heading',{name:'Acceso al editor'}).count(),1);
+ assert.deepEqual(errors,[]);
+ await context.close();
+ console.log('PASS Acceso, cierre exterior y Escape, arrastre, foco, alta, foto vertical, recarga, revisión, publicación, versión y salida');
+}finally{await browser.close();await app.close();}

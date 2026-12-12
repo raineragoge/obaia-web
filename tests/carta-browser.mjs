@@ -4,9 +4,27 @@ import {openBrowser,environment,authenticate,noOverflow,screenshot} from './brow
 
 const app=await fixture(),browser=await openBrowser(),api=await client(app);
 const savedState=async()=>await (await api('/api/content')).json();
+async function checkCarta(page){
+ const ids=['bowls','zumos','super-zumos','smoothies','batidos'];
+ const links=page.locator('.menu-category-nav .category-scroll a');
+ assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(node=>node.hash)),ids.map(id=>'#'+id));
+ assert.deepEqual(await links.allTextContents(),['Açaís','Zumos','Super zumos','Smoothies','Batidos']);
+ assert.deepEqual(await page.locator('.complete-menu .menu-section').evaluateAll(nodes=>nodes.map(node=>node.id)),ids);
+ assert.equal(await page.locator('.complete-menu .product-item').count(),19);
+ assert.doesNotMatch(await page.locator('.complete-menu').textContent(),/Tostadas|Yogur|Cafés? y más|Espresso/i);
+}
 try {
+ const fallback=await browser.newPage({javaScriptEnabled:false});
+ await fallback.goto(app.origin+'/carta');
+ await checkCarta(fallback);
+ await fallback.close();
  for(const width of [320,390,768,1024,1440]){
   const {page,context,errors}=await environment(browser,width,app.origin);
+  if(width===320){
+   await page.goto(app.origin+'/carta');
+   await page.locator('#bowls [data-carta-group]').first().waitFor();
+   await checkCarta(page);
+  }
   await authenticate(page,app);
   await page.locator('a.nav-logo').click();
   await page.waitForURL('**/editor/inicio');
@@ -14,6 +32,7 @@ try {
   await page.waitForURL('**/editor/carta');
   await page.getByRole('button',{name:'Gestionar categorías',exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Gestionar categorías',exact:true}).count(),1);
+  await checkCarta(page);
   await noOverflow(page);
   const existing=page.locator('#bowls .product-item').first();
   const buy=existing.getByRole('button',{name:/Ver foto de/});

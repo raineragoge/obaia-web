@@ -17,7 +17,17 @@ test('Carta independiente, publicación de tres páginas, fotos, copias, recuper
  let api=await client(app);
  const original=await json(await api('/api/content'));
  const data=structuredClone(original.data);
- assert.equal(data.carta.categories.length,8);
+ for(const menu of [data.carta,await publicMenu(app,true),await json(await api('/api/preview?carta=1'))]){
+  assert.deepEqual(menu.categories.map(item=>item.id),['bowls','zumos','super-zumos','smoothies','batidos']);
+  assert.equal(menu.products.length,19);
+  assert.equal(menu.extras.length,5);
+  assert.ok(menu.extras.every(extra=>extra.categories.every(id=>menu.categories.some(category=>category.id===id))));
+ }
+ for(const brunchMenu of [data,await publicMenu(app)]){
+  assert.deepEqual(brunchMenu.categories.map(item=>item.id),['bowls','salados','dulces','bebidas','zumos','smoothies']);
+  for(const name of ['Pan con tomate','Yogur griego','Espresso'])
+   assert.ok(brunchMenu.products.some(item=>item.name.es===name));
+ }
  const carta=data.carta.products.find(item=>item.name.es==='Tropical');
  const brunch=data.products.find(item=>item.name.es==='Tropical');
  assert.ok(carta&&brunch);

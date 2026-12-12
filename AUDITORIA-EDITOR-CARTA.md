@@ -8,7 +8,14 @@ La intervención parte de la rama feature/obaia-editor-visual en 2fae19d. Antes 
 | --- | --- |
 | Inicio | Coinciden los recursos de tipografía, CSS, fotografías y movimiento referenciados y la secuencia de secciones principales. Se conservaron la galería editable y el orden inclusivo acordado para el proyecto. El logotipo y los enlaces de las cartas conservan el modo dentro del editor. |
 | Brunch | El catálogo oficial tenía el mismo hash Git que el del proyecto. El HTML difiere en las versiones de las referencias al renderizador y la hoja de estilos. Se conservaron las seis categorías, fotografías, precios y navegación. |
-| Carta | Coinciden portada, jerarquía, logotipo, fotografía de açaí, tipografía y controles principales. La web oficial muestra cinco categorías. El proyecto conserva ocho y añade Tostadas, Yogur y fruta y Cafés. Los 19 productos comunes coinciden en precio. Los 19 productos adicionales, sus suplementos asociados y las fotografías existentes se conservaron. |
+| Carta | El contenido inicial coincide con las cinco secciones de la web oficial, en el mismo orden. Se comprobaron los nombres, las descripciones y los precios de los 19 productos, la navegación y el contenido del HTML inicial. |
+
+## Corrección de Carta después de 2b07b1f
+
+La primera integración había conservado tres categorías adicionales del proyecto anterior. Se retiraron Tostadas, Yogur y fruta y Café y más de Carta, junto con sus 19 productos, tres suplementos y referencias fotográficas exclusivas. Se corrigieron tanto el catálogo editable como la navegación, la descripción y el HTML que aparece antes de cargar los datos. Brunch conserva sus seis categorías y sus 41 productos.
+
+Antes del ajuste se hizo una copia íntegra de SQLite y del catálogo de Carta. La revisión 30 todavía usaba el catálogo inicial de Carta, por lo que bastó con corregir los archivos. No se modificaron los borradores, las sesiones ni el historial. Las pruebas comprueban las cinco categorías, 19 productos y cinco suplementos al abrir el editor, la vista previa y la página pública. También se comprueba la página sin JavaScript y la separación respecto a Brunch.
+
 
 Edge comprobó a 390 y 1440 px que los encabezados de las tres páginas usan Montserrat, tinta granate #751b38 y fondo crema #fffbf0. La comparación conserva héroes, imágenes, reglas responsive y la navegación horizontal de Carta. Se conservaron los motores de animación y se ejercitó la navegación con movimiento activado. Las capturas son de Edge en Windows. [Inicio oficial](https://obaia.net/) · [Brunch oficial](https://obaia.net/brunch.html) · [Carta oficial](https://obaia.net/carta.html)
 

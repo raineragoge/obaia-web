@@ -15,56 +15,8 @@
       "image": "carta-img-obaia-bowl-menu-webp"
     },
     {
-      "id": "salados",
-      "order": 1,
-      "available": true,
-      "name": {
-        "es": "Tostadas",
-        "en": "Toast",
-        "eu": "Tostadak"
-      },
-      "subtitle": {
-        "es": "Hasta las 15 h · Pan de masa madre · Opción sin gluten",
-        "en": "Until 3 pm · Sourdough bread · Gluten-free option",
-        "eu": "15:00ak arte · Ore amako ogia · Glutenik gabeko aukera"
-      },
-      "image": "carta-img-brunch-plaza-bilbao-webp"
-    },
-    {
-      "id": "dulces",
-      "order": 2,
-      "available": true,
-      "name": {
-        "es": "Yogur y fruta",
-        "en": "Yoghurt & fruit",
-        "eu": "Jogurta eta fruta"
-      },
-      "subtitle": {
-        "es": "También para desayunar",
-        "en": "For breakfast, too",
-        "eu": "Gosaltzeko ere bai"
-      },
-      "image": ""
-    },
-    {
-      "id": "bebidas",
-      "order": 3,
-      "available": true,
-      "name": {
-        "es": "Café y más",
-        "en": "Coffee & more",
-        "eu": "Kafea eta gehiago"
-      },
-      "subtitle": {
-        "es": "Tu pausa, a tu gusto",
-        "en": "Your break, your way",
-        "eu": "Zure atsedenaldia, zure gustura"
-      },
-      "image": "carta-assets-productos-brunch-cup-webp"
-    },
-    {
       "id": "zumos",
-      "order": 4,
+      "order": 1,
       "available": true,
       "name": {
         "es": "Zumos naturales",
@@ -80,7 +32,7 @@
     },
     {
       "id": "super-zumos",
-      "order": 5,
+      "order": 2,
       "available": true,
       "name": {
         "es": "Super zumos",
@@ -96,7 +48,7 @@
     },
     {
       "id": "smoothies",
-      "order": 6,
+      "order": 3,
       "available": true,
       "name": {
         "es": "Smoothies"
@@ -110,7 +62,7 @@
     },
     {
       "id": "batidos",
-      "order": 7,
+      "order": 4,
       "available": true,
       "name": {
         "es": "Batidos",
@@ -177,331 +129,6 @@
       },
       "price": null,
       "image": "carta-assets-productos-acai-berries-webp"
-    },
-    {
-      "id": "salados-salmon",
-      "order": 0,
-      "available": true,
-      "category": "salados",
-      "subcategory": "",
-      "name": {
-        "es": "Salmón",
-        "en": "Salmon",
-        "eu": "Izokina"
-      },
-      "description": {
-        "es": "Salmón ahumado, eneldo, lima, salsa tzatziki (pepino, ajo, menta, yogur griego, AOVE).",
-        "en": "Smoked salmon, dill, lime, tzatziki sauce (cucumber, garlic, mint, Greek yoghurt, extra virgin olive oil).",
-        "eu": "Izokin ketua, aneta, lima, tzatziki saltsa (pepinoa, baratxuria, menda, jogurt grekoa, oliba-olio birjina estra)."
-      },
-      "price": 1100,
-      "image": ""
-    },
-    {
-      "id": "salados-jamon-iberico",
-      "order": 1,
-      "available": true,
-      "category": "salados",
-      "subcategory": "",
-      "name": {
-        "es": "Jamón ibérico",
-        "en": "Iberian ham",
-        "eu": "Urdaiazpiko iberikoa"
-      },
-      "description": {
-        "es": "Tomate recién rallado, AOVE, rúcula.",
-        "en": "Freshly grated tomato, extra virgin olive oil, rocket.",
-        "eu": "Tomate birrindu berria, oliba-olio birjina estra, errukula."
-      },
-      "price": 950,
-      "image": ""
-    },
-    {
-      "id": "salados-queso-de-cabra-y-miel",
-      "order": 2,
-      "available": true,
-      "category": "salados",
-      "subcategory": "",
-      "name": {
-        "es": "Queso de cabra y miel",
-        "en": "Goat’s cheese and honey",
-        "eu": "Ahuntz-gazta eta eztia"
-      },
-      "description": {
-        "es": "Tomate cherry, nueces, boquerones, rúcula y lima.",
-        "en": "Cherry tomatoes, walnuts, anchovies, rocket and lime.",
-        "eu": "Cherry tomateak, intxaurrak, antxoak, errukula eta lima."
-      },
-      "price": 850,
-      "image": ""
-    },
-    {
-      "id": "salados-aguacate",
-      "order": 3,
-      "available": true,
-      "category": "salados",
-      "subcategory": "",
-      "name": {
-        "es": "Aguacate",
-        "en": "Avocado",
-        "eu": "Ahuakatea"
-      },
-      "description": {
-        "es": "AOVE, sésamo, lima y rúcula.",
-        "en": "Extra virgin olive oil, sesame, lime and rocket.",
-        "eu": "Oliba-olio birjina estra, sesamoa, lima eta errukula."
-      },
-      "price": 750,
-      "image": ""
-    },
-    {
-      "id": "salados-mantequilla",
-      "order": 4,
-      "available": true,
-      "category": "salados",
-      "subcategory": "",
-      "name": {
-        "es": "Mantequilla",
-        "en": "Butter",
-        "eu": "Gurina"
-      },
-      "description": {
-        "es": "Con mermelada.",
-        "en": "With jam.",
-        "eu": "Marmeladarekin."
-      },
-      "price": 550,
-      "image": ""
-    },
-    {
-      "id": "salados-pan-con-tomate",
-      "order": 5,
-      "available": true,
-      "category": "salados",
-      "subcategory": "",
-      "name": {
-        "es": "Pan con tomate",
-        "en": "Tomato toast",
-        "eu": "Ogia tomatearekin"
-      },
-      "description": {
-        "es": "Tomate recién rallado y AOVE.",
-        "en": "Freshly grated tomato and extra virgin olive oil.",
-        "eu": "Tomate birrindu berria eta oliba-olio birjina estra."
-      },
-      "price": 490,
-      "image": ""
-    },
-    {
-      "id": "dulces-yogur-griego",
-      "order": 0,
-      "available": true,
-      "category": "dulces",
-      "subcategory": "",
-      "name": {
-        "es": "Yogur griego",
-        "en": "Greek yoghurt",
-        "eu": "Jogurt grekoa"
-      },
-      "description": {
-        "es": "Compota de manzana bio, granola casera sin gluten, fruta fresca y salsa a elegir.",
-        "en": "Organic apple compote, homemade gluten-free granola, fresh fruit and your choice of sauce.",
-        "eu": "Sagar-konpota ekologikoa, etxeko glutenik gabeko granola, fruta freskoa eta aukerako saltsa."
-      },
-      "price": 950,
-      "image": ""
-    },
-    {
-      "id": "dulces-ensalada-de-frutas",
-      "order": 1,
-      "available": true,
-      "category": "dulces",
-      "subcategory": "",
-      "name": {
-        "es": "Ensalada de frutas",
-        "en": "Fruit salad",
-        "eu": "Fruta-entsalada"
-      },
-      "description": {
-        "es": "Fruta fresca, concentrado de aloe vera bio, naranja exprimida y miel.",
-        "en": "Fresh fruit, organic aloe vera concentrate, squeezed orange and honey.",
-        "eu": "Fruta freskoa, aloe vera ekologikoaren kontzentratua, laranja-zukua eta eztia."
-      },
-      "price": 850,
-      "image": "carta-assets-productos-ensalada-frutas-webp"
-    },
-    {
-      "id": "bebidas-espresso",
-      "order": 0,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Espresso"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 200,
-      "image": ""
-    },
-    {
-      "id": "bebidas-espresso-doble",
-      "order": 1,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Espresso doble",
-        "en": "Double espresso",
-        "eu": "Espresso bikoitza"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 260,
-      "image": ""
-    },
-    {
-      "id": "bebidas-americano",
-      "order": 2,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Americano"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 250,
-      "image": ""
-    },
-    {
-      "id": "bebidas-cortado",
-      "order": 3,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Cortado"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 220,
-      "image": ""
-    },
-    {
-      "id": "bebidas-cafe-con-leche",
-      "order": 4,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Café con leche",
-        "en": "Coffee with milk",
-        "eu": "Kafesnea"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 260,
-      "image": ""
-    },
-    {
-      "id": "bebidas-cappuccino",
-      "order": 5,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Cappuccino"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 350,
-      "image": ""
-    },
-    {
-      "id": "bebidas-chocolate-caliente",
-      "order": 6,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Chocolate caliente",
-        "en": "Hot chocolate",
-        "eu": "Txokolate beroa"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 400,
-      "image": ""
-    },
-    {
-      "id": "bebidas-matcha-latte",
-      "order": 7,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Matcha latte"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 400,
-      "image": ""
-    },
-    {
-      "id": "bebidas-chai-latte",
-      "order": 8,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Chai latte"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 400,
-      "image": ""
-    },
-    {
-      "id": "bebidas-pink-latte",
-      "order": 9,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Pink latte"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 400,
-      "image": ""
-    },
-    {
-      "id": "bebidas-te-e-infusiones",
-      "order": 10,
-      "available": true,
-      "category": "bebidas",
-      "subcategory": "",
-      "name": {
-        "es": "Té e infusiones",
-        "en": "Tea & herbal infusions",
-        "eu": "Tea eta infusioak"
-      },
-      "description": {
-        "es": ""
-      },
-      "price": 350,
-      "image": ""
     },
     {
       "id": "zumos-naranja",
@@ -817,50 +444,8 @@
       "products": []
     },
     {
-      "id": "salados-extra-huevo-o-aguacate",
-      "order": 2,
-      "available": true,
-      "name": {
-        "es": "Extra: huevo o aguacate"
-      },
-      "price": 200,
-      "scope": "category",
-      "categories": [
-        "salados"
-      ],
-      "products": []
-    },
-    {
-      "id": "bebidas-leche-vegetal",
-      "order": 3,
-      "available": true,
-      "name": {
-        "es": "Leche vegetal"
-      },
-      "price": 40,
-      "scope": "category",
-      "categories": [
-        "bebidas"
-      ],
-      "products": []
-    },
-    {
-      "id": "bebidas-version-fria-iced",
-      "order": 4,
-      "available": true,
-      "name": {
-        "es": "Versión fría (iced)"
-      },
-      "price": 20,
-      "scope": "category",
-      "categories": [
-        "bebidas"
-      ],
-      "products": []
-    },
-    {
       "id": "smoothies-opcion-agua-de-coco-zumo-de-naranja",
-      "order": 5,
+      "order": 2,
       "available": true,
       "name": {
         "es": "Opción agua de coco / zumo de naranja"
@@ -874,7 +459,7 @@
     },
     {
       "id": "batidos-con-leche-vegetal",
-      "order": 6,
+      "order": 3,
       "available": true,
       "name": {
         "es": "Con leche vegetal"
@@ -888,7 +473,7 @@
     },
     {
       "id": "superalimentos-organicos",
-      "order": 7,
+      "order": 4,
       "available": true,
       "name": {
         "es": "Añade superalimentos orgánicos",
@@ -942,35 +527,6 @@
       "height": 1024,
       "alt": {
         "es": "Berries"
-      }
-    },
-    {
-      "id": "carta-img-brunch-plaza-bilbao-webp",
-      "url": "/img/brunch-plaza-bilbao.webp",
-      "width": 1500,
-      "height": 1000,
-      "alt": {
-        "es": ""
-      }
-    },
-    {
-      "id": "carta-assets-productos-ensalada-frutas-webp",
-      "url": "/assets/productos/ensalada-frutas.webp",
-      "width": 1536,
-      "height": 1024,
-      "alt": {
-        "es": "Ensalada de frutas",
-        "en": "Fruit salad",
-        "eu": "Fruta-entsalada"
-      }
-    },
-    {
-      "id": "carta-assets-productos-brunch-cup-webp",
-      "url": "/assets/productos/brunch-cup.webp",
-      "width": 1050,
-      "height": 1050,
-      "alt": {
-        "es": ""
       }
     },
     {

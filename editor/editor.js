@@ -68,20 +68,107 @@
  const productLabels = {'':'Sin etiqueta','best-seller':'Best seller',favorite:'Favorito',new:'Nuevo',seasonal:'De temporada',custom:'Otra etiqueta'};
  const opts=(list,value,none=true)=>`${none?'<option value="">Sin asignar</option>':''}${list.map(x=>`<option value="${esc(x.id)}" ${x.id===value?'selected':''}>${esc(name(x))}</option>`).join('')}`;
  let resolveReady,rejectReady; const ready=new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject;});
- const editingHome=location.pathname==='/editor/inicio';
+ const surface=location.pathname.split('/').at(-1);
+ const editingHome=surface==='inicio',readingCarta=surface==='carta';
+ const publicPaths={inicio:'/',brunch:'/brunch',carta:'/carta'};
+ const editorPaths=new Map([['/','/editor/inicio'],['/index','/editor/inicio'],['/brunch','/editor/brunch'],['/carta','/editor/carta']]);
  const drawData=()=>{const c=structuredClone(data);c.settings.seasonEnabled=true;c.settings.galleryEnabled=true;return c;};
  window.ObaiaEditor={catalogue:async()=>{await ready;return drawData();}};
- const routeFor=(home,edit,hash='')=>(edit?(home?'/editor/inicio':'/editor/brunch'):(home?'/':'/brunch'))+hash;
- const previewFor=(home,hash='')=>(home?'/preview/inicio':'/preview/brunch')+hash;
+ const publishedLink=()=>publicPaths[surface]+location.hash;
+ const previewLink=()=>'/preview/'+surface+location.hash;
+ const switchPage=()=>readingCarta
+  ? '<a class="admin-button" href="/editor/inicio">Editar inicio</a><a class="admin-button" href="/editor/brunch">Editar Brunch</a>'
+  : editingHome
+   ? '<a class="admin-button" href="/editor/brunch">Editar Brunch</a>'
+   : '<a class="admin-button" href="/editor/inicio">Editar inicio</a>';
+
+ function editorDestination(link) {
+  const href=link?.getAttribute('href');
+  if(!href||href.startsWith('#')||link.hasAttribute('download')||['preview-link','client-link'].includes(link.id))return null;
+  const url=new URL(href,location.href);
+  if(url.origin!==location.origin||!['http:','https:'].includes(url.protocol))return null;
+  const route=editorPaths.get(url.pathname.replace(/\/+$/,'').replace(/\.html$/,'')||'/');
+  if(route)url.pathname=route;
+  return url;
+ }
+ function rewriteEditorLinks(root) {
+  const links=root.matches?.('a[href]')?[root]:[];
+  links.push(...(root.querySelectorAll?.('a[href]')||[]));
+  for(const link of links) {
+   const url=editorDestination(link);
+   if(!url?.pathname.startsWith('/editor/'))continue;
+   const href=url.pathname+url.search+url.hash;
+   if(link.getAttribute('href')!==href)link.setAttribute('href',href);
+  }
+ }
+ function hasPendingSizes() {
+  const form=$('#settings-form');
+  return form&&!$('#tools').hidden&&data.acai.sizes.some((size,i)=>{
+   const price=form.elements['size-'+i];
+   return price.value===''||!price.validity.valid||Math.round(Number(price.value)*100)!==size.price;
+  });
+ }
+ function handleEditorLink(event) {
+  const link=event.target.closest('a[href]'),destination=editorDestination(link);
+  if(!destination||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(/^\/politicas\/[^/]+\.pdf$/i.test(destination.pathname)){
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   const title=link.textContent.trim();
+   openDialog(title,`<iframe class="admin-preview" title="${esc(title)}" src="${esc(destination.pathname)}"></iframe>`);
+   return;
+  }
+  if(!destination.pathname.startsWith('/editor/')){
+   event.preventDefault();
+   notice('Este enlace no está disponible desde el editor.',true);
+   return;
+  }
+  if(link.target==='_blank')return;
+  const samePage=destination.pathname===location.pathname&&destination.search===location.search;
+  if(samePage&&destination.hash)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if(samePage){
+   if(location.hash){
+    const oldURL=location.href;
+    history.pushState(null,'',destination);
+    window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:location.href}));
+   }
+   window.scrollTo(0,0);
+   return;
+  }
+  if(busy)return;
+  if(hasPendingSizes()){
+   notice('Aplica los cambios de tamaños antes de cambiar de página.',true);
+   return;
+  }
+  if(!dirty){location.assign(destination);return;}
+  guarded(async()=>{
+   await save(true);
+   if(dirty)throw Error('Hay cambios nuevos. Vuelve a pulsar el enlace para guardarlos antes de navegar.');
+   location.assign(destination);
+  });
+ }
+ rewriteEditorLinks(document);
+ // Capture editor links before the public page can start its exit animation.
+ document.addEventListener('click',handleEditorLink,true);
+ new MutationObserver(records=>{
+  for(const record of records) {
+   if(record.type==='attributes')rewriteEditorLinks(record.target);
+   else for(const node of record.addedNodes)rewriteEditorLinks(node);
+  }
+ }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});
+ window.addEventListener('pageshow',event=>{if(event.persisted&&!dirty)location.reload();});
  function shell(){
   document.body.classList.add('oe-mode');
-  $('#admin-app').innerHTML=`<section class="oe-bar" aria-label="Edición visual OBAIA"><div class="oe-top"><strong>OBAIA · Editor</strong><span id="save-status" role="status"></span></div><div class="oe-preview-actions"><a class="admin-button oe-preview-primary" id="preview-link" target="_blank" rel="noopener" href="${previewFor(editingHome,location.hash)}"><span aria-hidden="true">◉</span> Vista previa: ver como cliente <span aria-hidden="true">↗</span></a><a class="admin-button oe-preview-live" id="client-link" target="_blank" rel="noopener" href="${routeFor(editingHome,false,location.hash)}">Ver página publicada ↗</a></div><div class="oe-actions oe-work-actions"><a class="admin-button" href="${routeFor(!editingHome,true)}">${editingHome?'Editar Brunch':'Editar inicio'}</a><button type="button" class="admin-button" data-top-action="save">Guardar borrador</button><button type="button" class="admin-button" id="history-link">Ajustes</button><button type="button" class="admin-button primary" data-top-action="publish">Publicar</button></div><p id="notice" class="oe-notice" hidden></p></section><aside class="oe-tools" id="tools" hidden><div class="oe-tools-top"><strong id="tools-title">Edición</strong><button class="admin-button" id="close-tools">Cerrar</button><p id="tools-notice" class="oe-tools-notice" hidden></p></div><main class="admin-main" id="admin-main" tabindex="-1"></main></aside>`;
+  $('#admin-app').innerHTML=`<section class="oe-bar" aria-label="Edición visual OBAIA"><div class="oe-top"><strong>OBAIA · Editor</strong><span id="save-status" role="status"></span></div><div class="oe-preview-actions"><a class="admin-button oe-preview-primary" id="preview-link" target="_blank" rel="noopener" href="${previewLink()}"><span aria-hidden="true">◉</span> Vista previa: ver como cliente <span aria-hidden="true">↗</span></a><a class="admin-button oe-preview-live" id="client-link" target="_blank" rel="noopener" href="${publishedLink()}">Ver página publicada ↗</a></div><div class="oe-actions oe-work-actions">${switchPage()}<button type="button" class="admin-button" data-top-action="save">Guardar borrador</button><button type="button" class="admin-button" id="history-link">Ajustes</button><button type="button" class="admin-button primary" data-top-action="publish">Publicar</button></div><p id="notice" class="oe-notice" hidden></p></section><aside class="oe-tools" id="tools" hidden><div class="oe-tools-top"><strong id="tools-title">Edición</strong><button class="admin-button" id="close-tools">Cerrar</button><p id="tools-notice" class="oe-tools-notice" hidden></p></div><main class="admin-main" id="admin-main" tabindex="-1"></main></aside>`;
+  if(readingCarta)$('#save-status').insertAdjacentHTML('beforebegin','<span>Carta de Açaí · Solo lectura</span>');
   $('#preview-link').onclick=e=>{if(busy){e.preventDefault();return;}if(!dirty)return;e.preventDefault();if(!confirm('Para ver tus últimos cambios, guardaremos el borrador. No se publicará nada. ¿Continuar?'))return;const href=e.currentTarget.href;const tab=window.open('about:blank','_blank');if(tab){tab.opener=null;tab.document.body.textContent='Guardando borrador para mostrar la vista previa…';}guarded(async()=>{try{await save(true);if(dirty)throw Error('Hay cambios nuevos. Guarda de nuevo antes de abrir la vista previa.');if(tab&&!tab.closed)tab.location.href=href;else notice('Borrador guardado. Pulsa de nuevo Vista previa: ver como cliente.');}catch(error){if(tab&&!tab.closed)tab.close();throw error;}});};
   $('#history-link').onclick=()=>showPanel('history','Ajustes');$('#close-tools').onclick=closeTools;
   window.obaiaOnOutsideTap(document,event=>!$('#tools').hidden&&!$('#tools').contains(event.target)&&!dialog.open,closeTools);
   window.addEventListener('keydown',event=>{if(event.key==='Escape'&&!dialog.open&&!$('#tools').hidden){event.preventDefault();closeTools();}});
   $$('[data-top-action]').forEach(b=>b.onclick=()=>guarded(async()=>{if(b.dataset.topAction==='save')await save();if(b.dataset.topAction==='publish'){if(dirty)throw Error('Guarda el borrador antes de publicar.');await review();}if(b.dataset.topAction==='undo'){if(dirty)throw Error('Guarda primero los cambios.');if(!confirm('¿Restaurar lo publicado anteriormente? El borrador se conserva.'))return;await api('/api/undo','POST',{revision});await load();render();notice('Publicación deshecha.');}}));
-  window.addEventListener('hashchange',()=>{$('#client-link').href=routeFor(editingHome,false,location.hash);$('#preview-link').href=previewFor(editingHome,location.hash);});
+  window.addEventListener('hashchange',()=>{$('#client-link').href=publishedLink();$('#preview-link').href=previewLink();});
   window.addEventListener('obaia:editor-ready',decorate);
   new MutationObserver(decorate).observe(document.body,{childList:true,subtree:true});status();resolveReady();
  }
@@ -97,6 +184,7 @@
  function closeTools(){
   const tools=$('#tools');
   if(tools.hidden)return;
+  if(hasPendingSizes()&&!confirm('Hay cambios de tamaños sin aplicar. ¿Cerrar y descartarlos?'))return;
   tools.hidden=true;
   toolsOpener?.focus({preventScroll:true});
  }
@@ -105,7 +193,7 @@
   $('#tools-title').textContent=title;$('#tools').hidden=false;navigate(id);
  }
  function before(node,key,label,action){if(!node)return;const existing=node.previousElementSibling;if(existing?.dataset.oeControl===key)return;const b=inlineButton(label,action);b.dataset.oeControl=key;node.before(b);}
- function decorate(){if(!data)return;
+ function decorate(){if(!data||readingCarta)return;
   for(const row of $$('[data-product-id]')){const p=data.products.find(x=>x.id===row.dataset.productId);if(!p)continue;row.classList.toggle('oe-hidden-item',p.available===false);attach($('.product-actions',row)||row,'product','Editar',()=>editor('products',p.id));}
   for(const row of $$('[data-oe-collection]')){const c=row.dataset.oeCollection,id=row.dataset.oeId,x=data[c]?.find(y=>y.id===id);if(!x)continue;row.classList.toggle('oe-hidden-item',x.available===false);row.classList.toggle('oe-scheduled-item',['highlights','seasonal'].includes(c)&&x.available!==false&&!active(x));attach(row,'entity','Editar',()=>editor(c,id));}
   for(const a of $$('.menu-category-nav a')){const c=data.categories.find(x=>x.id===a.hash.slice(1));if(c)a.classList.toggle('oe-hidden-item',c.available===false);}
@@ -417,6 +505,6 @@
    $('#acai-form').onsubmit=e=>{e.preventDefault();try{readLocalized(e.target,fields,item);data.acai.note=item.note;data.acai.sizes.forEach((s,i)=>s.name=item['size'+i]);mark();dialog.close();render();}catch(err){let el=$('.oe-dialog-error',dialog);if(!el){el=document.createElement('p');el.className='oe-dialog-error';el.setAttribute('role','alert');dialog.append(el);}el.textContent=err.message;}};
   }
  }));}
- window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+ window.addEventListener('beforeunload',e=>{if(dirty||hasPendingSizes()||(dialog.open&&dialogValues()!==initialDialogValues)){e.preventDefault();e.returnValue='';}});
  (async()=>{try{const session=await api('/api/session');csrf=session.csrf;await load();shell();}catch(e){rejectReady(e);$('#admin-app').textContent='No se pudo abrir el editor. '+e.message;}})();
 })();

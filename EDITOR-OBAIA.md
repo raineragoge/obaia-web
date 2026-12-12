@@ -1,12 +1,12 @@
 # Editor visual de OBAIA
 
-El editor de Inicio y Brunch abre en [/admin](http://127.0.0.1:4192/admin). Usa la cuenta anterior. La carta independiente se sirve desde carta.html y mantiene su diseño y sus datos propios. Los cuatro idiomas proceden de los diccionarios del sitio. La revisión de los archivos publicados y de Git confirmó que esta web no integra Google Translate. Al cambiar una frase en español se usa ese texto como respaldo para los demás idiomas hasta que exista una traducción vigente.
+El editor de Inicio y Brunch abre en [/admin](http://127.0.0.1:4193/admin). Usa la cuenta anterior. Al navegar a otra página desde el editor, los cambios aplicados se guardan en el borrador. Si falla el guardado, el editor permanece en la página de origen con los cambios pendientes. La Carta de Açaí se puede consultar desde el editor en modo de solo lectura. La carta independiente se sirve desde carta.html y mantiene su diseño y sus datos propios. Los cuatro idiomas proceden de los diccionarios del sitio. La revisión de los archivos publicados y de Git confirmó que esta web no integra Google Translate. Al cambiar una frase en español se usa ese texto como respaldo para los demás idiomas hasta que exista una traducción vigente.
 
 ## Revisión en Windows
 
-Con Node 22.16 o posterior, ejecuta npm.cmd ci. Define OBAIA_DATABASE con la ruta absoluta de la copia privada preparada por la migración y PORT con 4192. Ejecuta npm.cmd start y abre /admin. La base anterior permanece disponible aparte. Publicar en esta instancia cambia el catálogo activo de esta instancia. Las pruebas usan bases independientes y cuentas desechables.
+Con Node 22.16 o posterior, ejecuta npm.cmd ci. Define OBAIA_DATABASE con la ruta absoluta de la copia privada preparada por la migración y PORT con 4193. Ejecuta npm.cmd start y abre /admin. La base anterior permanece disponible aparte. Publicar en esta instancia cambia el catálogo activo de esta instancia. Las pruebas usan bases independientes y cuentas desechables.
 
-Para comprobar una entrega limpia, ejecuta npm.cmd run check, npm.cmd test, npm.cmd run test:browser, npm.cmd run test:editing, npm.cmd run test:modules y npm.cmd run build. Las pruebas de navegador abren Edge y guardan capturas en review/. OBAIA_BROWSER permite usar otro canal instalado de Chromium. Las pruebas de navegador no necesitan credenciales de OBAIA.
+Para comprobar una entrega limpia, ejecuta npm.cmd run check, npm.cmd test, npm.cmd run test:browser, npm.cmd run test:editing, npm.cmd run test:modules, npm.cmd run test:navigation y npm.cmd run build. Las pruebas de navegador abren Edge y guardan capturas en review/. OBAIA_BROWSER permite usar otro canal instalado de Chromium. Las pruebas de navegador no necesitan credenciales de OBAIA.
 
 ## Migración
 

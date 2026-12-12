@@ -40,7 +40,7 @@ async function bodyJson(req,limit=1_000_000) {
 }
 
 async function privatePage(asset,origin,path,preview) {
- const file=path.endsWith('/brunch')?'/brunch':'/';
+ const file=path.endsWith('/brunch')?'/brunch':path.endsWith('/carta')?'/carta':'/';
  const res=await asset(new URL(file,origin));
  if(!res.ok)throw contentUnavailable();
  let source=await res.text();
@@ -49,9 +49,11 @@ async function privatePage(asset,origin,path,preview) {
   .replace(/((?:src|href|poster)=["'])(?=(?:assets|img|politicas)\/|(?:index|brunch|carta)\.html|favicon\.ico)/gi,'$1/')
   .replace(/(url\(["']?)\.?\//gi,'$1/');
  if(preview)return html(source.replace('</body>','<script defer src="/__editor/preview-nav.js"></script></body>'));
- source=source.replace('</head>','<link rel="stylesheet" href="/__editor/editor.css"></head>')
-  .replace(/(<script\b[^>]*src=["'][^"']*\/assets\/v2-public\.js[^"']*["'][^>]*><\/script>)/i,
-   '<div id="admin-app"></div><dialog class="oe-dialog" id="editor" aria-labelledby="editor-title"></dialog><script defer src="/__editor/editor.js"></script>$1');
+ const chrome='<div id="admin-app"></div><dialog class="oe-dialog" id="editor" aria-labelledby="editor-title"></dialog><script defer src="/__editor/editor.js"></script>';
+ source=source.replace('</head>','<link rel="stylesheet" href="/__editor/editor.css"></head>');
+ if(file==='/carta')source=source.replace('</body>',chrome+'</body>');
+ else source=source.replace(/<script\b[^>]*src=["'][^"']*\/assets\/v2-public\.js[^"']*["'][^>]*><\/script>/i,
+  renderer=>chrome+renderer);
  return html(source);
 }
 
@@ -165,7 +167,7 @@ export async function handle(request,{db,asset,origin,ip,decode,editorFiles,logi
    if(path.startsWith('/editor/')||path.startsWith('/preview/'))return withPrivacy(html(loginPage,401));
    throw failure(401,'Inicia sesión para continuar.');
   }
-  if(['/editor/inicio','/editor/brunch','/preview/inicio','/preview/brunch'].includes(path)&&method==='GET')
+  if(['/editor/inicio','/editor/brunch','/editor/carta','/preview/inicio','/preview/brunch','/preview/carta'].includes(path)&&method==='GET')
    return withPrivacy(await privatePage(asset,origin,path,path.startsWith('/preview/')));
   if(path.startsWith('/__editor/')&&method==='GET'){
    const name=path.slice('/__editor/'.length);

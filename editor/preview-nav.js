@@ -9,6 +9,7 @@
   if (url.origin !== location.origin) return;
   if (['/','/index.html'].includes(url.pathname)) url.pathname = '/preview/inicio';
   else if (/^\/brunch(?:\.html)?\/?$/.test(url.pathname)) url.pathname = '/preview/brunch';
+  else if (/^\/carta(?:\.html)?\/?$/.test(url.pathname)) url.pathname = '/preview/carta';
   else return;
   anchor.setAttribute('href',url.pathname+url.search+url.hash);
  }

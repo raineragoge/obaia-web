@@ -14,7 +14,7 @@ const saved=async response=>{
 
 test('Acceso anónimo, origen, CSRF, salida y caducidad',async t=>{
  const app=await fixture();t.after(app.close);
- for(const route of ['/api/content','/api/preview','/api/backup','/preview/inicio','/editor/brunch','/__editor/editor.js'])
+ for(const route of ['/api/content','/api/preview','/api/backup','/preview/inicio','/preview/carta','/editor/brunch','/editor/carta','/__editor/editor.js'])
   assert.equal((await fetch(app.origin+route)).status,401,route);
  for(const route of ['/editor/model.cjs','/server/auth.mjs','/.local/access.txt','/media/upload-aaaaaaaaaaaaaaaaaaaaaaaa.webp'])
   assert.ok([401,404].includes((await fetch(app.origin+route)).status),route);

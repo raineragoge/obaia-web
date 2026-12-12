@@ -11,7 +11,8 @@
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "test:editing": "node tests/editing-browser.mjs",
-    "test:modules": "node tests/modules-browser.mjs"
+    "test:modules": "node tests/modules-browser.mjs",
+    "test:navigation": "node tests/navigation-browser.mjs"
   },
   "dependencies": {
     "@jsquash/webp": "1.5.0"

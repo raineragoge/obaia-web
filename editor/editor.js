@@ -205,9 +205,52 @@
   $('#tools-title').textContent=title;$('#tools').hidden=false;navigate(id);
  }
  function before(node,key,label,action){if(!node)return;const existing=node.previousElementSibling;if(existing?.dataset.oeControl===key)return;const b=inlineButton(label,action);b.dataset.oeControl=key;node.before(b);}
+ function addListOrder(row, target, collection, id) {
+  if (target.querySelector(':scope > .oe-list-order')) return;
+  const isProduct = collection === 'products';
+  const selector = isProduct ? '[data-product-id]' : '[data-oe-collection="extras"]';
+  const readId = element => isProduct ? element.dataset.productId : element.dataset.oeId;
+  const peers = Array.from(row.parentElement.children).filter(element => element.matches(selector));
+  if (peers.length < 2) return;
+  const index = peers.indexOf(row);
+  const controls = document.createElement('span');
+  controls.className = 'oe-list-order';
+  for (const [label, offset] of [['Subir', -1], ['Bajar', 1]]) {
+   const neighbour = peers[index + offset];
+   const button = inlineButton(label, () => {
+    const items = data[collection];
+    const current = items.find(item => item.id === id);
+    const other = items.find(item => item.id === readId(neighbour));
+    // Products have a separate order in each list. Shared supplements have one catalogue order.
+    const ordered = sorted(isProduct ? items.filter(item => item.category === current.category &&
+     (item.subcategory || '') === (current.subcategory || '')) : items);
+    const from = ordered.indexOf(current), to = ordered.indexOf(other);
+    if (from < 0 || to < 0) return;
+    if (current.order === other.order || ordered.some((item, i) => i && item.order === ordered[i - 1].order)) {
+     ordered.forEach((item, i) => { item.order = i; });
+    }
+    [current.order, other.order] = [other.order, current.order];
+    const section = row.closest('.menu-section')?.id;
+    const product = !isProduct && row.closest('[data-product-id]')?.dataset.productId;
+    mark();
+    render();
+    requestAnimationFrame(() => {
+     const scope = product ? document.querySelector('[data-product-id="' + CSS.escape(product) + '"]') :
+      section ? document.getElementById(section) : document;
+     const moved = $$(selector, scope || document).find(element => readId(element) === id);
+     const buttons = moved?.querySelectorAll(':scope > .oe-list-order button, :scope > .product-actions > .oe-list-order button');
+     const preferred = buttons?.[offset < 0 ? 0 : 1];
+     (preferred?.disabled ? Array.from(buttons).find(control => !control.disabled) : preferred)?.focus();
+    });
+   });
+   button.disabled = !neighbour;
+   controls.append(button);
+  }
+  target.append(controls);
+ }
  function decorate(){if(!data)return;
-  for(const row of $$('[data-product-id]')){const p=data.products.find(x=>x.id===row.dataset.productId);if(!p)continue;row.classList.toggle('oe-hidden-item',p.available===false);attach($('.product-actions',row)||row,'product','Editar',()=>editor('products',p.id));}
-  for(const row of $$('[data-oe-collection]')){const c=row.dataset.oeCollection,id=row.dataset.oeId,x=data[c]?.find(y=>y.id===id);if(!x)continue;row.classList.toggle('oe-hidden-item',x.available===false);row.classList.toggle('oe-scheduled-item',['highlights','seasonal'].includes(c)&&x.available!==false&&!active(x));attach(row,'entity','Editar',()=>editor(c,id));}
+  for(const row of $$('[data-product-id]')){const p=data.products.find(x=>x.id===row.dataset.productId);if(!p)continue;row.classList.toggle('oe-hidden-item',p.available===false);attach($('.product-actions',row)||row,'product','Editar',()=>editor('products',p.id));addListOrder(row,$('.product-actions',row)||row,'products',p.id);}
+  for(const row of $$('[data-oe-collection]')){const c=row.dataset.oeCollection,id=row.dataset.oeId,x=data[c]?.find(y=>y.id===id);if(!x)continue;row.classList.toggle('oe-hidden-item',x.available===false);row.classList.toggle('oe-scheduled-item',['highlights','seasonal'].includes(c)&&x.available!==false&&!active(x));attach(row,'entity','Editar',()=>editor(c,id));if(c==='extras')addListOrder(row,row,c,id);}
   for(const a of $$('.menu-category-nav a')){const c=data.categories.find(x=>x.id===a.hash.slice(1));if(c)a.classList.toggle('oe-hidden-item',c.available===false);}
   const menus=$$('.menu-section').filter(menu=>data.categories.some(category=>category.id===menu.id));
   for(const menu of menus){
@@ -380,10 +423,10 @@
   if(collection==='gallery')controls+=`<label class="admin-check"><input type="checkbox" name="featured" ${item.featured?'checked':''}>Fotografía protagonista</label>`;
   controls+=`<label class="admin-check"><input name="available" type="checkbox" ${item.available!==false?'checked':''}>${collection==='highlights'?'Activar destacado':'Visible en la web'}</label>`;
   const contextLine=collection==='products'||collection==='subcategories'?name(data.categories.find(c=>c.id===item.category))+(item.subcategory?' · '+name(data.subcategories.find(g=>g.id===item.subcategory)):''):collection==='extras'?(item.scope==='category'?item.categories.map(c=>name(data.categories.find(x=>x.id===c))).join(', '):item.scope==='global'?'Suplemento existente de toda la carta':'Productos concretos'):'';
-  if(['products','extras'].includes(collection))controls+=field('Orden en el listado','order',item.order,'number');
   openDialog(`${existing?'Editar':'Añadir'} · ${existing?name(existing):modules[collection]||'Subcategoría'}`,`${contextLine?`<p class="admin-help">${esc(contextLine)}${collection==='extras'&&(item.scope==='global'||item.categories.length>1||item.products.length>1)?' · Los cambios afectan a todos los destinos de este suplemento.':''}</p>`:''}<form id="entity-form">${localizedFields(localized,item,collection)}${controls}<p class="admin-help" id="form-error" role="alert"></p><div class="admin-savebar">${existing&&collection==='extras'&&!editingCarta?'':existing?btn('Eliminar','delete',`data-collection="${esc(collection)}" data-id="${esc(id)}"`,'danger'):'<button class="admin-button" type="button" data-close>Cancelar</button>'}<button class="admin-button primary" type="submit">Aplicar al borrador</button></div></form>`);
   const form=$('#entity-form',dialog);if(form.elements.price)form.elements.price.step='0.01';
-   if(existing){const ops=document.createElement('details');ops.className='oe-advanced oe-entity-actions';const attrs=`data-collection="${esc(collection)}" data-id="${esc(id)}"`;ops.innerHTML='<summary>Orden y otras acciones</summary><div class="admin-actions">'+btn('Subir en el orden','up',attrs)+btn('Bajar en el orden','down',attrs)+(collection==='highlights'?btn('Duplicar sugerencia','duplicate',attrs):'')+'</div>';$('.admin-savebar',form).before(ops);bindRows(dialog);}
+   if(existing&&!['products','extras'].includes(collection)){const ops=document.createElement('details');ops.className='oe-advanced oe-entity-actions';const attrs=`data-collection="${esc(collection)}" data-id="${esc(id)}"`;ops.innerHTML='<summary>Orden y otras acciones</summary><div class="admin-actions">'+btn('Subir en el orden','up',attrs)+btn('Bajar en el orden','down',attrs)+(collection==='highlights'?btn('Duplicar sugerencia','duplicate',attrs):'')+'</div>';$('.admin-savebar',form).before(ops);}
+  bindRows(dialog);
 
   form.elements.productLabel?.addEventListener('change',() => {
    $('#custom-product-label',form).hidden = form.elements.productLabel.value !== 'custom';
@@ -427,7 +470,6 @@
     readLocalized(form,localized,item,collection);
     for(const key of ['category','subcategory','brand','image','product','scope'])if(form.elements[key])item[key]=form.elements[key].value;
     if(form.elements.brand&&item.brand.length>80&&item.brand!==existing?.brand)throw Error('Marca: máximo 80 caracteres.');
-    if(form.elements.order)item.order=Number(form.elements.order.value);
     if(form.elements.price){const value=form.elements.price.value;item.price=value===''?null:Math.round(Number(value)*100);if(value===''&&collection!=='products'&&!item.product)throw Error('Indica el precio.');}
     if(form.elements.available)item.available=form.elements.available.checked;
     if(form.elements.featured)item.featured=form.elements.featured.checked;

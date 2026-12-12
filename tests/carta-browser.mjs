@@ -34,6 +34,32 @@ try {
   assert.equal(await page.getByRole('button',{name:'Gestionar categorías',exact:true}).count(),1);
   await checkCarta(page);
   await noOverflow(page);
+  if(width===320){
+   const rows=page.locator('#bowls [data-oe-collection="extras"]');
+   const ids=()=>rows.evaluateAll(items=>items.map(item=>item.dataset.oeId));
+   const initial=await ids();assert.equal(initial.length,2);
+   assert.ok(await rows.first().getByRole('button',{name:'Subir',exact:true}).isDisabled());
+   assert.ok(await rows.last().getByRole('button',{name:'Bajar',exact:true}).isDisabled());
+   await rows.last().getByRole('button',{name:'Subir',exact:true}).click();
+   assert.deepEqual(await ids(),initial.slice().reverse());
+   await page.getByRole('button',{name:'Guardar borrador',exact:true}).click();
+   await page.locator('#save-status').filter({hasText:'pendiente de publicar'}).waitFor();
+   await page.reload();await rows.first().getByRole('button',{name:'Bajar',exact:true}).waitFor();
+   assert.deepEqual(await ids(),initial.slice().reverse());
+   await rows.first().getByRole('button',{name:'Editar',exact:true}).click();
+   assert.equal(await page.locator('#entity-form [name=order]').count(),0);
+   await page.keyboard.press('Escape');
+   await rows.first().getByRole('button',{name:'Bajar',exact:true}).click();
+   assert.deepEqual(await ids(),initial);
+   const products=page.locator('#bowls [data-product-id]');
+   const id=await products.first().getAttribute('data-product-id');
+   await products.first().getByRole('button',{name:'Bajar',exact:true}).click();
+   assert.equal(await products.nth(1).getAttribute('data-product-id'),id);
+   await products.nth(1).getByRole('button',{name:'Subir',exact:true}).click();
+   assert.equal(await products.first().getAttribute('data-product-id'),id);
+   await page.getByRole('button',{name:'Guardar borrador',exact:true}).click();
+   await page.locator('#save-status').filter({hasText:'iguales'}).waitFor();
+  }
   const existing=page.locator('#bowls .product-item').first();
   const buy=existing.getByRole('button',{name:/Ver foto de/});
   await buy.click();

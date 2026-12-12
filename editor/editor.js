@@ -80,11 +80,15 @@
  window.ObaiaEditor={catalogue:async()=>{await ready;return drawData();}};
  const publishedLink=()=>publicPaths[surface]+location.hash;
  const previewLink=()=>'/preview/'+surface+location.hash;
- const switchPage=()=>editingCarta
-  ? '<a class="admin-button" href="/editor/inicio">Editar inicio</a><a class="admin-button" href="/editor/brunch">Editar Brunch</a>'
-  : editingHome
-   ? '<a class="admin-button" href="/editor/brunch">Editar Brunch</a>'
-   : '<a class="admin-button" href="/editor/inicio">Editar inicio</a>';
+ const editorLinks = [
+  ['inicio', 'Editar inicio'],
+  ['brunch', 'Editar Brunch'],
+  ['carta', 'Editar take away']
+ ];
+ const switchPage = () => editorLinks
+  .filter(([page]) => page !== surface)
+  .map(([page, label]) => `<a class="admin-button" href="/editor/${page}">${label}</a>`)
+  .join('');
 
  function editorDestination(link) {
   const href=link?.getAttribute('href');

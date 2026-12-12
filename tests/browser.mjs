@@ -41,7 +41,7 @@ try {
   await page.getByRole('button',{name:'Gestionar categorías'}).waitFor();
   await noOverflow(page);
   const actions=await page.locator('.oe-work-actions > *').allTextContents();
-  assert.deepEqual(actions,['Editar inicio','Guardar borrador','Ajustes','Publicar']);
+  assert.deepEqual(actions,['Editar inicio','Editar take away','Guardar borrador','Ajustes','Publicar']);
   const popup=page.waitForEvent('popup');
   await page.getByText('Vista previa: ver como cliente',{exact:false}).click();
   const preview=await popup;

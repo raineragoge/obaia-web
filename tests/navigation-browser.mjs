@@ -54,7 +54,7 @@ try {
  await page.getByRole('button',{name:'Editar galería',exact:true}).click();
  await go(page.getByRole('link',{name:'Ver galería en el inicio'}),'/editor/inicio#momentos');
 
- await go(page.locator('a.menu-choice[href="/editor/carta"]'),'/editor/carta');
+ await go(page.getByRole('link',{name:'Editar take away',exact:true}),'/editor/carta');
  await page.getByRole('button',{name:'Gestionar categorías',exact:true}).waitFor();
  assert.ok(await page.locator('.menu-section .oe-inline').count()>0);
  await page.setViewportSize({width:320,height:900});
@@ -98,6 +98,8 @@ try {
  assert.equal(await page.locator('#editor [name="price"]').inputValue(),'13.45');
  await page.keyboard.press('Escape');
  await page.unroute(saveRoute);
+ await go(page.getByRole('link',{name:'Editar take away',exact:true}),'/editor/carta');
+ assert.equal((await savedState()).data.products.find(x=>x.id===productId).price,1345);
  await go(page.getByRole('link',{name:'Editar inicio',exact:true}),'/editor/inicio');
  assert.equal((await savedState()).data.products.find(x=>x.id===productId).price,1345);
 

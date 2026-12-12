@@ -55,8 +55,8 @@ try {
  await go(page.getByRole('link',{name:'Ver galería en el inicio'}),'/editor/inicio#momentos');
 
  await go(page.locator('a.menu-choice[href="/editor/carta"]'),'/editor/carta');
- await page.getByText('Carta de Açaí · Solo lectura',{exact:true}).waitFor();
- assert.equal(await page.locator('.menu-section .oe-inline').count(),0);
+ await page.getByRole('button',{name:'Gestionar categorías',exact:true}).waitFor();
+ assert.ok(await page.locator('.menu-section .oe-inline').count()>0);
  await page.setViewportSize({width:320,height:900});
  await noOverflow(page);
  await page.setViewportSize({width:1440,height:900});
@@ -129,5 +129,5 @@ try {
  assert.equal(new URL(page.url()).pathname,'/editor/inicio');
  assert.deepEqual(errors.filter(error=>!error.includes('409')),[]);
  await context.close();
- console.log('PASS Logo, anclas, Carta de solo lectura, enlaces legales, guardado entre páginas, conflicto, vista previa y navegación pública');
+ console.log('PASS Logo, anclas, Carta editable, enlaces legales, guardado entre páginas, conflicto, vista previa y navegación pública');
 } finally { await browser.close(); await app.close(); }

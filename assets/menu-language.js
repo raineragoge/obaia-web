@@ -77,6 +77,7 @@
  'Precios en euros · IVA incluido':['Prices in euros · VAT included','Prezioak eurotan · BEZa barne'],
  'Información sobre alérgenos disponible: consulta a nuestro equipo.':['Allergen information available: ask our team.','Alergenoei buruzko informazioa eskuragarri: galdetu gure taldeari.']
  };
+ window.obaiaCartaText=(text,lang)=>lang==='en'?copy[text]?.[0]??text:lang==='eu'?copy[text]?.[1]??text:text;
  document.addEventListener('DOMContentLoaded',()=>{
   const nodes=[];
   document.querySelectorAll('.complete-menu,.menu-category-nav').forEach(root=>{

@@ -2,7 +2,7 @@ import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
 
 const root = new URL('../',import.meta.url);
 const dist=new URL('dist/',root);
-const publicFiles=['index.html','brunch.html','carta.html','404.html','catalogo.json','favicon.ico','_headers'];
+const publicFiles=['index.html','brunch.html','carta.html','404.html','catalogo.json','catalogo-carta.json','favicon.ico','_headers'];
 const publicFolders=['assets','img','politicas'];
 const protectedFiles=['editor.js','editor.css','preview-nav.js'];
 await mkdir(dist,{recursive:true});

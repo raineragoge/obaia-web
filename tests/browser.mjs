@@ -4,7 +4,7 @@ import {openBrowser,environment,noOverflow,screenshot,authenticate} from './brow
 
 const app=await fixture(),browser=await openBrowser();
 try {
- for(const width of [320,390,768,1440]) {
+ for(const width of [320,390,768,1024,1440]) {
   const {context,page,errors}=await environment(browser,width,app.origin);
   await page.goto(app.origin+'/');
   await page.locator('#momentos h2').waitFor();

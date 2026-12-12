@@ -2,8 +2,7 @@
  'use strict';
  document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.menu-category-nav');
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const sections = links.map(a => document.querySelector(a.hash));
+  const categoryLinks=()=>[...nav.querySelectorAll('a[href^="#"]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const aliases = {acais:'bowls',desayunos:'salados',cafes:'bebidas',tostadas:'salados'};
   let scheduled = false;
@@ -17,6 +16,8 @@
   }
   function sync() {
    scheduled = false;
+   const links=categoryLinks(),sections=links.map(anchor=>document.getElementById(anchor.hash.slice(1))).filter(Boolean);
+   if(!sections.length)return;
    let active = sections[0];
    sections.forEach(section => { if ((section.querySelector('h2') || section).getBoundingClientRect().top <= offset()+30) active=section; });
    links.forEach(link => {
@@ -37,15 +38,24 @@
    const section=document.getElementById(aliases[id] || id);
    if(!section) return;
    measure();
-   if(push) history.pushState(null,'','#'+section.id);
+   if(push){
+    const oldURL=location.href;
+    history.pushState(null,'','#'+section.id);
+    window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:location.href}));
+   }
    const heading=section.querySelector('h2');
    heading?.focus({preventScroll:true});
    window.scrollTo({top:Math.max(0,scrollY+(heading || section).getBoundingClientRect().top-offset()),behavior:reduced.matches?'instant':'smooth'});
   }
-  links.forEach(link=>link.addEventListener('click',event=>{
-   if(event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  nav.addEventListener('click',event=>{
+   const link=event.target.closest('a[href^="#"]');
+   if(!link||event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
    event.preventDefault();go(link.hash.slice(1),true);
-  }));
+  });
+  window.addEventListener('obaia:carta-render',event=>{
+   activeId='';measure();sync();
+   if(event.detail.initial&&location.hash)go(location.hash.slice(1));
+  });
   addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(sync);}},{passive:true});
   addEventListener('resize',measure,{passive:true});
   addEventListener('popstate',()=>{if(location.hash)go(location.hash.slice(1));});

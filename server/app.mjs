@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {authenticator,failure} from './auth.mjs';
-import {encodeCatalogue,diff,keepHome,publicCatalogue,uploadedIds,validateCatalogue} from './catalogue.mjs';
+import {encodeCatalogue,diff,keepHome,publicCatalogue,storedCatalogue,uploadedIds,validateCatalogue} from './catalogue.mjs';
 import {inspectImage,mediaPath,photoInfo,imageLimit} from './images.mjs';
 import {assignCopyLabels,attachment,backupLimit,copyTitle,makeBackup,readBackup} from './backup.mjs';
 
@@ -51,8 +51,7 @@ async function privatePage(asset,origin,path,preview) {
  if(preview)return html(source.replace('</body>','<script defer src="/__editor/preview-nav.js"></script></body>'));
  const chrome='<div id="admin-app"></div><dialog class="oe-dialog" id="editor" aria-labelledby="editor-title"></dialog><script defer src="/__editor/editor.js"></script>';
  source=source.replace('</head>','<link rel="stylesheet" href="/__editor/editor.css"></head>');
- if(file==='/carta')source=source.replace('</body>',chrome+'</body>');
- else source=source.replace(/<script\b[^>]*src=["'][^"']*\/assets\/v2-public\.js[^"']*["'][^>]*><\/script>/i,
+ source=source.replace(/<script\b[^>]*src=["'][^"']*\/assets\/(?:v2-public|carta-catalogue)\.js[^"']*["'][^>]*><\/script>/i,
   renderer=>chrome+renderer);
  return html(source);
 }
@@ -63,13 +62,13 @@ const getState = async db => {
  return state;
 };
 const snapshot=state=>({
- data:JSON.parse(state.draft),revision:state.revision,unpublished:state.draft!==state.live,canUndo:!!state.previous
+ data:storedCatalogue(state.draft),revision:state.revision,unpublished:diff(storedCatalogue(state.live),storedCatalogue(state.draft)).length>0,canUndo:!!state.previous
 });
 
 async function changeContent({db,state,request,decode,path}) {
  const input=await bodyJson(request,path==='/api/backup'?backupLimit+1024:undefined);
  if(input?.revision!==state.revision)throw stale();
- const live=JSON.parse(state.live),old=JSON.parse(state.draft);
+ const live=storedCatalogue(state.live),old=storedCatalogue(state.draft);
  const operation=randomUUID(),created=new Date().toISOString();
  let event='',draft=state.draft,published=state.live,previous=state.previous;
  const operations=[];
@@ -86,7 +85,7 @@ async function changeContent({db,state,request,decode,path}) {
  } else if(path==='/api/publish'){
   if(!diff(live,old).length)throw failure(409,'No hay cambios pendientes.');
   await validateCatalogue(db,old,live,old);
-  event='Publicación anterior';previous=state.live;published=state.draft;
+  event='Publicación anterior';previous=encodeCatalogue(live);published=encodeCatalogue(old);
  } else if(path==='/api/undo'){
   if(!previous)throw failure(409,'No existe una publicación anterior.');
   event='Antes de deshacer publicación';
@@ -98,7 +97,7 @@ async function changeContent({db,state,request,decode,path}) {
  } else if(path==='/api/copies'){
   const name=copyTitle(input.name),existing=await copyList();
   if(existing.some(copy=>copy.label===name.toLocaleLowerCase('es')))throw failure(409,'Ya existe una versión con ese nombre.');
-  const [copy]=assignCopyLabels(existing,[{name,created,data:draft}]);
+  const [copy]=assignCopyLabels(existing,[{name,created,data:encodeCatalogue(old)}]);
   operations.push(insertCopy(copy));
  } else if(path==='/api/copies/delete'){
   requireVersion(await get('editor_copies',input.id));
@@ -132,21 +131,25 @@ async function changeContent({db,state,request,decode,path}) {
 export async function handle(request,{db,asset,origin,ip,decode,editorFiles,loginPage}) {
  const url=new URL(request.url),path=url.pathname,method=request.method;
  const publicCataloguePath=path==='/catalogo.json';
+ const page=url.searchParams.get('carta')==='1'?'carta':undefined;
  const assetMedia=mediaPath.exec(path);
  let publicResponse=false;
  try {
   if(!publicCataloguePath&&!assetMedia&&(!origin||url.origin!==origin))throw failure(403,'Origen no permitido.');
-  if(publicCataloguePath&&!db)return asset(url);
+  if(publicCataloguePath&&!db)return asset(page==='carta'?new URL('/catalogo-carta.json',url):url);
   if(!db)throw contentUnavailable();
   const auth=authenticator(db,origin||url.origin,ip);
   if(publicCataloguePath){
    if(method!=='GET'&&method!=='HEAD')throw methodError();
    const state=await getState(db);
-   return json(method==='GET'?publicCatalogue(JSON.parse(state.live)):null);
+   return json(method==='GET'?publicCatalogue(storedCatalogue(state.live),page):null);
   }
   if(assetMedia&&(method==='GET'||method==='HEAD')){
    const state=await db.prepare('SELECT live FROM editor_state WHERE id=1').first();
-   publicResponse=!!state&&uploadedIds(publicCatalogue(JSON.parse(state.live))).includes(assetMedia[1]);
+   if(state){
+    const live=storedCatalogue(state.live);
+    publicResponse=[publicCatalogue(live),publicCatalogue(live,'carta')].some(menu=>uploadedIds(menu).includes(assetMedia[1]));
+   }
    if(!publicResponse&&(url.origin!==origin||!await auth.session(request)))throw notFound();
    const photo=await db.prepare('SELECT base64 FROM editor_media WHERE id=?').bind(assetMedia[1]).first();
    if(!photo)throw notFound();
@@ -190,13 +193,13 @@ export async function handle(request,{db,asset,origin,ip,decode,editorFiles,logi
   }
   if(method!=='GET')throw methodError();
   if(path==='/api/content')return json(snapshot(state),200,privateHeaders);
-  if(path==='/api/preview')return json(publicCatalogue(JSON.parse(state.draft)),200,privateHeaders);
-  if(path==='/api/diff')return json({revision:state.revision,changes:diff(JSON.parse(state.live),JSON.parse(state.draft))},200,privateHeaders);
+  if(path==='/api/preview')return json(publicCatalogue(storedCatalogue(state.draft),page),200,privateHeaders);
+  if(path==='/api/diff')return json({revision:state.revision,changes:diff(storedCatalogue(state.live),storedCatalogue(state.draft))},200,privateHeaders);
   if(path==='/api/backup')return withPrivacy(await makeBackup(db,state));
   if(path==='/api/history')return json({items:(await db.prepare('SELECT id,kind,created FROM editor_history ORDER BY created DESC,seq DESC').all()).results},200,privateHeaders);
   if(path==='/api/copies')return json({items:(await db.prepare('SELECT id,name,created FROM editor_copies ORDER BY created DESC').all()).results},200,privateHeaders);
   if(path==='/api/export'||path==='/api/export-published')
-   return json(JSON.parse(path.endsWith('published')?state.live:state.draft),200,{...privateHeaders,...attachment('catalogo.json')});
+   return json(storedCatalogue(path.endsWith('published')?state.live:state.draft),200,{...privateHeaders,...attachment('catalogo.json')});
   throw notFound();
  } catch(error) {
   if(!error.status)console.error('OBAIA request failed:',error.name);

@@ -4,7 +4,7 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const languages={es:'Español',en:'English',eu:'Euskara',fr:'Français'},empty=()=>({es:'',en:'',eu:'',fr:''});
  const modules={dashboard:'Inicio',products:'Productos',categories:'Categorías',extras:'Extras y suplementos',highlights:'Sugerencia de OBAIA',seasonal:'Destacados de temporada',gallery:'Galería',translations:'Traducciones',settings:'Configuración',history:'Recuperar cambios'};
- let data,revision,csrf,section='categories',dirty=false,unpublished=false,canUndo=false,search='',busy=false,generation=0;
+ let workspace,data,revision,csrf,section='categories',dirty=false,unpublished=false,canUndo=false,search='',busy=false,generation=0;
  const main=()=>$('#admin-main'),dialog=$('#editor');let noticeTimer;
  let initialDialogValues = '';
 
@@ -35,7 +35,11 @@
   if(dialog.open)return;
   document.documentElement.classList.remove('oe-modal-open');
   if(dialogOpener?.isConnected)dialogOpener.focus({preventScroll:true});
-  else if(!$('#tools').hidden)main()?.focus({preventScroll:true});
+  else {
+   const replacement=dialogControl&&$(dialogControl);
+   if(replacement)replacement.focus({preventScroll:true});
+   else if(!$('#tools').hidden)main()?.focus({preventScroll:true});
+  }
  });
  dialog.addEventListener('cancel',event => {
   event.preventDefault();
@@ -50,11 +54,11 @@
  }
  function mark(){generation++;dirty=true;status();}
  function status(){const message=dirty?'Cambios sin guardar':unpublished?'Borrador guardado · pendiente de publicar':'Borrador y página publicada iguales';for(const el of [$('#save-status'),$('#draft-state')])if(el)el.textContent=message;}
- async function load(){const result=await api('/api/content');data=result.data;revision=result.revision;unpublished=result.unpublished;canUndo=!!result.canUndo;dirty=false;}
+ async function load(){const result=await api('/api/content');workspace=result.data;data=editingCarta?workspace.carta:workspace;revision=result.revision;unpublished=result.unpublished;canUndo=!!result.canUndo;dirty=false;}
  async function save(silent=false){
   if(!dirty){if(!silent)notice('El borrador ya está guardado.');return;}
   const savedGeneration=generation;
-  const r=await api('/api/content','PUT',{data,revision});revision=r.revision;dirty=generation!==savedGeneration;unpublished=r.unpublished;status();if(!silent)notice(dirty?'Borrador guardado. Hay cambios posteriores pendientes de guardar.':'Borrador guardado. Todavía no está publicado.');
+  const r=await api('/api/content','PUT',{data:workspace,revision});revision=r.revision;dirty=generation!==savedGeneration;unpublished=r.unpublished;status();if(!silent)notice(dirty?'Borrador guardado. Hay cambios posteriores pendientes de guardar.':'Borrador guardado. Todavía no está publicado.');
  }
  async function guarded(fn){if(busy)return;busy=true;$$('[data-top-action]').forEach(b=>b.disabled=true);try{await fn();}catch(e){notice(e.message,true);if(dialog.open){let error=$('.oe-dialog-error',dialog);if(!error){error=document.createElement('p');error.className='oe-dialog-error';error.setAttribute('role','alert');dialog.append(error);}error.textContent=e.message;}}finally{busy=false;$$('[data-top-action]').forEach(b=>b.disabled=false);}}
  const name=x=>x?.name?.es||x?.caption?.es||x?.name||'Sin nombre';
@@ -69,14 +73,14 @@
  const opts=(list,value,none=true)=>`${none?'<option value="">Sin asignar</option>':''}${list.map(x=>`<option value="${esc(x.id)}" ${x.id===value?'selected':''}>${esc(name(x))}</option>`).join('')}`;
  let resolveReady,rejectReady; const ready=new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject;});
  const surface=location.pathname.split('/').at(-1);
- const editingHome=surface==='inicio',readingCarta=surface==='carta';
+ const editingHome=surface==='inicio',editingCarta=surface==='carta';
  const publicPaths={inicio:'/',brunch:'/brunch',carta:'/carta'};
  const editorPaths=new Map([['/','/editor/inicio'],['/index','/editor/inicio'],['/brunch','/editor/brunch'],['/carta','/editor/carta']]);
  const drawData=()=>{const c=structuredClone(data);c.settings.seasonEnabled=true;c.settings.galleryEnabled=true;return c;};
  window.ObaiaEditor={catalogue:async()=>{await ready;return drawData();}};
  const publishedLink=()=>publicPaths[surface]+location.hash;
  const previewLink=()=>'/preview/'+surface+location.hash;
- const switchPage=()=>readingCarta
+ const switchPage=()=>editingCarta
   ? '<a class="admin-button" href="/editor/inicio">Editar inicio</a><a class="admin-button" href="/editor/brunch">Editar Brunch</a>'
   : editingHome
    ? '<a class="admin-button" href="/editor/brunch">Editar Brunch</a>'
@@ -162,7 +166,6 @@
  function shell(){
   document.body.classList.add('oe-mode');
   $('#admin-app').innerHTML=`<section class="oe-bar" aria-label="Edición visual OBAIA"><div class="oe-top"><strong>OBAIA · Editor</strong><span id="save-status" role="status"></span></div><div class="oe-preview-actions"><a class="admin-button oe-preview-primary" id="preview-link" target="_blank" rel="noopener" href="${previewLink()}"><span aria-hidden="true">◉</span> Vista previa: ver como cliente <span aria-hidden="true">↗</span></a><a class="admin-button oe-preview-live" id="client-link" target="_blank" rel="noopener" href="${publishedLink()}">Ver página publicada ↗</a></div><div class="oe-actions oe-work-actions">${switchPage()}<button type="button" class="admin-button" data-top-action="save">Guardar borrador</button><button type="button" class="admin-button" id="history-link">Ajustes</button><button type="button" class="admin-button primary" data-top-action="publish">Publicar</button></div><p id="notice" class="oe-notice" hidden></p></section><aside class="oe-tools" id="tools" hidden><div class="oe-tools-top"><strong id="tools-title">Edición</strong><button class="admin-button" id="close-tools">Cerrar</button><p id="tools-notice" class="oe-tools-notice" hidden></p></div><main class="admin-main" id="admin-main" tabindex="-1"></main></aside>`;
-  if(readingCarta)$('#save-status').insertAdjacentHTML('beforebegin','<span>Carta de Açaí · Solo lectura</span>');
   $('#preview-link').onclick=e=>{if(busy){e.preventDefault();return;}if(!dirty)return;e.preventDefault();if(!confirm('Para ver tus últimos cambios, guardaremos el borrador. No se publicará nada. ¿Continuar?'))return;const href=e.currentTarget.href;const tab=window.open('about:blank','_blank');if(tab){tab.opener=null;tab.document.body.textContent='Guardando borrador para mostrar la vista previa…';}guarded(async()=>{try{await save(true);if(dirty)throw Error('Hay cambios nuevos. Guarda de nuevo antes de abrir la vista previa.');if(tab&&!tab.closed)tab.location.href=href;else notice('Borrador guardado. Pulsa de nuevo Vista previa: ver como cliente.');}catch(error){if(tab&&!tab.closed)tab.close();throw error;}});};
   $('#history-link').onclick=()=>showPanel('history','Ajustes');$('#close-tools').onclick=closeTools;
   window.obaiaOnOutsideTap(document,event=>!$('#tools').hidden&&!$('#tools').contains(event.target)&&!dialog.open,closeTools);
@@ -175,12 +178,17 @@
  function review(){return (async()=>{const result=await api('/api/diff');if(result.revision!==revision)throw Error('Recarga antes de publicar.');if(!result.changes.length)throw Error('No hay cambios pendientes.');
  const labels={name:'Nombre',description:'Descripción',price:'Precio',available:'Visibilidad',order:'Orden',category:'Categoría',subcategory:'Subcategoría',scope:'Ámbito',categories:'Categorías',products:'Productos',image:'Foto',caption:'Descripción de foto',featured:'Protagonista',start:'Inicio',end:'Final',brand:'Marca',productLabel:'Etiqueta',product:'Producto asociado',galleryEnabled:'Mostrar galería',seasonEnabled:'Mostrar temporada',galleryTitle:'Título de galería',gallerySubtitle:'Presentación',homeCopy:'Texto de inicio',sizes:'Tamaños',note:'Nota de toppings'};
  const display=(v,k)=>v==null?'No existe / consultar':k==='price'?money(v)+' €':typeof v==='boolean'?(v?'Sí':'No'):typeof v==='object'?Object.entries(v).map(([key,val])=>`${labels[key]||languages[key]||key}: ${display(val,key)}`).join(' · '):String(v);
- const changes=result.changes.map(x=>{const [coll,id]=x.key.split(' / '),a=x.before,b=x.after;const entity=a&&typeof a==='object'&&a.id||b&&typeof b==='object'&&b.id;let rows=[];if(entity){const keys=new Set([...Object.keys(a||{}),...Object.keys(b||{})]);for(const k of keys)if(k!=='id'&&JSON.stringify(a?.[k])!==JSON.stringify(b?.[k]))rows.push([labels[k]||k,a?.[k],b?.[k],k]);}else if(coll==='settings'&&id==='homeCopy'){for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})]))if(JSON.stringify(a?.[k])!==JSON.stringify(b?.[k]))rows.push([k,a?.[k],b?.[k],k]);}else rows.push([labels[id]||id,a,b,id]);return `<details class="oe-change" open><summary>${esc((modules[coll]||coll)+' · '+(entity?name(b||a):id)+(a===null?' · Nuevo':b===null?' · Eliminado':''))}</summary>${rows.map(([label,old,next,k])=>`<div class="oe-diff-field"><strong>${esc(label)}</strong><div><small>Antes</small> ${esc(display(old,k))}</div><div><small>Después</small> ${esc(display(next,k))}</div></div>`).join('')}</details>`;}).join('');
+ const changeCard=x=>{const [coll,id]=x.key.split(' / '),a=x.before,b=x.after;const entity=a&&typeof a==='object'&&a.id||b&&typeof b==='object'&&b.id;let rows=[];if(entity){const keys=new Set([...Object.keys(a||{}),...Object.keys(b||{})]);for(const k of keys)if(k!=='id'&&JSON.stringify(a?.[k])!==JSON.stringify(b?.[k]))rows.push([labels[k]||k,a?.[k],b?.[k],k]);}else if(coll==='settings'&&id==='homeCopy'){for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})]))if(JSON.stringify(a?.[k])!==JSON.stringify(b?.[k]))rows.push([k,a?.[k],b?.[k],k]);}else rows.push([labels[id]||id,a,b,id]);return `<details class="oe-change" open><summary>${esc((modules[coll]||coll)+' · '+(entity?name(b||a):id)+(a===null?' · Nuevo':b===null?' · Eliminado':''))}</summary>${rows.map(([label,old,next,k])=>`<div class="oe-diff-field"><strong>${esc(label)}</strong><div><small>Antes</small> ${esc(display(old,k))}</div><div><small>Después</small> ${esc(display(next,k))}</div></div>`).join('')}</details>`;};
+ const pageLabels={inicio:'Inicio',brunch:'Brunch',carta:'Carta de Açaí'};
+ const changes=Object.entries(pageLabels).map(([key,label])=>{
+  const pageChanges=result.changes.filter(change=>change.page===key);
+  return pageChanges.length?`<section class="oe-review-page"><h3>${label}</h3>${pageChanges.map(changeCard).join('')}</section>`:'';
+ }).join('');
  openDialog('Revisar publicación',`<p>Estos cambios se aplicarán a la página que ven los clientes.</p><div class="oe-diff">${changes}</div><div class="admin-savebar"><button class="admin-button" data-close>Cancelar</button><button class="admin-button primary" id="confirm-publish">Confirmar publicación</button></div>`);$('#confirm-publish').onclick=()=>guarded(async()=>{if(dirty||result.revision!==revision)throw Error('El borrador cambió; vuelve a revisar.');await api('/api/publish','POST',{revision});await load();dialog.close();render();notice('Cambios publicados.');});})();}
  function inlineButton(label,action){const b=document.createElement('button');b.type='button';b.className='admin-button oe-inline';b.textContent=label;b.onclick=e=>{e.preventDefault();e.stopPropagation();action();};return b;}
  function attach(node,key,label,action){if(!node)return;const existing=node.querySelector(':scope > [data-oe-control="'+key+'"]');if(existing){if(existing.textContent!==label)existing.textContent=label;return;}const b=inlineButton(label,action);b.dataset.oeControl=key;node.append(b);}
  function sibling(node,key,label,action){if(!node||node.nextElementSibling?.dataset.oeControl===key)return;const b=inlineButton(label,action);b.dataset.oeControl=key;node.after(b);}
- let toolsOpener, dialogOpener;
+ let toolsOpener, dialogOpener, dialogControl;
  function closeTools(){
   const tools=$('#tools');
   if(tools.hidden)return;
@@ -193,20 +201,33 @@
   $('#tools-title').textContent=title;$('#tools').hidden=false;navigate(id);
  }
  function before(node,key,label,action){if(!node)return;const existing=node.previousElementSibling;if(existing?.dataset.oeControl===key)return;const b=inlineButton(label,action);b.dataset.oeControl=key;node.before(b);}
- function decorate(){if(!data||readingCarta)return;
+ function decorate(){if(!data)return;
   for(const row of $$('[data-product-id]')){const p=data.products.find(x=>x.id===row.dataset.productId);if(!p)continue;row.classList.toggle('oe-hidden-item',p.available===false);attach($('.product-actions',row)||row,'product','Editar',()=>editor('products',p.id));}
   for(const row of $$('[data-oe-collection]')){const c=row.dataset.oeCollection,id=row.dataset.oeId,x=data[c]?.find(y=>y.id===id);if(!x)continue;row.classList.toggle('oe-hidden-item',x.available===false);row.classList.toggle('oe-scheduled-item',['highlights','seasonal'].includes(c)&&x.available!==false&&!active(x));attach(row,'entity','Editar',()=>editor(c,id));}
   for(const a of $$('.menu-category-nav a')){const c=data.categories.find(x=>x.id===a.hash.slice(1));if(c)a.classList.toggle('oe-hidden-item',c.available===false);}
-  const menu=$('.menu-section');const cat=data.categories.find(x=>x.id===menu?.id);
-  if(cat){
-   const groups=$$('[data-oe-group]',menu), direct=$(':scope > .product-list',menu);
+  const menus=$$('.menu-section').filter(menu=>data.categories.some(category=>category.id===menu.id));
+  for(const menu of menus){
+   const cat=data.categories.find(category=>category.id===menu.id);
+   const root=editingCarta?$('.section-content',menu):menu;
+   const groups=$$('[data-oe-group]',root),direct=$(':scope > .product-list',root);
    if(direct&&(!groups.length||direct.querySelector('[data-product-id]')))before(direct,'new-product','+ Añadir producto',()=>editor('products',null,{category:cat.id}));
    for(const g of groups){const id=g.dataset.oeGroup,list=$('.product-list',g),anchor=list||$('.category-empty',g);if(anchor)before(anchor,'group-product','+ Añadir producto',()=>editor('products',null,{category:cat.id,subcategory:id}));}
-   for(const block of $$('[data-oe-extra-scope="category"]',menu)){const sub=block.dataset.oeExtraGroup||'';attach($('h3',block)||block,'new-extra','+ Añadir suplemento',()=>editor('extras',null,{category:cat.id,subcategory:sub}));}
-   if(cat.id==='bowls')before($('.bowl-sizes',menu),'acai','Editar tamaños y toppings',()=>showPanel('settings','Açaí'));
-  }else if($('#v2-menu')){
-   const nav=$('.menu-category-nav');if(nav){let bar=nav.previousElementSibling;if(!bar?.classList.contains('oe-overview-actions')){bar=document.createElement('div');bar.className='oe-overview-actions';nav.before(bar);}attach(bar,'manage-categories','Gestionar categorías',()=>showPanel('categories','Categorías'));attach(bar,'manage-gallery','Editar galería',()=>showPanel('gallery','Galería'));}
-   const suggestions=$('#sugerencias');if(suggestions)attach($('h2',suggestions)||suggestions,'new-highlight','+ Añadir sugerencia',()=>editor('highlights'));else attach($('.menu-intro'),'new-highlight','+ Añadir sugerencia',()=>editor('highlights'));
+   for(const block of $$('[data-oe-extra-scope="category"]',root)){const sub=block.dataset.oeExtraGroup||'';attach($('h3',block)||block,'new-extra','+ Añadir suplemento',()=>editor('extras',null,{category:cat.id,subcategory:sub}));}
+   if(cat.id==='bowls')before($('.bowl-sizes',root),'acai','Editar tamaños y toppings',()=>showPanel('settings','Açaí'));
+  }
+  if(editingCarta||(!menus.length&&$('#v2-menu'))){
+   const nav=$('.menu-category-nav');
+   if(nav){
+    let bar=nav.previousElementSibling;
+    if(!bar?.classList.contains('oe-overview-actions')){bar=document.createElement('div');bar.className='oe-overview-actions';nav.before(bar);}
+    attach(bar,'manage-categories','Gestionar categorías',()=>showPanel('categories','Categorías'));
+    if(!editingCarta)attach(bar,'manage-gallery','Editar galería',()=>showPanel('gallery','Galería'));
+   }
+   if(!editingCarta){
+    const suggestions=$('#sugerencias');
+    if(suggestions)attach($('h2',suggestions)||suggestions,'new-highlight','+ Añadir sugerencia',()=>editor('highlights'));
+    else attach($('.menu-intro'),'new-highlight','+ Añadir sugerencia',()=>editor('highlights'));
+   }
   }
   const gallery=$('#v2-home-gallery');if(gallery){before(gallery,'manage-gallery','Editar galería',()=>showPanel('gallery','Galería'));for(const g of $$('[data-gallery-photo]',gallery)){const item=data.gallery.find(x=>x.id===g.dataset.galleryPhoto);if(item)g.classList.toggle('oe-hidden-item',item.available===false);}}
   const season=$('#temporada');if(season){if(season.hidden)season.hidden=false;const slider=$('.season-slider',season);before(slider,'new-season','+ Añadir propuesta',()=>editor('seasonal'));attach($('.season-header',season)||$('h2',season)||season,'toggle-season',data.settings.seasonEnabled===false?'Mostrar temporada':'Ocultar temporada',()=>{data.settings.seasonEnabled=data.settings.seasonEnabled===false;mark();render();});}
@@ -355,7 +376,8 @@
   if(collection==='gallery')controls+=`<label class="admin-check"><input type="checkbox" name="featured" ${item.featured?'checked':''}>Fotografía protagonista</label>`;
   controls+=`<label class="admin-check"><input name="available" type="checkbox" ${item.available!==false?'checked':''}>${collection==='highlights'?'Activar destacado':'Visible en la web'}</label>`;
   const contextLine=collection==='products'||collection==='subcategories'?name(data.categories.find(c=>c.id===item.category))+(item.subcategory?' · '+name(data.subcategories.find(g=>g.id===item.subcategory)):''):collection==='extras'?(item.scope==='category'?item.categories.map(c=>name(data.categories.find(x=>x.id===c))).join(', '):item.scope==='global'?'Suplemento existente de toda la carta':'Productos concretos'):'';
-  openDialog(`${existing?'Editar':'Añadir'} · ${existing?name(existing):modules[collection]||'Subcategoría'}`,`${contextLine?`<p class="admin-help">${esc(contextLine)}${collection==='extras'&&(item.scope==='global'||item.categories.length>1||item.products.length>1)?' · Los cambios afectan a todos los destinos de este suplemento.':''}</p>`:''}<form id="entity-form">${localizedFields(localized,item,collection)}${controls}<p class="admin-help" id="form-error" role="alert"></p><div class="admin-savebar">${existing&&collection==='extras'?'':existing?btn('Eliminar','delete',`data-collection="${esc(collection)}" data-id="${esc(id)}"`,'danger'):'<button class="admin-button" type="button" data-close>Cancelar</button>'}<button class="admin-button primary" type="submit">Aplicar al borrador</button></div></form>`);
+  if(['products','extras'].includes(collection))controls+=field('Orden en el listado','order',item.order,'number');
+  openDialog(`${existing?'Editar':'Añadir'} · ${existing?name(existing):modules[collection]||'Subcategoría'}`,`${contextLine?`<p class="admin-help">${esc(contextLine)}${collection==='extras'&&(item.scope==='global'||item.categories.length>1||item.products.length>1)?' · Los cambios afectan a todos los destinos de este suplemento.':''}</p>`:''}<form id="entity-form">${localizedFields(localized,item,collection)}${controls}<p class="admin-help" id="form-error" role="alert"></p><div class="admin-savebar">${existing&&collection==='extras'&&!editingCarta?'':existing?btn('Eliminar','delete',`data-collection="${esc(collection)}" data-id="${esc(id)}"`,'danger'):'<button class="admin-button" type="button" data-close>Cancelar</button>'}<button class="admin-button primary" type="submit">Aplicar al borrador</button></div></form>`);
   const form=$('#entity-form',dialog);if(form.elements.price)form.elements.price.step='0.01';
    if(existing){const ops=document.createElement('details');ops.className='oe-advanced oe-entity-actions';const attrs=`data-collection="${esc(collection)}" data-id="${esc(id)}"`;ops.innerHTML='<summary>Orden y otras acciones</summary><div class="admin-actions">'+btn('Subir en el orden','up',attrs)+btn('Bajar en el orden','down',attrs)+(collection==='highlights'?btn('Duplicar sugerencia','duplicate',attrs):'')+'</div>';$('.admin-savebar',form).before(ops);bindRows(dialog);}
 
@@ -401,6 +423,7 @@
     readLocalized(form,localized,item,collection);
     for(const key of ['category','subcategory','brand','image','product','scope'])if(form.elements[key])item[key]=form.elements[key].value;
     if(form.elements.brand&&item.brand.length>80&&item.brand!==existing?.brand)throw Error('Marca: máximo 80 caracteres.');
+    if(form.elements.order)item.order=Number(form.elements.order.value);
     if(form.elements.price){const value=form.elements.price.value;item.price=value===''?null:Math.round(Number(value)*100);if(value===''&&collection!=='products'&&!item.product)throw Error('Indica el precio.');}
     if(form.elements.available)item.available=form.elements.available.checked;
     if(form.elements.featured)item.featured=form.elements.featured.checked;
@@ -433,6 +456,12 @@
  }
  function openDialog(title,content){
   dialogOpener=document.activeElement;
+  const item=dialogOpener?.closest('[data-product-id],[data-oe-collection],[data-oe-group],.menu-section[id]');
+  const control=dialogOpener?.dataset.oeControl;
+  const identifier=['data-product-id','data-oe-id','data-oe-group','id'].find(attr=>item?.hasAttribute(attr));
+  dialogControl=control&&identifier
+   ? item.tagName+'['+identifier+'="'+CSS.escape(item.getAttribute(identifier))+'"] [data-oe-control="'+CSS.escape(control)+'"]'
+   : null;
   dialog.innerHTML=`<div class="admin-editor-top"><h2 id="editor-title">${esc(title)}</h2><button class="admin-button subtle" type="button" data-close aria-label="Cerrar editor">×</button></div>${content}`;
   $$('[data-close]',dialog).forEach(button => button.onclick = dismissDialog);
   initialDialogValues = dialogValues();
@@ -450,7 +479,7 @@
  }
  function settings(){
   main().innerHTML=heading('Configuración')+`<p>Tamaños de açaí. Los precios se indican en euros e incluyen IVA.</p><form id="settings-form" class="admin-settings"><div class="admin-panel"><h2>Tamaños de açaí</h2>${data.acai.sizes.map((s,i)=>field(s.name.es,`size-${i}`,(s.price/100).toFixed(2),'number')).join('')}</div><div class="admin-actions"><button class="admin-button primary" type="submit">Aplicar al borrador</button>${btn('Editar texto de toppings de açaí','acai-copy')}</div></form>`;
-  $('#settings-form').onsubmit=e=>{e.preventDefault();data.acai.sizes.forEach((s,i)=>s.price=Math.round(Number(e.target.elements['size-'+i].value)*100));mark();notice('Configuración aplicada al borrador.');};
+  $('#settings-form').onsubmit=e=>{e.preventDefault();data.acai.sizes.forEach((s,i)=>s.price=Math.round(Number(e.target.elements['size-'+i].value)*100));mark();render();notice('Configuración aplicada al borrador.');};
  }
  async function recovery(){
   main().innerHTML=`<div class="oe-settings-intro"><h1>Tu web, bajo control</h1><p>Prepara cambios sin afectar a la página que ven los clientes.</p></div>
@@ -481,7 +510,7 @@
     collection==='subcategories' ? item.category===x.category : true);
    const list=sorted(peers),i=list.indexOf(x),j=i+(action==='up'?-1:1);if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];list.forEach((item,index)=>item.order=index);mark();render();}
   if(action==='delete'){
-   if(collection==='extras')throw Error('Puedes ocultar este suplemento para conservarlo en el catálogo.');
+   if(collection==='extras'&&!editingCarta)throw Error('Puedes ocultar este suplemento para conservarlo en el catálogo.');
    if(collection==='categories'&&(data.products.some(p=>p.category===id)||data.subcategories.some(s=>s.category===id)||data.extras.some(e=>e.categories.includes(id))))throw Error('Esta categoría tiene productos, subcategorías o suplementos. Reasígnalos antes de eliminarla.');
    if(collection==='subcategories'&&data.products.some(p=>p.subcategory===id))throw Error('Reasigna sus productos antes de eliminar la subcategoría.');
    if(collection==='products'&&(data.highlights.some(h=>h.product===id)||data.extras.some(e=>e.products.includes(id))))throw Error('Este producto está en uso en destacados o suplementos. Reasígnalos antes de eliminarlo.');

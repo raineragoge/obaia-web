@@ -1,0 +1,1097 @@
+{
+  "categories": [
+    {
+      "id": "bowls",
+      "order": 0,
+      "available": true,
+      "name": {
+        "es": "Açaí bowls",
+        "en": "Açaí bowls",
+        "eu": "Açaí bowl-ak"
+      },
+      "subtitle": {
+        "es": ""
+      },
+      "image": "carta-img-obaia-bowl-menu-webp"
+    },
+    {
+      "id": "salados",
+      "order": 1,
+      "available": true,
+      "name": {
+        "es": "Tostadas",
+        "en": "Toast",
+        "eu": "Tostadak"
+      },
+      "subtitle": {
+        "es": "Hasta las 15 h · Pan de masa madre · Opción sin gluten",
+        "en": "Until 3 pm · Sourdough bread · Gluten-free option",
+        "eu": "15:00ak arte · Ore amako ogia · Glutenik gabeko aukera"
+      },
+      "image": "carta-img-brunch-plaza-bilbao-webp"
+    },
+    {
+      "id": "dulces",
+      "order": 2,
+      "available": true,
+      "name": {
+        "es": "Yogur y fruta",
+        "en": "Yoghurt & fruit",
+        "eu": "Jogurta eta fruta"
+      },
+      "subtitle": {
+        "es": "También para desayunar",
+        "en": "For breakfast, too",
+        "eu": "Gosaltzeko ere bai"
+      },
+      "image": ""
+    },
+    {
+      "id": "bebidas",
+      "order": 3,
+      "available": true,
+      "name": {
+        "es": "Café y más",
+        "en": "Coffee & more",
+        "eu": "Kafea eta gehiago"
+      },
+      "subtitle": {
+        "es": "Tu pausa, a tu gusto",
+        "en": "Your break, your way",
+        "eu": "Zure atsedenaldia, zure gustura"
+      },
+      "image": "carta-assets-productos-brunch-cup-webp"
+    },
+    {
+      "id": "zumos",
+      "order": 4,
+      "available": true,
+      "name": {
+        "es": "Zumos naturales",
+        "en": "Natural juices",
+        "eu": "Zuku naturalak"
+      },
+      "subtitle": {
+        "es": "100% prensados en frío",
+        "en": "100% cold-pressed",
+        "eu": "%100 hotzean prentsatuak"
+      },
+      "image": "carta-img-obaia-zumo-natural-webp"
+    },
+    {
+      "id": "super-zumos",
+      "order": 5,
+      "available": true,
+      "name": {
+        "es": "Super zumos",
+        "en": "Super juices",
+        "eu": "Super zukuak"
+      },
+      "subtitle": {
+        "es": "Sin agua · Sin azúcar · Sin conservantes",
+        "en": "No water · No sugar · No preservatives",
+        "eu": "Urik gabe · Azukrerik gabe · Kontserbagarririk gabe"
+      },
+      "image": ""
+    },
+    {
+      "id": "smoothies",
+      "order": 6,
+      "available": true,
+      "name": {
+        "es": "Smoothies"
+      },
+      "subtitle": {
+        "es": "Con agua filtrada",
+        "en": "With filtered water",
+        "eu": "Ur iragaziarekin"
+      },
+      "image": "carta-img-obaia-batidos-webp"
+    },
+    {
+      "id": "batidos",
+      "order": 7,
+      "available": true,
+      "name": {
+        "es": "Batidos",
+        "en": "Milk smoothies",
+        "eu": "Esne-irabiakiak"
+      },
+      "subtitle": {
+        "es": "Con leche",
+        "en": "With milk",
+        "eu": "Esnearekin"
+      },
+      "image": ""
+    }
+  ],
+  "subcategories": [],
+  "products": [
+    {
+      "id": "bowls-tropical",
+      "order": 0,
+      "available": true,
+      "category": "bowls",
+      "subcategory": "",
+      "name": {
+        "es": "Tropical"
+      },
+      "description": {
+        "es": "Plátano, mango, piña, granola.",
+        "en": "Banana, mango, pineapple, granola.",
+        "eu": "Platanoa, mangoa, anana, granola."
+      },
+      "price": null,
+      "image": "carta-assets-productos-acai-mango-webp"
+    },
+    {
+      "id": "bowls-obaia",
+      "order": 1,
+      "available": true,
+      "category": "bowls",
+      "subcategory": "",
+      "name": {
+        "es": "Obaia"
+      },
+      "description": {
+        "es": "Plátano, kiwi, fresa, granola.",
+        "en": "Banana, kiwi, strawberry, granola.",
+        "eu": "Platanoa, kiwia, marrubia, granola."
+      },
+      "price": null,
+      "image": "carta-assets-productos-obaia-acai-webp"
+    },
+    {
+      "id": "bowls-berries",
+      "order": 2,
+      "available": true,
+      "category": "bowls",
+      "subcategory": "",
+      "name": {
+        "es": "Berries"
+      },
+      "description": {
+        "es": "Plátano, arándanos, fresa, granola.",
+        "en": "Banana, blueberries, strawberry, granola.",
+        "eu": "Platanoa, ahabiak, marrubia, granola."
+      },
+      "price": null,
+      "image": "carta-assets-productos-acai-berries-webp"
+    },
+    {
+      "id": "salados-salmon",
+      "order": 0,
+      "available": true,
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Salmón",
+        "en": "Salmon",
+        "eu": "Izokina"
+      },
+      "description": {
+        "es": "Salmón ahumado, eneldo, lima, salsa tzatziki (pepino, ajo, menta, yogur griego, AOVE).",
+        "en": "Smoked salmon, dill, lime, tzatziki sauce (cucumber, garlic, mint, Greek yoghurt, extra virgin olive oil).",
+        "eu": "Izokin ketua, aneta, lima, tzatziki saltsa (pepinoa, baratxuria, menda, jogurt grekoa, oliba-olio birjina estra)."
+      },
+      "price": 1100,
+      "image": ""
+    },
+    {
+      "id": "salados-jamon-iberico",
+      "order": 1,
+      "available": true,
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Jamón ibérico",
+        "en": "Iberian ham",
+        "eu": "Urdaiazpiko iberikoa"
+      },
+      "description": {
+        "es": "Tomate recién rallado, AOVE, rúcula.",
+        "en": "Freshly grated tomato, extra virgin olive oil, rocket.",
+        "eu": "Tomate birrindu berria, oliba-olio birjina estra, errukula."
+      },
+      "price": 950,
+      "image": ""
+    },
+    {
+      "id": "salados-queso-de-cabra-y-miel",
+      "order": 2,
+      "available": true,
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Queso de cabra y miel",
+        "en": "Goat’s cheese and honey",
+        "eu": "Ahuntz-gazta eta eztia"
+      },
+      "description": {
+        "es": "Tomate cherry, nueces, boquerones, rúcula y lima.",
+        "en": "Cherry tomatoes, walnuts, anchovies, rocket and lime.",
+        "eu": "Cherry tomateak, intxaurrak, antxoak, errukula eta lima."
+      },
+      "price": 850,
+      "image": ""
+    },
+    {
+      "id": "salados-aguacate",
+      "order": 3,
+      "available": true,
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Aguacate",
+        "en": "Avocado",
+        "eu": "Ahuakatea"
+      },
+      "description": {
+        "es": "AOVE, sésamo, lima y rúcula.",
+        "en": "Extra virgin olive oil, sesame, lime and rocket.",
+        "eu": "Oliba-olio birjina estra, sesamoa, lima eta errukula."
+      },
+      "price": 750,
+      "image": ""
+    },
+    {
+      "id": "salados-mantequilla",
+      "order": 4,
+      "available": true,
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Mantequilla",
+        "en": "Butter",
+        "eu": "Gurina"
+      },
+      "description": {
+        "es": "Con mermelada.",
+        "en": "With jam.",
+        "eu": "Marmeladarekin."
+      },
+      "price": 550,
+      "image": ""
+    },
+    {
+      "id": "salados-pan-con-tomate",
+      "order": 5,
+      "available": true,
+      "category": "salados",
+      "subcategory": "",
+      "name": {
+        "es": "Pan con tomate",
+        "en": "Tomato toast",
+        "eu": "Ogia tomatearekin"
+      },
+      "description": {
+        "es": "Tomate recién rallado y AOVE.",
+        "en": "Freshly grated tomato and extra virgin olive oil.",
+        "eu": "Tomate birrindu berria eta oliba-olio birjina estra."
+      },
+      "price": 490,
+      "image": ""
+    },
+    {
+      "id": "dulces-yogur-griego",
+      "order": 0,
+      "available": true,
+      "category": "dulces",
+      "subcategory": "",
+      "name": {
+        "es": "Yogur griego",
+        "en": "Greek yoghurt",
+        "eu": "Jogurt grekoa"
+      },
+      "description": {
+        "es": "Compota de manzana bio, granola casera sin gluten, fruta fresca y salsa a elegir.",
+        "en": "Organic apple compote, homemade gluten-free granola, fresh fruit and your choice of sauce.",
+        "eu": "Sagar-konpota ekologikoa, etxeko glutenik gabeko granola, fruta freskoa eta aukerako saltsa."
+      },
+      "price": 950,
+      "image": ""
+    },
+    {
+      "id": "dulces-ensalada-de-frutas",
+      "order": 1,
+      "available": true,
+      "category": "dulces",
+      "subcategory": "",
+      "name": {
+        "es": "Ensalada de frutas",
+        "en": "Fruit salad",
+        "eu": "Fruta-entsalada"
+      },
+      "description": {
+        "es": "Fruta fresca, concentrado de aloe vera bio, naranja exprimida y miel.",
+        "en": "Fresh fruit, organic aloe vera concentrate, squeezed orange and honey.",
+        "eu": "Fruta freskoa, aloe vera ekologikoaren kontzentratua, laranja-zukua eta eztia."
+      },
+      "price": 850,
+      "image": "carta-assets-productos-ensalada-frutas-webp"
+    },
+    {
+      "id": "bebidas-espresso",
+      "order": 0,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Espresso"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 200,
+      "image": ""
+    },
+    {
+      "id": "bebidas-espresso-doble",
+      "order": 1,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Espresso doble",
+        "en": "Double espresso",
+        "eu": "Espresso bikoitza"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 260,
+      "image": ""
+    },
+    {
+      "id": "bebidas-americano",
+      "order": 2,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Americano"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 250,
+      "image": ""
+    },
+    {
+      "id": "bebidas-cortado",
+      "order": 3,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Cortado"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 220,
+      "image": ""
+    },
+    {
+      "id": "bebidas-cafe-con-leche",
+      "order": 4,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Café con leche",
+        "en": "Coffee with milk",
+        "eu": "Kafesnea"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 260,
+      "image": ""
+    },
+    {
+      "id": "bebidas-cappuccino",
+      "order": 5,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Cappuccino"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 350,
+      "image": ""
+    },
+    {
+      "id": "bebidas-chocolate-caliente",
+      "order": 6,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Chocolate caliente",
+        "en": "Hot chocolate",
+        "eu": "Txokolate beroa"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 400,
+      "image": ""
+    },
+    {
+      "id": "bebidas-matcha-latte",
+      "order": 7,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Matcha latte"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 400,
+      "image": ""
+    },
+    {
+      "id": "bebidas-chai-latte",
+      "order": 8,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Chai latte"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 400,
+      "image": ""
+    },
+    {
+      "id": "bebidas-pink-latte",
+      "order": 9,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Pink latte"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 400,
+      "image": ""
+    },
+    {
+      "id": "bebidas-te-e-infusiones",
+      "order": 10,
+      "available": true,
+      "category": "bebidas",
+      "subcategory": "",
+      "name": {
+        "es": "Té e infusiones",
+        "en": "Tea & herbal infusions",
+        "eu": "Tea eta infusioak"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 350,
+      "image": ""
+    },
+    {
+      "id": "zumos-naranja",
+      "order": 0,
+      "available": true,
+      "category": "zumos",
+      "subcategory": "",
+      "name": {
+        "es": "Naranja",
+        "en": "Orange",
+        "eu": "Laranja"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 450,
+      "image": ""
+    },
+    {
+      "id": "zumos-manzana",
+      "order": 1,
+      "available": true,
+      "category": "zumos",
+      "subcategory": "",
+      "name": {
+        "es": "Manzana",
+        "en": "Apple",
+        "eu": "Sagarra"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 450,
+      "image": ""
+    },
+    {
+      "id": "zumos-limonada-casera",
+      "order": 2,
+      "available": true,
+      "category": "zumos",
+      "subcategory": "",
+      "name": {
+        "es": "Limonada casera",
+        "en": "Homemade lemonade",
+        "eu": "Etxeko limonada"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 450,
+      "image": ""
+    },
+    {
+      "id": "zumos-agua-de-coco",
+      "order": 3,
+      "available": true,
+      "category": "zumos",
+      "subcategory": "",
+      "name": {
+        "es": "Agua de coco",
+        "en": "Coconut water",
+        "eu": "Koko-ura"
+      },
+      "description": {
+        "es": "Con aloe vera bio.",
+        "en": "With organic aloe vera.",
+        "eu": "Aloe vera ekologikoarekin."
+      },
+      "price": 450,
+      "image": ""
+    },
+    {
+      "id": "zumos-te-mate-hibiscus",
+      "order": 4,
+      "available": true,
+      "category": "zumos",
+      "subcategory": "",
+      "name": {
+        "es": "Té mate hibiscus",
+        "en": "Mate & hibiscus tea",
+        "eu": "Mate eta hibisko tea"
+      },
+      "description": {
+        "es": "Con zumo de naranja y miel.",
+        "en": "With orange juice and honey.",
+        "eu": "Laranja-zukuarekin eta eztiarekin."
+      },
+      "price": 450,
+      "image": ""
+    },
+    {
+      "id": "super-zumos-good-vibes",
+      "order": 0,
+      "available": true,
+      "category": "super-zumos",
+      "subcategory": "",
+      "name": {
+        "es": "Good Vibes"
+      },
+      "description": {
+        "es": "Naranja, lima, zanahoria, cúrcuma, pimienta.",
+        "en": "Orange, lime, carrot, turmeric, pepper.",
+        "eu": "Laranja, lima, azenarioa, kurkuma, piperbeltza."
+      },
+      "price": 750,
+      "image": "carta-assets-productos-good-vibes-webp"
+    },
+    {
+      "id": "super-zumos-power-green",
+      "order": 1,
+      "available": true,
+      "category": "super-zumos",
+      "subcategory": "",
+      "name": {
+        "es": "Power Green"
+      },
+      "description": {
+        "es": "Manzana, pepino, kale, espinaca, menta, jengibre.",
+        "en": "Apple, cucumber, kale, spinach, mint, ginger.",
+        "eu": "Sagarra, pepinoa, kalea, espinaka, menda, jengibrea."
+      },
+      "price": 750,
+      "image": "carta-assets-productos-power-green-webp"
+    },
+    {
+      "id": "super-zumos-antioxidante",
+      "order": 2,
+      "available": true,
+      "category": "super-zumos",
+      "subcategory": "",
+      "name": {
+        "es": "Antioxidante",
+        "en": "Antioxidant",
+        "eu": "Antioxidatzailea"
+      },
+      "description": {
+        "es": "Naranja, manzana, remolacha, lima, apio.",
+        "en": "Orange, apple, beetroot, lime, celery.",
+        "eu": "Laranja, sagarra, erremolatxa, lima, apioa."
+      },
+      "price": 750,
+      "image": "carta-assets-productos-antioxidante-webp"
+    },
+    {
+      "id": "smoothies-hidra",
+      "order": 0,
+      "available": true,
+      "category": "smoothies",
+      "subcategory": "",
+      "name": {
+        "es": "Hidra+"
+      },
+      "description": {
+        "es": "Piña, coco, agave, agua de coco, aceite de coco MCT.",
+        "en": "Pineapple, coconut, agave, coconut water, MCT coconut oil.",
+        "eu": "Anana, kokoa, agabea, koko-ura, MCT koko-olioa."
+      },
+      "price": 950,
+      "image": "",
+      "productLabel": "best-seller"
+    },
+    {
+      "id": "smoothies-gold",
+      "order": 1,
+      "available": true,
+      "category": "smoothies",
+      "subcategory": "",
+      "name": {
+        "es": "Gold"
+      },
+      "description": {
+        "es": "Piña, mango, maracuyá, coco, cúrcuma, agave.",
+        "en": "Pineapple, mango, passion fruit, coconut, turmeric, agave.",
+        "eu": "Anana, mangoa, pasio-fruta, kokoa, kurkuma, agabea."
+      },
+      "price": 950,
+      "image": "carta-assets-productos-tropical-gold-webp"
+    },
+    {
+      "id": "smoothies-hulk",
+      "order": 2,
+      "available": true,
+      "category": "smoothies",
+      "subcategory": "",
+      "name": {
+        "es": "Hulk"
+      },
+      "description": {
+        "es": "Kale, espinaca, mango, agave, espirulina y jengibre.",
+        "en": "Kale, spinach, mango, agave, spirulina and ginger.",
+        "eu": "Kalea, espinaka, mangoa, agabea, espirulina eta jengibrea."
+      },
+      "price": 950,
+      "image": ""
+    },
+    {
+      "id": "smoothies-fresh-pink",
+      "order": 3,
+      "available": true,
+      "category": "smoothies",
+      "subcategory": "",
+      "name": {
+        "es": "Fresh Pink"
+      },
+      "description": {
+        "es": "Pitaya, mango, agave, piña, açaí, lima y colágeno.",
+        "en": "Pitaya, mango, agave, pineapple, açaí, lime and collagen.",
+        "eu": "Pitaia, mangoa, agabea, anana, açaía, lima eta kolagenoa."
+      },
+      "price": 1050,
+      "image": "carta-assets-productos-fresh-pink-webp"
+    },
+    {
+      "id": "smoothies-berry",
+      "order": 4,
+      "available": true,
+      "category": "smoothies",
+      "subcategory": "",
+      "name": {
+        "es": "Berry"
+      },
+      "description": {
+        "es": "Fresa, mora, frambuesa, menta y agave.",
+        "en": "Strawberry, blackberry, raspberry, mint and agave.",
+        "eu": "Marrubia, masusta, mugurdia, menda eta agabea."
+      },
+      "price": 600,
+      "image": ""
+    },
+    {
+      "id": "batidos-popeye",
+      "order": 0,
+      "available": true,
+      "category": "batidos",
+      "subcategory": "",
+      "name": {
+        "es": "Popeye"
+      },
+      "description": {
+        "es": "Açaí bio con guaraná, fresa, plátano, proteína whey de vainilla.",
+        "en": "Organic açaí with guarana, strawberry, banana, vanilla whey protein.",
+        "eu": "Açaí ekologikoa guaranarekin, marrubia, platanoa, banillazko whey proteina."
+      },
+      "price": 950,
+      "image": "carta-assets-productos-popeye-webp"
+    },
+    {
+      "id": "batidos-choco-loko",
+      "order": 1,
+      "available": true,
+      "category": "batidos",
+      "subcategory": "",
+      "name": {
+        "es": "Choco Loko"
+      },
+      "description": {
+        "es": "Plátano, cacao, maca, canela, crema de cacahuete, almendra.",
+        "en": "Banana, cocoa, maca, cinnamon, peanut butter, almond.",
+        "eu": "Platanoa, kakaoa, maka, kanela, kakahuete-krema, almendra."
+      },
+      "price": 950,
+      "image": "carta-assets-productos-choco-loko-webp"
+    },
+    {
+      "id": "batidos-platano-fresa",
+      "order": 2,
+      "available": true,
+      "category": "batidos",
+      "subcategory": "",
+      "name": {
+        "es": "Plátano fresa",
+        "en": "Banana strawberry",
+        "eu": "Platanoa eta marrubia"
+      },
+      "description": {
+        "es": ""
+      },
+      "price": 600,
+      "image": ""
+    }
+  ],
+  "extras": [
+    {
+      "id": "bowls-granola-casera-sin-gluten",
+      "order": 0,
+      "available": true,
+      "name": {
+        "es": "Granola casera sin gluten",
+        "en": "Homemade gluten-free granola",
+        "eu": "Etxeko glutenik gabeko granola"
+      },
+      "price": 100,
+      "scope": "category",
+      "categories": [
+        "bowls"
+      ],
+      "products": []
+    },
+    {
+      "id": "bowls-salsas-caseras",
+      "order": 1,
+      "available": true,
+      "name": {
+        "es": "Salsas caseras",
+        "en": "Homemade sauces",
+        "eu": "Etxeko saltsak"
+      },
+      "price": 100,
+      "scope": "category",
+      "categories": [
+        "bowls"
+      ],
+      "products": []
+    },
+    {
+      "id": "salados-extra-huevo-o-aguacate",
+      "order": 2,
+      "available": true,
+      "name": {
+        "es": "Extra: huevo o aguacate"
+      },
+      "price": 200,
+      "scope": "category",
+      "categories": [
+        "salados"
+      ],
+      "products": []
+    },
+    {
+      "id": "bebidas-leche-vegetal",
+      "order": 3,
+      "available": true,
+      "name": {
+        "es": "Leche vegetal"
+      },
+      "price": 40,
+      "scope": "category",
+      "categories": [
+        "bebidas"
+      ],
+      "products": []
+    },
+    {
+      "id": "bebidas-version-fria-iced",
+      "order": 4,
+      "available": true,
+      "name": {
+        "es": "Versión fría (iced)"
+      },
+      "price": 20,
+      "scope": "category",
+      "categories": [
+        "bebidas"
+      ],
+      "products": []
+    },
+    {
+      "id": "smoothies-opcion-agua-de-coco-zumo-de-naranja",
+      "order": 5,
+      "available": true,
+      "name": {
+        "es": "Opción agua de coco / zumo de naranja"
+      },
+      "price": 100,
+      "scope": "category",
+      "categories": [
+        "smoothies"
+      ],
+      "products": []
+    },
+    {
+      "id": "batidos-con-leche-vegetal",
+      "order": 6,
+      "available": true,
+      "name": {
+        "es": "Con leche vegetal"
+      },
+      "price": 40,
+      "scope": "category",
+      "categories": [
+        "batidos"
+      ],
+      "products": []
+    },
+    {
+      "id": "superalimentos-organicos",
+      "order": 7,
+      "available": true,
+      "name": {
+        "es": "Añade superalimentos orgánicos",
+        "en": "Add organic superfoods",
+        "eu": "Gehitu superelikagai ekologikoak"
+      },
+      "price": 100,
+      "scope": "category",
+      "categories": [
+        "smoothies",
+        "batidos"
+      ],
+      "products": []
+    }
+  ],
+  "highlights": [],
+  "seasonal": [],
+  "gallery": [],
+  "media": [
+    {
+      "id": "carta-img-obaia-bowl-menu-webp",
+      "url": "/img/obaia_bowl_menu.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": {
+        "es": "Bowl de açaí OBAIA"
+      }
+    },
+    {
+      "id": "carta-assets-productos-acai-mango-webp",
+      "url": "/assets/productos/acai-mango.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Tropical"
+      }
+    },
+    {
+      "id": "carta-assets-productos-obaia-acai-webp",
+      "url": "/assets/productos/obaia-acai.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Obaia"
+      }
+    },
+    {
+      "id": "carta-assets-productos-acai-berries-webp",
+      "url": "/assets/productos/acai-berries.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Berries"
+      }
+    },
+    {
+      "id": "carta-img-brunch-plaza-bilbao-webp",
+      "url": "/img/brunch-plaza-bilbao.webp",
+      "width": 1500,
+      "height": 1000,
+      "alt": {
+        "es": ""
+      }
+    },
+    {
+      "id": "carta-assets-productos-ensalada-frutas-webp",
+      "url": "/assets/productos/ensalada-frutas.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Ensalada de frutas",
+        "en": "Fruit salad",
+        "eu": "Fruta-entsalada"
+      }
+    },
+    {
+      "id": "carta-assets-productos-brunch-cup-webp",
+      "url": "/assets/productos/brunch-cup.webp",
+      "width": 1050,
+      "height": 1050,
+      "alt": {
+        "es": ""
+      }
+    },
+    {
+      "id": "carta-img-obaia-zumo-natural-webp",
+      "url": "/img/obaia_zumo_natural.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": {
+        "es": ""
+      }
+    },
+    {
+      "id": "carta-assets-productos-good-vibes-webp",
+      "url": "/assets/productos/good-vibes.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Good Vibes"
+      }
+    },
+    {
+      "id": "carta-assets-productos-power-green-webp",
+      "url": "/assets/productos/power-green.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Power Green"
+      }
+    },
+    {
+      "id": "carta-assets-productos-antioxidante-webp",
+      "url": "/assets/productos/antioxidante.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Antioxidante",
+        "en": "Antioxidant",
+        "eu": "Antioxidatzailea"
+      }
+    },
+    {
+      "id": "carta-img-obaia-batidos-webp",
+      "url": "/img/obaia_batidos.webp",
+      "width": 1200,
+      "height": 1800,
+      "alt": {
+        "es": ""
+      }
+    },
+    {
+      "id": "carta-assets-productos-tropical-gold-webp",
+      "url": "/assets/productos/tropical-gold.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Gold"
+      }
+    },
+    {
+      "id": "carta-assets-productos-fresh-pink-webp",
+      "url": "/assets/productos/fresh-pink.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Fresh Pink"
+      }
+    },
+    {
+      "id": "carta-assets-productos-popeye-webp",
+      "url": "/assets/productos/popeye.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Popeye"
+      }
+    },
+    {
+      "id": "carta-assets-productos-choco-loko-webp",
+      "url": "/assets/productos/choco-loko.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": {
+        "es": "Choco Loko"
+      }
+    }
+  ],
+  "settings": {},
+  "acai": {
+    "sizes": [
+      {
+        "id": "pequeno",
+        "name": {
+          "es": "Pequeño",
+          "en": "Small",
+          "eu": "Txikia"
+        },
+        "price": 750
+      },
+      {
+        "id": "mediano",
+        "name": {
+          "es": "Mediano",
+          "en": "Medium",
+          "eu": "Ertaina"
+        },
+        "price": 950
+      },
+      {
+        "id": "grande",
+        "name": {
+          "es": "Grande",
+          "en": "Large",
+          "eu": "Handia"
+        },
+        "price": 1150
+      }
+    ],
+    "note": {
+      "es": "Elige una salsa y un topping en nuestra barra de toppings.",
+      "en": "Choose one sauce and one topping at our toppings bar.",
+      "eu": "Aukeratu saltsa bat eta topping bat gure topping-barran."
+    }
+  }
+}

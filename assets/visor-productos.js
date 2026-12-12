@@ -4,7 +4,9 @@
     const dialog=document.getElementById('product-photo-dialog');
     if(!dialog) return;
     const photos=window.OBAIA_PRODUCT_PHOTOS || {};
-    const triggers=[...document.querySelectorAll('[data-product-photo]')];
+    const triggers=()=>document.querySelectorAll('[data-product-photo]');
+    const photoFor=trigger=>trigger.dataset.photoSrc ? {src:trigger.dataset.photoSrc} : photos[trigger.dataset.productPhoto];
+    const wired=new WeakSet();
     const image=dialog.querySelector('[data-photo-image]');
     const title=dialog.querySelector('[data-photo-title]');
     const description=dialog.querySelector('[data-photo-description]');
@@ -21,7 +23,7 @@
     const nameOf=trigger=>trigger.closest('.product-item').querySelector('.photo-product-name').textContent.trim();
     function syncLanguage() {
       const copy=text();
-      triggers.forEach(trigger=> {
+      triggers().forEach(trigger=> {
         trigger.querySelector('.product-photo-label').textContent=copy.cue;
         trigger.setAttribute('aria-label',`${copy.open} ${nameOf(trigger)}${trigger.dataset.bestSeller ? ', Best seller' : ''}`);
       });
@@ -35,7 +37,7 @@
     image.addEventListener('load',revealPhoto);
     image.addEventListener('error',()=>dialog.classList.add('image-error'));
     function open(trigger) {
-      const product=photos[trigger.dataset.productPhoto];
+      const product=photoFor(trigger);
       if(!product) return;
       clearTimeout(closeTimer);closing=false;selected=trigger;returnFocus=trigger;
       title.textContent=nameOf(trigger);
@@ -44,7 +46,7 @@
       category.textContent=trigger.closest('.menu-section').querySelector('h2').textContent.trim();
       image.alt=nameOf(trigger);
       dialog.classList.remove('image-ready','image-error');
-      image.src=product.src;
+      image.src=new URL(product.src,location.origin+'/').href;
       if(image.complete && image.naturalWidth) revealPhoto();
       previousOverflow=document.body.style.overflow;
       document.body.style.overflow='hidden';
@@ -71,14 +73,18 @@
     }, close);
     const prefetched=new Set();
     function preload(trigger) {
-      const photo=photos[trigger.dataset.productPhoto];
+      const photo=photoFor(trigger);
       if(!photo||prefetched.has(photo.src)) return;
-      prefetched.add(photo.src);const asset=new Image();asset.src=photo.src;
+      prefetched.add(photo.src);const asset=new Image();asset.src=new URL(photo.src,location.origin+'/').href;
     }
-    triggers.forEach(trigger=> {
+    function wire() {
+     syncLanguage();
+     triggers().forEach(trigger=> {
+      if(wired.has(trigger))return;
+      wired.add(trigger);
       trigger.addEventListener('click',()=>open(trigger));
       const heading=trigger.closest('.product-item').querySelector('.photo-product-name');
-      if(heading && photos[trigger.dataset.productPhoto]) {
+      if(heading && photoFor(trigger)) {
         heading.tabIndex=0;
         heading.setAttribute('role','button');
         heading.setAttribute('aria-haspopup','dialog');
@@ -93,6 +99,9 @@
 
       trigger.addEventListener('pointerenter',()=>preload(trigger),{once:true});
       trigger.addEventListener('focus',()=>preload(trigger),{once:true});
-    });
+     });
+    }
+    wire();
+    window.addEventListener('obaia:carta-render',wire);
   });
 })();

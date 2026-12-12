@@ -1,0 +1,6 @@
+/* Keep the Carta's existing layout safe when its content changes. */
+.complete-menu :is(.product-info,.section-content,.carta-subcategory) { min-width: 0; }
+.complete-menu :is(.product-info,.section-title,.menu-extra,.carta-subcategory) { overflow-wrap: anywhere; }
+.complete-menu :is(.section-visual,.category-hero) img { max-width: 100%; }
+.complete-menu .menu-extra .extra-option { display: inline; }
+.complete-menu .carta-subcategory { margin-block: 1.25rem; }

@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {failure} from './auth.mjs';
-import {encodeCatalogue,validateCatalogue,uploadedIds} from './catalogue.mjs';
+import {encodeCatalogue,validateCatalogue,uploadedIds,storedCatalogue} from './catalogue.mjs';
 import {inspectImage,mediaId} from './images.mjs';
 
 export const backupLimit = 24 * 1024 * 1024;
@@ -18,7 +18,8 @@ export async function makeBackup(db,state) {
   rows(db,'SELECT id,name,created,data FROM editor_copies ORDER BY created DESC')
  ]);
  const decodeRow=row=>({...row,data:JSON.parse(row.data)});
- const draft=JSON.parse(state.draft),live=JSON.parse(state.live),previous=state.previous&&JSON.parse(state.previous);
+ const draft=storedCatalogue(state.draft),live=storedCatalogue(state.live);
+ const previous=state.previous&&JSON.parse(state.previous);
  const snapshots=[draft,live,previous,...history.map(x=>JSON.parse(x.data)),...copies.map(x=>JSON.parse(x.data))].filter(Boolean);
  const ids=JSON.stringify([...new Set(snapshots.flatMap(uploadedIds))]);
  const stats=await db.prepare('SELECT coalesce(sum(length(base64)),0) AS size,count(*) AS count FROM editor_media WHERE id IN (SELECT value FROM json_each(?))').bind(ids).first();
@@ -55,7 +56,11 @@ export async function readBackup({db,backup,live,old,decode}) {
   if(id!==record.id)throw failure(400,'La huella de una fotografía no coincide.');
   media.set(id,record);
  }
- const validate=d=>validateCatalogue(db,d,live,old,'backup',media);
+ const validate=async data=>{
+  const checked=await validateCatalogue(db,data,live,old,'backup',media);
+  if(data.carta===undefined)delete checked.carta;
+  return checked;
+ };
  const draft=await validateCatalogue(db,backup.draft,live,old,'restore',media);
  const published=await validate(backup.live);
  const previous=backup.previous&&await validate(backup.previous);

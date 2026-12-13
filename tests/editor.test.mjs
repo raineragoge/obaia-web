@@ -97,8 +97,10 @@ test('Fotografías, versiones con nombre y restauración en almacenamiento indep
  assert.equal(imported.data.settings.galleryTitle.es,targetState.data.settings.galleryTitle.es);
  assert.ok(imported.data.gallery.some(x=>x.image===photo.id));
  const copies=(await saved(await target('/api/copies'))).items;
- assert.ok(copies.some(x=>x.name==='Invierno'));
- assert.ok(copies.some(x=>x.name==='Verano'));
+ assert.deepEqual(copies,[]);
+ const legacy={...backup,format:'obaia-editor-backup-v1',copies:[{name:'Invierno',data:backup.draft}]};
+ const fromLegacy=await saved(await target('/api/backup','POST',{revision:imported.revision,backup:legacy,source:'copies:0'}));
+ assert.ok(fromLegacy.data.gallery.some(x=>x.image===photo.id));
  assert.equal((await target(photo.url)).status,200);
  assert.equal((await fetch(restored.origin+photo.url)).status,404);
  const live=await (await fetch(restored.origin+'/catalogo.json')).json();

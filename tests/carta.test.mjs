@@ -57,8 +57,10 @@ test('Carta independiente, publicación de tres páginas, fotos, copias, recuper
  const named=await json(await api('/api/copies','POST',{revision:updated.revision,name:'Cartas de invierno'}));
  const backup=await json(await api('/api/backup'));
  assert.ok(backup.files[photo.id]);
- assert.ok(backup.copies[0].data.carta.products.some(item=>item.id===carta.id));
- assert.ok(backup.history.some(entry=>entry.data.carta?.products.some(item=>item.id===carta.id&&item.price===831)));
+ assert.equal(backup.format,'obaia-editor-current-v2');
+ assert.equal(backup.draft.carta.products.find(item=>item.id===carta.id).price,831);
+ assert.equal(backup.history,undefined);
+ assert.equal(backup.copies,undefined);
  const restoreApi=await client(target);
  const targetState=await json(await restoreApi('/api/content'));
  const restored=await json(await restoreApi('/api/backup','POST',{revision:targetState.revision,backup}));

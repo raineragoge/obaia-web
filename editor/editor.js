@@ -513,11 +513,35 @@
   initialDialogValues = dialogValues();
   dialog.showModal();document.documentElement.classList.add('oe-modal-open');
  }
+ async function uploadWebP(bytes){
+  const res=await fetch('/api/media',{method:'POST',headers:{'X-CSRF-Token':csrf,'Content-Type':'application/octet-stream'},body:bytes});
+  const photo=await res.json();
+  if(!res.ok)throw Error(photo.error);
+  return photo;
+ }
+ async function stageBackupPhotos(snapshot, files, progress){
+  if(!snapshot||typeof snapshot!=='object'||!files||typeof files!=='object')
+   throw Error('Elige un archivo de copia de seguridad de OBAIA.');
+  const images=new Set();
+  for(const menu of [snapshot,snapshot.carta].filter(Boolean)){
+   const used=new Set(['categories','subcategories','products','extras','highlights','seasonal','gallery']
+    .flatMap(key=>Array.isArray(menu[key])?menu[key].map(item=>item?.image):[]));
+   if(!Array.isArray(menu.media))throw Error('El archivo de copia está incompleto.');
+   for(const photo of menu.media)if(used.has(photo?.id)&&/^\/media\/upload-[a-f0-9]{24}\.webp$/.test(photo.url))images.add(photo.id);
+  }
+  for(const id of images)if(typeof files[id]!=='string')throw Error('Falta una fotografía en la copia de seguridad.');
+  let count=0;
+  for(const id of images){
+   progress.textContent=`Verificando fotografía ${++count} de ${images.size}…`;
+   const bytes=Uint8Array.from(atob(files[id]),char=>char.charCodeAt(0));
+   if((await uploadWebP(bytes)).id!==id)throw Error('Una fotografía de la copia está dañada.');
+  }
+ }
  async function upload(file){
   if(file.size>10*1024*1024)throw Error('La imagen supera los 10 MB.');
   if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Elige una imagen JPG, PNG o WebP.');
   const bitmap=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const width=Math.max(1,Math.round(bitmap.width*scale)),height=Math.max(1,Math.round(bitmap.height*scale));const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;canvas.getContext('2d').drawImage(bitmap,0,0,width,height);bitmap.close();let optimized=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.9));
-  if(optimized?.size>1450000)optimized=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.76));if(!optimized||optimized.type!=='image/webp')throw Error('Este navegador no pudo preparar la fotografía.');const payload=optimized;const res=await fetch('/api/media',{method:'POST',headers:{'X-CSRF-Token':csrf,'Content-Type':'application/octet-stream'},body:payload});const m=await res.json();if(!res.ok)throw Error(m.error);
+  if(optimized?.size>1450000)optimized=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.76));if(!optimized||optimized.type!=='image/webp')throw Error('Este navegador no pudo preparar la fotografía.');const m=await uploadWebP(optimized);
   const existing=data.media.find(x=>x.id===m.id);if(existing)return existing;
   const label=file.name.replace(/\.[^.]+$/,'').replace(/[-_]/g,' ');
   const item={...m,name:label,alt:{es:label,en:'',eu:'',fr:''},tag:'Nuevas fotografías'};
@@ -530,10 +554,10 @@
  async function recovery(){
   main().innerHTML=`<div class="oe-settings-intro"><h1>Tu web, bajo control</h1><p>Prepara cambios sin afectar a la página que ven los clientes.</p></div>
   <section class="admin-panel oe-settings-card" aria-labelledby="draft-heading"><div class="oe-settings-eyebrow">01 · TRABAJO ACTUAL</div><h2 id="draft-heading">Tu borrador</h2><p>Es la página que estás preparando. Puedes guardarla y revisarla tantas veces como quieras sin publicarla.</p><div class="oe-draft-state" id="draft-state" role="status"></div><p>Cuando esté lista, pulsa <strong>Publicar</strong> para revisar los cambios y aplicarlos a la página publicada.</p></section>
-  <section class="admin-panel oe-settings-card" aria-labelledby="versions-heading"><div class="oe-settings-eyebrow">02 · PARA OTRA OCASIÓN</div><h2 id="versions-heading">Mis versiones guardadas</h2><p>Guarda una carta y sus fotografías para volver a usarlas, por ejemplo, cada invierno o verano.</p><form id="named-form"><label class="admin-field"><span>¿Cómo quieres llamar a esta versión?</span><input name="name" required maxlength="80" placeholder="Ej. Carta de invierno 2026"></label><button class="admin-button primary" type="submit">Guardar como nueva versión</button></form><p class="oe-settings-subhead">Versiones disponibles</p><div id="named-list" aria-live="polite">Cargando versiones…</div><p class="oe-settings-note">Al pulsar <strong>Usar esta versión</strong>, se carga como borrador. La página publicada permanece igual. Puedes recuperar el borrador anterior desde el historial.</p></section>
+  <section class="admin-panel oe-settings-card" aria-labelledby="versions-heading"><div class="oe-settings-eyebrow">02 · PARA OTRA OCASIÓN</div><h2 id="versions-heading">Mis versiones guardadas</h2><p>Guarda hasta siete cartas de temporada con sus fotos. Puedes marcar una como predeterminada y usarla cuando quieras.</p><form id="named-form"><label class="admin-field"><span>¿Cómo quieres llamar a esta versión?</span><input name="name" required maxlength="80" placeholder="Ej. Carta de invierno 2026"></label><button class="admin-button primary" type="submit">Guardar como nueva versión</button></form><p class="oe-settings-subhead" id="named-count">Versiones disponibles</p><div id="named-list" aria-live="polite">Cargando versiones…</div><p class="oe-settings-note">Al pulsar <strong>Usar esta versión</strong>, se carga como borrador. La página publicada permanece igual. Puedes recuperar el borrador anterior desde el historial.</p></section>
   <section class="admin-panel oe-settings-card" aria-labelledby="backup-heading">
    <h2 id="backup-heading">Copia de seguridad</h2>
-   <p>Guarda en un archivo el contenido de la web, las fotos subidas y las versiones.</p>
+   <p>Descarga la web publicada, el borrador y sus fotos en un archivo. Las cartas guardadas siguen disponibles arriba.</p>
    <button class="admin-button primary oe-full-button" id="backup-download" type="button">Descargar copia de seguridad</button>
    <div class="oe-restore-box">
     <p>Elige una copia para recuperar su contenido como borrador. Puedes revisarlo antes de publicar.</p>
@@ -553,7 +577,6 @@
   $('#backup-download').onclick=()=>guarded(async()=>{
    await save(true);
    const response=await fetch('/api/backup');
-   if(response.status===413)throw Error('La copia supera el tamaño de descarga. Pide a la persona que mantiene la web una copia completa.');
    if(!response.ok)throw Error((await response.json()).error||'No se pudo descargar la copia.');
    const url=URL.createObjectURL(await response.blob()),link=document.createElement('a');
    link.href=url;link.download='OBAIA-copia-'+new Date().toISOString().slice(0,10)+'.json';link.click();
@@ -566,22 +589,77 @@
    if(!file)return;
    $('#backup-select').focus();
    guarded(async()=>{
-    if(file.size>24*1024*1024)throw Error('Este archivo supera el tamaño admitido. Pide ayuda a la persona que mantiene la web.');
+    if(file.size>24*1024*1024)throw Error('Este archivo supera los 24 MiB admitidos.');
     let backup;
     try{backup=JSON.parse(await file.text());}catch{throw Error('Elige el archivo de copia de seguridad descargado desde el editor.');}
-    if(!confirm('¿Recuperar «'+file.name+'» como borrador? Guardaremos el borrador actual en el historial.'))return;
-    await save(true);
-    await api('/api/backup','POST',{revision,backup});
-    await load();render();
-    const result=$('#backup-result');
-    if(!result){notice('Copia recuperada. Abre Vista previa para revisar el borrador.');return;}
-    result.innerHTML=`<p role="status">Copia recuperada como borrador. Pulsa Publicar cuando hayas revisado el contenido.</p>
-     <a class="admin-button primary" id="backup-preview-link" href="/preview/${surface}" target="_blank" rel="noopener">Revisar contenido recuperado ↗</a>`;
-    $('a',result).focus();
+    if(!['obaia-editor-current-v2','obaia-editor-backup-v1'].includes(backup?.format))
+     throw Error('Elige un archivo de copia de seguridad de OBAIA.');
+    const choices=[['live','Web publicada en la copia'],['draft','Borrador de la copia']];
+    if(backup.format==='obaia-editor-backup-v1'){
+     if(backup.previous)choices.push(['previous','Publicación anterior de la copia']);
+     if(Array.isArray(backup.copies))backup.copies.forEach((entry,index)=>{
+      choices.push(['copies:'+index,String(entry?.name||'Versión guardada')]);
+     });
+     if(Array.isArray(backup.history))backup.history.forEach((entry,index)=>{
+      choices.push(['history:'+index,String(entry?.kind||'Revisión')+' · '+String(entry?.created||'').slice(0,10)]);
+     });
+    }
+    openDialog('Recuperar copia de seguridad',`<form id="recover-backup">
+     <p>Elige qué quieres recuperar de «${esc(file.name)}». Se cargará como borrador para que puedas revisarlo.</p>
+     <label class="admin-field"><span>Contenido a recuperar</span><select name="source">${choices.map(([value,label])=>`<option value="${value}">${esc(label)}</option>`).join('')}</select></label>
+     <p id="backup-progress" role="status"></p><div class="admin-savebar"><button class="admin-button" type="button" data-close>Cancelar</button>
+     <button class="admin-button primary" type="submit">Recuperar como borrador</button></div>
+    </form>`);
+    const form=$('#recover-backup',dialog);
+    form.elements.source.onchange=()=>{initialDialogValues=dialogValues();};
+    form.onsubmit=event=>{
+     event.preventDefault();
+     guarded(async()=>{
+      const source=form.elements.source.value;
+      const [group,index]=source.split(':');
+      const selected=index===undefined?backup[source]:backup[group][Number(index)]?.data;
+      const submit=$('button[type=submit]',form),progress=$('#backup-progress',form);
+      submit.disabled=true;
+      try{
+       await stageBackupPhotos(selected,backup.files,progress);
+       if(!form.isConnected||!dialog.open)return;
+       await save(true);
+       if(!form.isConnected||!dialog.open)return;
+       await api('/api/backup','POST',{revision,staged:true,backup:{format:'obaia-editor-current-v2',draft:selected,files:{}}});
+      }finally{submit.disabled=false;progress.textContent='';}
+      dialog.close();
+      await load();render();
+      const result=$('#backup-result');
+      if(!result){notice('Copia recuperada. Abre Vista previa para revisar el borrador.');return;}
+      result.innerHTML=`<p role="status">Copia recuperada como borrador. Pulsa Publicar cuando hayas revisado el contenido.</p>
+       <a class="admin-button primary" id="backup-preview-link" href="/preview/${surface}" target="_blank" rel="noopener">Revisar contenido recuperado ↗</a>`;
+      requestAnimationFrame(()=>$('a',result)?.focus());
+     });
+    };
    });
   };
   $('#import-catalogue').onchange=e=>guarded(async()=>{const file=e.target.files[0];e.target.value='';if(!file)return;if(!confirm('¿Importar el catálogo como borrador? Se conservará la versión anterior y los textos fijos actuales.'))return;await save(true);await api('/api/import','POST',{data:JSON.parse(await file.text()),revision});await load();render();notice('Catálogo importado como borrador.');});
-  const panel=$('#named-list'),history=$('#history-list');try{const [copies,hist]=await Promise.all([api('/api/copies'),api('/api/history')]);if(!panel.isConnected)return;panel.innerHTML=copies.items.length?copies.items.map(x=>`<div class="admin-row"><div class="admin-row-copy"><strong>${esc(x.name)}</strong><p>${madridDisplay(x.created)}</p></div><div class="admin-actions">${btn('Usar esta versión','restore-copy',`data-copy="${esc(x.id)}"`)}${btn('Eliminar','delete-copy',`data-copy="${esc(x.id)}"`,'danger')}</div></div>`).join(''):'<p class="admin-help">Aún no tienes versiones. Guarda la primera con un nombre para recuperarla otro día.</p>';history.innerHTML=hist.items.length?hist.items.map(x=>`<div class="admin-recovery-row"><span>${madridDisplay(x.created)} · ${esc(x.kind)}</span>${btn('Recuperar','restore',`data-version="${esc(x.id)}"`)}</div>`).join(''):'Todavía no hay versiones anteriores.';bindRows();}catch(e){notice(e.message,true);}
+  const panel=$('#named-list'),history=$('#history-list');
+  try{
+   const [copies,hist]=await Promise.all([api('/api/copies'),api('/api/history')]);
+   if(!panel.isConnected)return;
+   $('#named-count').textContent=`${copies.items.length} de ${copies.limit} cartas guardadas`;
+   const full=copies.items.length>=copies.limit;
+   const submit=$('#named-form button[type=submit]');
+   submit.disabled=full;
+   if(full)submit.textContent='Elimina una versión para guardar otra';
+   panel.innerHTML=copies.items.length?copies.items.map(copy=>{
+    const standard=copy.id===copies.defaultId;
+    const attrs=`data-copy="${esc(copy.id)}"`;
+    return `<div class="admin-row"><div class="admin-row-copy"><strong>${esc(copy.name)}</strong>
+     ${standard?badge('Predeterminada'):''}<p>${madridDisplay(copy.created)}</p></div><div class="admin-actions">
+     ${btn(standard?'Usar carta predeterminada':'Usar esta versión','restore-copy',attrs)}
+     ${standard?'':btn('Marcar como predeterminada','default-copy',attrs)}
+     ${btn('Eliminar','delete-copy',attrs,'danger')}</div></div>`;
+   }).join(''):'<p class="admin-help">Guarda tu primera carta para volver a usarla cuando quieras.</p>';
+   history.innerHTML=hist.items.length?hist.items.map(x=>`<div class="admin-recovery-row"><span>${madridDisplay(x.created)} · ${esc(x.kind)}</span>${btn('Recuperar','restore',`data-version="${esc(x.id)}"`)}</div>`).join(''):'Todavía no hay versiones anteriores.';
+   bindRows();
+  }catch(e){notice(e.message,true);}
  }
  function bind(){bindRows();}
  function bindRows(root=main()){$$('[data-action]',root).forEach(b=>b.onclick=()=>guarded(async()=>{
@@ -602,6 +680,11 @@
    if(collection==='subcategories'&&data.extras.some(e=>Object.values(e.subcategoryByCategory||{}).includes(id)))throw Error('Reasigna los suplementos de esta subcategoría primero.');data[collection]=data[collection].filter(item=>item!==x);mark();if(root===dialog)dialog.close();render();notice('Eliminado del borrador. Guarda para conservar el cambio.');
   }
   if(action==='undo-publication'){if(dirty)throw Error('Guarda primero los cambios.');if(!confirm('¿Restaurar lo publicado anteriormente? El borrador se conserva.'))return;await api('/api/undo','POST',{revision});await load();render();notice('Publicación deshecha.');}
+  if(action==='default-copy'){
+   await save(true);
+   await api('/api/copies/default','POST',{revision,id:b.dataset.copy});
+   await load();render();notice('Carta predeterminada guardada.');
+  }
   if(action==='restore-copy'||action==='delete-copy'){
    if(!confirm(action==='restore-copy'?'¿Usar esta versión como borrador? Guardaremos el borrador anterior en el historial. La página publicada no cambiará.':'¿Eliminar esta copia guardada? No cambia el borrador ni la vista cliente.'))return;
    await save(true);await api('/api/copies/'+(action==='restore-copy'?'restore':'delete'),'POST',{revision,id:b.dataset.copy});await load();if(action==='restore-copy')closeTools();render();notice(action==='restore-copy'?'Versión cargada en tu borrador. Pulsa Vista previa: ver como cliente para revisarla.':'Versión eliminada.');

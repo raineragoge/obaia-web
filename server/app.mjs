@@ -2,7 +2,8 @@ import {randomUUID} from 'node:crypto';
 import {authenticator,failure} from './auth.mjs';
 import {encodeCatalogue,diff,keepHome,publicCatalogue,storedCatalogue,uploadedIds,validateCatalogue} from './catalogue.mjs';
 import {inspectImage,mediaPath,photoInfo,imageLimit} from './images.mjs';
-import {assignCopyLabels,attachment,backupLimit,copyTitle,makeBackup,readBackup} from './backup.mjs';
+import {attachment,backupLimit,copyTitle,makeBackup,readBackup} from './backup.mjs';
+import {currentPhotoLimit,storedPhotoLimit,versionLimit} from './retention.mjs';
 
 const privateHeaders={
  'Cache-Control':'private, no-store', 'X-Robots-Tag':'noindex, nofollow',
@@ -17,6 +18,16 @@ const methodError=()=>failure(405,'Método no permitido.');
 const notFound=()=>failure(404,'Página no encontrada.');
 const contentUnavailable=()=>failure(503,'El editor no está disponible en este momento.');
 const stale=()=>failure(409,'Otra pestaña guardó cambios. Recarga antes de continuar.');
+const storageFull=()=>failure(413,'El espacio para fotos está lleno. Quita fotos o versiones que ya no uses para que se puedan limpiar.');
+
+async function checkPhotoBudget(db, ids, pending) {
+ const existing=ids.filter(id=>!pending.has(id));
+ const stats=await db.prepare(`SELECT coalesce(sum(length(CAST(base64 AS BLOB))),0) AS size
+  FROM editor_media WHERE id IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(existing)).first();
+ const incoming=ids.reduce((sum,id)=>sum+(pending.get(id)?.base64.length||0),0);
+ if(stats.size+incoming>currentPhotoLimit)
+  throw failure(413,'El borrador y la web publicada tienen demasiadas fotos para una copia. Reduce el tamaño o quita alguna foto.');
+}
 
 async function limitedBody(req,limit) {
  if(Number(req.headers.get('Content-Length'))>limit)throw failure(413,'El archivo supera el tamaño admitido.');
@@ -70,12 +81,11 @@ async function changeContent({db,state,request,decode,path}) {
  if(input?.revision!==state.revision)throw stale();
  const live=storedCatalogue(state.live),old=storedCatalogue(state.draft);
  const operation=randomUUID(),created=new Date().toISOString();
- let event='',draft=state.draft,published=state.live,previous=state.previous;
+ let event='',draft=state.draft,published=state.live,previous=state.previous,pending=new Map();
  const operations=[];
  const get=async (table,id)=>db.prepare('SELECT data FROM '+table+' WHERE id=?').bind(String(id??'')).first();
  const guarded='(SELECT operation FROM editor_state WHERE id=1)=?';
  const requireVersion=record=>{if(!record)throw failure(404,'Versión no encontrada.');return JSON.parse(record.data);};
- const copyList=async()=>(await db.prepare('SELECT label FROM editor_copies').all()).results;
  const insertCopy=copy=>db.prepare('INSERT INTO editor_copies SELECT ?,?,?,?,? WHERE '+guarded)
   .bind(copy.id,copy.name,copy.label,copy.created,copy.data,operation);
 
@@ -89,42 +99,58 @@ async function changeContent({db,state,request,decode,path}) {
  } else if(path==='/api/undo'){
   if(!previous)throw failure(409,'No existe una publicación anterior.');
   event='Antes de deshacer publicación';
-  published=encodeCatalogue(keepHome(JSON.parse(previous),live));previous=null;
+  published=encodeCatalogue(keepHome(storedCatalogue(previous),live));previous=null;
  } else if(path==='/api/restore'||path==='/api/copies/restore'){
   const source=requireVersion(await get(path==='/api/restore'?'editor_history':'editor_copies',input.id));
   draft=encodeCatalogue(await validateCatalogue(db,source,live,old,'restore'));
   event='Antes de recuperar';
  } else if(path==='/api/copies'){
-  const name=copyTitle(input.name),existing=await copyList();
-  if(existing.some(copy=>copy.label===name.toLocaleLowerCase('es')))throw failure(409,'Ya existe una versión con ese nombre.');
-  const [copy]=assignCopyLabels(existing,[{name,created,data:encodeCatalogue(old)}]);
-  operations.push(insertCopy(copy));
+  const name=copyTitle(input.name),label=name.toLocaleLowerCase('es');
+  const {results}=await db.prepare('SELECT label FROM editor_copies').all();
+  if(results.some(copy=>copy.label===label))throw failure(409,'Ya existe una versión con ese nombre.');
+  if(results.length>=versionLimit)throw failure(409,'Ya tienes siete versiones. Elimina una para guardar otra.');
+  const id=randomUUID();
+  operations.push(insertCopy({id,name,label,created,data:encodeCatalogue(old)}));
+  operations.push(db.prepare('UPDATE editor_preferences SET default_copy=? WHERE id=1 AND default_copy IS NULL AND '+guarded).bind(id,operation));
+ } else if(path==='/api/copies/default'){
+  requireVersion(await get('editor_copies',input.id));
+  operations.push(db.prepare('UPDATE editor_preferences SET default_copy=? WHERE id=1 AND '+guarded).bind(String(input.id),operation));
  } else if(path==='/api/copies/delete'){
   requireVersion(await get('editor_copies',input.id));
   operations.push(db.prepare('DELETE FROM editor_copies WHERE id=? AND '+guarded).bind(String(input.id),operation));
+  operations.push(db.prepare(`UPDATE editor_preferences SET default_copy=(SELECT id FROM editor_copies ORDER BY created DESC,id LIMIT 1)
+   WHERE id=1 AND default_copy=? AND ${guarded}`).bind(String(input.id),operation));
  } else if(path==='/api/backup'){
-  const restored=await readBackup({db,backup:input.backup,live,old,decode});
+  const restored=await readBackup({db,backup:input.backup,source:input.source,staged:input.staged===true,live,old,decode});
   draft=encodeCatalogue(restored.draft);event='Antes de importar copia de seguridad';
-  for(const entry of assignCopyLabels(await copyList(),restored.copies))operations.push(insertCopy(entry));
-  for(const record of restored.media.values()){
+  pending=restored.media;
+  for(const record of pending.values()){
    operations.push(db.prepare('INSERT OR IGNORE INTO editor_media SELECT ?,?,?,? WHERE '+guarded)
     .bind(record.id,record.width,record.height,record.base64,operation));
   }
-  // Imported revisions sit behind the automatic protection of the current draft.
-  for(const entry of restored.history.slice().reverse()){
-   operations.push(db.prepare('INSERT INTO editor_history(id,kind,created,data) SELECT ?,?,?,? WHERE '+guarded)
-    .bind(entry.id,entry.kind,entry.created,entry.data,operation));
-  }
  } else throw notFound();
 
- const update=db.prepare('UPDATE editor_state SET draft=?,live=?,previous=?,revision=revision+1,operation=?,event=? WHERE id=1 AND revision=? RETURNING revision')
-  .bind(draft,published,previous,operation,event,state.revision);
- if(path==='/api/backup'&&operations.length) {
-  operations.push(db.prepare('DELETE FROM editor_history WHERE '+guarded+' AND id<>? AND seq NOT IN (SELECT seq FROM editor_history WHERE id<>? ORDER BY created DESC,seq DESC LIMIT 49)')
-   .bind(operation,operation,operation));
- }
+ const ids=[...new Set([draft,published].flatMap(encoded=>uploadedIds(storedCatalogue(encoded))))];
+ if(draft!==state.draft||published!==state.live)await checkPhotoBudget(db,ids,pending);
+ const required=ids.filter(id=>!pending.has(id));
+ const additions=JSON.stringify([...pending.values()].map(({id,base64})=>({id,size:base64.length})));
+ const update=db.prepare(`UPDATE editor_state SET draft=?,live=?,previous=?,revision=revision+1,operation=?,event=?
+  WHERE id=1 AND revision=?
+  AND (SELECT count(*) FROM editor_media WHERE id IN (SELECT value FROM json_each(?)))=?
+  AND (json_array_length(?)=0 OR
+   (SELECT coalesce(sum(length(CAST(base64 AS BLOB))),0) FROM editor_media) +
+   (SELECT coalesce(sum(json_extract(value,'$.size')),0) FROM json_each(?)
+    WHERE json_extract(value,'$.id') NOT IN (SELECT id FROM editor_media)) <= ?)
+  RETURNING revision`)
+  .bind(draft,published,previous,operation,event,state.revision,JSON.stringify(required),required.length,additions,additions,storedPhotoLimit);
+ if(ids.length)operations.push(db.prepare(`DELETE FROM editor_media_idle WHERE ${guarded}
+  AND id IN (SELECT value FROM json_each(?))`).bind(operation,JSON.stringify(ids)));
  const result=await db.batch([update,...operations]);
- if(result[0].results[0]?.revision!==state.revision+1)throw stale();
+ if(result[0].results[0]?.revision!==state.revision+1){
+  if((await getState(db)).revision!==state.revision)throw stale();
+  if(pending.size)throw storageFull();
+  throw failure(409,'Falta una fotografía. Vuelve a subirla antes de guardar.');
+ }
  return json(snapshot({draft,live:published,previous,revision:state.revision+1}));
 }
 
@@ -183,7 +209,14 @@ export async function handle(request,{db,asset,origin,ip,decode,editorFiles,logi
   if(path==='/api/session'&&method==='GET')return json({csrf:current.csrf,username:current.username},200,privateHeaders);
   if(path==='/api/media'&&method==='POST'){
    const record=await inspectImage(await limitedBody(request,imageLimit),decode);
-   await db.prepare('INSERT OR IGNORE INTO editor_media VALUES(?,?,?,?)').bind(record.id,record.width,record.height,record.base64).run();
+   const results=await db.batch([
+    db.prepare(`INSERT OR IGNORE INTO editor_media SELECT ?,?,?,? WHERE
+     (SELECT coalesce(sum(length(CAST(base64 AS BLOB))),0) FROM editor_media)+?<=?`)
+     .bind(record.id,record.width,record.height,record.base64,record.base64.length,storedPhotoLimit),
+    db.prepare('DELETE FROM editor_media_idle WHERE id=?').bind(record.id),
+    db.prepare('SELECT id FROM editor_media WHERE id=?').bind(record.id)
+   ]);
+   if(!results[2].results.length)throw storageFull();
    return json(photoInfo(record),200,privateHeaders);
   }
   const state=await getState(db);
@@ -197,7 +230,13 @@ export async function handle(request,{db,asset,origin,ip,decode,editorFiles,logi
   if(path==='/api/diff')return json({revision:state.revision,changes:diff(storedCatalogue(state.live),storedCatalogue(state.draft))},200,privateHeaders);
   if(path==='/api/backup')return withPrivacy(await makeBackup(db,state));
   if(path==='/api/history')return json({items:(await db.prepare('SELECT id,kind,created FROM editor_history ORDER BY created DESC,seq DESC').all()).results},200,privateHeaders);
-  if(path==='/api/copies')return json({items:(await db.prepare('SELECT id,name,created FROM editor_copies ORDER BY created DESC').all()).results},200,privateHeaders);
+  if(path==='/api/copies'){
+   const {results:items}=await db.prepare(`SELECT id,name,created,
+    id=(SELECT default_copy FROM editor_preferences WHERE id=1) AS chosen
+    FROM editor_copies ORDER BY created DESC,id`).all();
+   const defaultId=(items.find(item=>item.chosen)||items[0])?.id??null;
+   return json({items:items.map(({id,name,created})=>({id,name,created})),defaultId,limit:versionLimit},200,privateHeaders);
+  }
   if(path==='/api/export'||path==='/api/export-published')
    return json(storedCatalogue(path.endsWith('published')?state.live:state.draft),200,{...privateHeaders,...attachment('catalogo.json')});
   throw notFound();

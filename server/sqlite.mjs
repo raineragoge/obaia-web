@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 export function openDatabase(path) {
  const db=new DatabaseSync(path);
  db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
- for(const name of ['001-auth-and-content.sql','002-editor.sql'])
+ for(const name of ['001-auth-and-content.sql','002-editor.sql','003-retention.sql'])
   db.exec(readFileSync(new URL('./'+name,import.meta.url),'utf8'));
  return db;
 }

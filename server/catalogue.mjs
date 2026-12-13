@@ -8,8 +8,13 @@ export const {clone,sameHome} = model;
 const forCarta=data=>data?.carta===undefined?cartaBaseline:data.carta;
 export const storedCatalogue=encoded=>{
  const data=JSON.parse(encoded);
- return {...data,carta:forCarta(data)};
+ return {...compactMenu(data),carta:compactMenu(forCarta(data))};
 };
+function compactMenu(menu) {
+ const images = new Set(model.collections.filter(key=>key!=='media')
+  .flatMap(key=>menu[key].map(item=>item.image)));
+ return {...menu,media:menu.media.filter(record=>!mediaPath.test(record.url)||images.has(record.id))};
+}
 export function keepHome(data,live) {
  return {...model.keepHome(data,live),carta:model.keepHome(data.carta??live.carta,live.carta)};
 }
@@ -56,6 +61,7 @@ export async function validateCatalogue(db, data, live, old, mode='save', pendin
 async function validateMenu(db, data, live, old, mode, pending, seed, isCarta) {
  try {
   model.validate(data);
+  data=compactMenu(data);
   if(isCarta&&(data.highlights.length||data.seasonal.length||data.gallery.length))throw Error('La galería y los destacados se editan fuera de Carta.');
   const known=new Map(seed.media.map(record=>[record.id,record]));
   for(const record of live?.media||[]) {

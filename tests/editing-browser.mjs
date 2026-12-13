@@ -87,12 +87,14 @@ try {
  await page.locator('#save-status').filter({hasText:'Borrador guardado · pendiente de publicar'}).waitFor();
  await page.getByRole('button',{name:'Ajustes',exact:true}).click();
  assert.ok(await page.getByRole('button',{name:'Recuperar copia de seguridad'}).isVisible());
- page.once('dialog',dialog=>dialog.dismiss());
  const backupInput=page.locator('#backup-import');
+ const restoreDialog=page.getByRole('dialog',{name:'Recuperar copia de seguridad'});
  await backupInput.setInputFiles(file);
+ await restoreDialog.getByRole('button',{name:'Cancelar',exact:true}).click();
  assert.equal((await (await page.request.get(app.origin+'/api/content')).json()).data.products.find(item=>item.id===id).price,1400);
- page.once('dialog',dialog=>dialog.accept());
  await backupInput.setInputFiles(file);
+ await restoreDialog.getByLabel('Contenido a recuperar').selectOption('live');
+ await restoreDialog.getByRole('button',{name:'Recuperar como borrador'}).click();
  const review=page.getByRole('link',{name:/Revisar contenido recuperado/});
  await review.waitFor();
  assert.equal(await review.evaluate(link=>document.activeElement===link),true);

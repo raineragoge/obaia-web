@@ -92,7 +92,7 @@
 
  function editorDestination(link) {
   const href=link?.getAttribute('href');
-  if(!href||href.startsWith('#')||link.hasAttribute('download')||['preview-link','client-link'].includes(link.id))return null;
+  if(!href||href.startsWith('#')||link.hasAttribute('download')||['preview-link','client-link','backup-preview-link'].includes(link.id))return null;
   const url=new URL(href,location.href);
   if(url.origin!==location.origin||!['http:','https:'].includes(url.protocol))return null;
   const route=editorPaths.get(url.pathname.replace(/\/+$/,'').replace(/\.html$/,'')||'/');
@@ -531,7 +531,17 @@
   main().innerHTML=`<div class="oe-settings-intro"><h1>Tu web, bajo control</h1><p>Prepara cambios sin afectar a la página que ven los clientes.</p></div>
   <section class="admin-panel oe-settings-card" aria-labelledby="draft-heading"><div class="oe-settings-eyebrow">01 · TRABAJO ACTUAL</div><h2 id="draft-heading">Tu borrador</h2><p>Es la página que estás preparando. Puedes guardarla y revisarla tantas veces como quieras sin publicarla.</p><div class="oe-draft-state" id="draft-state" role="status"></div><p>Cuando esté lista, pulsa <strong>Publicar</strong> para revisar los cambios y aplicarlos a la página publicada.</p></section>
   <section class="admin-panel oe-settings-card" aria-labelledby="versions-heading"><div class="oe-settings-eyebrow">02 · PARA OTRA OCASIÓN</div><h2 id="versions-heading">Mis versiones guardadas</h2><p>Guarda una carta y sus fotografías para volver a usarlas, por ejemplo, cada invierno o verano.</p><form id="named-form"><label class="admin-field"><span>¿Cómo quieres llamar a esta versión?</span><input name="name" required maxlength="80" placeholder="Ej. Carta de invierno 2026"></label><button class="admin-button primary" type="submit">Guardar como nueva versión</button></form><p class="oe-settings-subhead">Versiones disponibles</p><div id="named-list" aria-live="polite">Cargando versiones…</div><p class="oe-settings-note">Al pulsar <strong>Usar esta versión</strong>, se carga como borrador. La página publicada permanece igual. Puedes recuperar el borrador anterior desde el historial.</p></section>
-  <section class="admin-panel oe-settings-card" aria-labelledby="backup-heading"><div class="oe-settings-eyebrow">03 · PROTEGER TUS DATOS</div><h2 id="backup-heading">Copia de seguridad</h2><p>Descarga un solo archivo con tus versiones, borrador, historial y fotografías subidas. Guárdalo fuera de la carpeta de la web, por ejemplo, en un USB.</p><button class="admin-button primary oe-full-button" id="backup-download">↓ Descargar todas mis versiones y fotos</button><div class="oe-restore-box"><h3>¿Ya tienes una copia?</h3><p>1. Selecciona el archivo de seguridad que descargaste.<br>2. Después, entra en Mis versiones guardadas y elige cuál quieres usar.</p><button class="admin-button oe-full-button" id="backup-select" type="button">↑ Importar archivo de seguridad</button><input type="file" id="backup-import" accept="application/json,.json" hidden><p class="oe-settings-note">También recupera el borrador del archivo. No publica nada. Máximo 24 MB.</p></div></section>
+  <section class="admin-panel oe-settings-card" aria-labelledby="backup-heading">
+   <h2 id="backup-heading">Copia de seguridad</h2>
+   <p>Guarda en un archivo el contenido de la web, las fotos subidas y las versiones.</p>
+   <button class="admin-button primary oe-full-button" id="backup-download" type="button">Descargar copia de seguridad</button>
+   <div class="oe-restore-box">
+    <p>Elige una copia para recuperar su contenido como borrador. Puedes revisarlo antes de publicar.</p>
+    <button class="admin-button oe-full-button" id="backup-select" type="button">Recuperar copia de seguridad</button>
+    <input type="file" id="backup-import" accept="application/json,.json" hidden>
+    <div id="backup-result"></div>
+   </div>
+  </section>
   <details class="oe-advanced"><summary>Historial y recuperación de cambios</summary><p>Recupera uno de los últimos 50 estados guardados automáticamente. Si te equivocaste al publicar, puedes volver a la publicación anterior.</p><div class="admin-actions"><button class="admin-button" type="button" data-action="undo-publication" ${canUndo?'':'disabled'}>Deshacer última publicación</button></div><div id="history-list">Cargando historial…</div><details class="oe-advanced oe-technical"><summary>Opciones técnicas (solo catálogo)</summary><p>Estos archivos no incluyen las fotografías. Para proteger todo, usa la copia de seguridad.</p><div class="admin-actions"><a class="admin-button" href="/api/export" download>Exportar borrador (JSON)</a><a class="admin-button" href="/api/export-published" download>Exportar publicado (JSON)</a><button class="admin-button" id="catalogue-select" type="button">Importar catálogo (JSON)</button><input type="file" id="import-catalogue" accept="application/json,.json" hidden></div></details></details>`;
   main().insertAdjacentHTML('beforeend','<div class="admin-actions"><button type="button" class="admin-button" id="logout">Cerrar sesión</button></div>');
   $('#logout').onclick=()=>guarded(async()=>{
@@ -540,8 +550,36 @@
   });
   status();$('#backup-select').onclick=()=>$('#backup-import').click();$('#catalogue-select').onclick=()=>$('#import-catalogue').click();
   $('#named-form').onsubmit=e=>{e.preventDefault();const title=e.target.elements.name.value.trim();guarded(async()=>{await save(true);await api('/api/copies','POST',{revision,name:title});await load();render();notice('Versión guardada. Puedes volver a usarla cuando quieras.');});};
-  $('#backup-download').onclick=()=>guarded(async()=>{await save(true);const res=await fetch('/api/backup');if(!res.ok)throw Error((await res.json()).error||'No se pudo exportar');const blob=await res.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='OBAIA-copia-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);notice('Archivo de seguridad preparado. Guárdalo en un lugar seguro.');});
-  $('#backup-import').onchange=e=>guarded(async()=>{const file=e.target.files[0];e.target.value='';if(!file)return;if(file.size>24*1024*1024)throw Error('La copia supera 24 MB.');if(!confirm('¿Importar «'+file.name+'»? Se añadirán sus versiones y fotos y se recuperará su borrador. Tu borrador actual quedará en el historial. No cambiará la página publicada.'))return;await save(true);await api('/api/backup','POST',{revision,backup:JSON.parse(await file.text())});await load();render();notice('Archivo importado. Elige la carta que quieras usar en Mis versiones guardadas.');});
+  $('#backup-download').onclick=()=>guarded(async()=>{
+   await save(true);
+   const response=await fetch('/api/backup');
+   if(response.status===413)throw Error('La copia supera el tamaño de descarga. Pide a la persona que mantiene la web una copia completa.');
+   if(!response.ok)throw Error((await response.json()).error||'No se pudo descargar la copia.');
+   const url=URL.createObjectURL(await response.blob()),link=document.createElement('a');
+   link.href=url;link.download='OBAIA-copia-'+new Date().toISOString().slice(0,10)+'.json';link.click();
+   setTimeout(()=>URL.revokeObjectURL(url),2000);
+   notice('Copia de seguridad descargada. Consérvala para poder recuperar la web.');
+  });
+  $('#backup-import').onchange=event=>{
+   const file=event.target.files[0];
+   event.target.value='';
+   if(!file)return;
+   $('#backup-select').focus();
+   guarded(async()=>{
+    if(file.size>24*1024*1024)throw Error('Este archivo supera el tamaño admitido. Pide ayuda a la persona que mantiene la web.');
+    let backup;
+    try{backup=JSON.parse(await file.text());}catch{throw Error('Elige el archivo de copia de seguridad descargado desde el editor.');}
+    if(!confirm('¿Recuperar «'+file.name+'» como borrador? Guardaremos el borrador actual en el historial.'))return;
+    await save(true);
+    await api('/api/backup','POST',{revision,backup});
+    await load();render();
+    const result=$('#backup-result');
+    if(!result){notice('Copia recuperada. Abre Vista previa para revisar el borrador.');return;}
+    result.innerHTML=`<p role="status">Copia recuperada como borrador. Pulsa Publicar cuando hayas revisado el contenido.</p>
+     <a class="admin-button primary" id="backup-preview-link" href="/preview/${surface}" target="_blank" rel="noopener">Revisar contenido recuperado ↗</a>`;
+    $('a',result).focus();
+   });
+  };
   $('#import-catalogue').onchange=e=>guarded(async()=>{const file=e.target.files[0];e.target.value='';if(!file)return;if(!confirm('¿Importar el catálogo como borrador? Se conservará la versión anterior y los textos fijos actuales.'))return;await save(true);await api('/api/import','POST',{data:JSON.parse(await file.text()),revision});await load();render();notice('Catálogo importado como borrador.');});
   const panel=$('#named-list'),history=$('#history-list');try{const [copies,hist]=await Promise.all([api('/api/copies'),api('/api/history')]);if(!panel.isConnected)return;panel.innerHTML=copies.items.length?copies.items.map(x=>`<div class="admin-row"><div class="admin-row-copy"><strong>${esc(x.name)}</strong><p>${madridDisplay(x.created)}</p></div><div class="admin-actions">${btn('Usar esta versión','restore-copy',`data-copy="${esc(x.id)}"`)}${btn('Eliminar','delete-copy',`data-copy="${esc(x.id)}"`,'danger')}</div></div>`).join(''):'<p class="admin-help">Aún no tienes versiones. Guarda la primera con un nombre para recuperarla otro día.</p>';history.innerHTML=hist.items.length?hist.items.map(x=>`<div class="admin-recovery-row"><span>${madridDisplay(x.created)} · ${esc(x.kind)}</span>${btn('Recuperar','restore',`data-version="${esc(x.id)}"`)}</div>`).join(''):'Todavía no hay versiones anteriores.';bindRows();}catch(e){notice(e.message,true);}
  }
